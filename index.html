@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。">
+  <title>一尧科技 · 探索数据存储的未来</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f2f6ff;
+      --muted: #a9b7cf;
+      --blue: #a6ccff;
+      --line: #26364d;
+      --canvas: #080f1d;
+      --surface: #101b2d;
+      --width: 1200px;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html[lang="zh-CN"] [data-en], html[lang="en"] [data-zh] { display: none; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #8dc1ff; outline-offset: 5px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+    p { color: var(--muted); }
+    .wrap { width: min(var(--width), calc(100% - 96px)); margin-inline: auto; }
+
+    .skip {
+      position: fixed;
+      inset: 12px auto auto 12px;
+      z-index: 5;
+      padding: 10px 18px;
+      background: white;
+      color: #0b1b35;
+      transform: translateY(-150%);
+    }
+    .skip:focus { transform: translateY(0); }
+
+    .head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      border-bottom: 1px solid #26364dcc;
+      background: #080f1df5;
+    }
+    .head-inner { min-height: 73px; display: flex; align-items: center; gap: 27px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+    .brand-mark {
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      border: 2px solid #b1d3ff;
+      border-radius: 50%;
+      position: relative;
+    }
+    .brand-mark::before {
+      position: absolute;
+      content: "";
+      inset: 4px;
+      border: 1px solid #77b4ff;
+      border-radius: 50%;
+    }
+    .brand-name { font-size: 18px; font-weight: 720; letter-spacing: .05em; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); margin-inline: auto; }
+    .nav a, .language, .menu-button { color: #bbc8dd; font-size: 14px; white-space: nowrap; }
+    .nav a:hover, .language:hover, .menu-button:hover { color: white; }
+    .language, .menu-button { border: 0; background: transparent; cursor: pointer; padding: 8px 0; }
+    .head-action { display: flex; gap: 17px; align-items: center; }
+    .menu-button { display: none; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 630px;
+      display: grid;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 77% 45%, #193b70 0%, #0d1d39 39%, transparent 72%),
+        linear-gradient(112deg, #080f1d 21%, #101c35 100%);
+    }
+    .hero::before {
+      position: absolute;
+      content: "";
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(90deg, #bfd8ff0b 1px, transparent 1px),
+        linear-gradient(0deg, #bfd8ff0b 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(90deg, transparent 24%, black 100%);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 32px; padding-block: 74px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow { display: block; margin-bottom: 19px; color: var(--blue); font-size: 13px; font-weight: 650; letter-spacing: .1em; }
+    h1 { font-size: clamp(42px, 6vw, 87px); letter-spacing: -.06em; font-weight: 730; }
+    h1 strong { font-weight: inherit; color: #a9ceff; }
+    .hero-copy p { max-width: 29em; margin-top: 24px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 46px; padding: 10px 18px; font-size: 14px; font-weight: 650; border: 1px solid #526b90; }
+    .button:hover { background: #1b345a; }
+    .button.primary { background: #b6d6ff; color: #0a1b34; border-color: #b6d6ff; }
+    .button.primary:hover { background: #d3e7ff; }
+    .button .arrow { font-size: 16px; line-height: 1; }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 330px;
+      aspect-ratio: 1.2;
+    }
+    .orbit { position: absolute; width: 104%; height: 100%; border: 1px solid #80acff30; border-radius: 50%; transform: rotate(-21deg) scaleY(.55); }
+    .orbit.outer { width: 123%; height: 112%; opacity: .62; }
+    .beam {
+      position: absolute;
+      width: 127%;
+      height: 1px;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent 12%, #69afff 59%, #d3efff 65%, transparent 97%);
+      box-shadow: 0 0 23px 1px #659eff63;
+      transform: rotate(-27deg);
+    }
+    .glass {
+      position: absolute;
+      width: min(80%, 380px);
+      aspect-ratio: 1;
+      border: 1px solid #c0d9ff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transform: rotate(-34deg) skewX(-12deg) scaleY(.74);
+      background:
+        radial-gradient(circle at 47% 53%, #07152c 0 7%, #e6f3ff 7.1% 7.5%, #5a95df 7.6% 8%, transparent 8.1%),
+        repeating-radial-gradient(circle, transparent 0 8px, #b7d8ff1b 8.5px 9px),
+        conic-gradient(from 63deg, #92c4ff40, #1c3e7d 13%, #70a5f3aa 25%, #12264e 46%, #aed6ffd9 61%, #123361 75%, #bbdcffb0 86%, #92c4ff40);
+      box-shadow: inset 0 0 43px #b0d4ff57, 0 12px 0 -2px #203d69, 0 13px 0 -2px #759cce, 0 22px 56px #020714b8;
+    }
+    .glass::before {
+      position: absolute;
+      content: "";
+      inset: 12%;
+      border: 1px solid #caddff69;
+      border-radius: inherit;
+      background:
+        repeating-radial-gradient(circle, transparent 0 2.5px, #deeaff26 3px 3.4px),
+        conic-gradient(from 11deg, transparent, #91c8ff45, transparent 32%, #d1ebff8f, transparent 68%);
+      mask-image: radial-gradient(circle, transparent 0 14%, black 15%);
+    }
+    .glass::after {
+      position: absolute;
+      content: "";
+      inset: 24%;
+      border-radius: inherit;
+      border: 1px solid #e1efff56;
+      background: conic-gradient(from 290deg, #c6e2ff44, transparent 37% 71%, #c6e2ff44);
+      mask-image: radial-gradient(circle, transparent 0 18%, black 19%);
+    }
+
+    .section { padding-block: clamp(70px, 8vw, 111px); border-bottom: 1px solid var(--line); }
+    .section h2 { font-size: clamp(31px, 4vw, 52px); letter-spacing: -.045em; }
+    .section-intro { display: grid; grid-template-columns: 1fr .85fr; gap: 28px; align-items: end; margin-bottom: 34px; }
+    .section-intro p { max-width: 35em; }
+    .tech { background: #0c1525; }
+    .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .flow li { background: #101b2d; padding: 27px; }
+    .flow h3, .solution h3, .story h3 { font-size: clamp(19px, 2.3vw, 25px); }
+    .flow p, .solution p { margin-top: 11px; font-size: 15px; }
+    .section-meta { color: var(--blue); font-size: 13px; padding-bottom: 13px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .solutions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .solution { background: linear-gradient(155deg, #142640, #0c1628 76%); border: 1px solid var(--line); padding: 24px; }
+    .solution-art { height: 68px; display: flex; align-items: center; margin-bottom: 17px; }
+    .disc, .drive, .library { display: block; width: 38px; position: relative; border: 1px solid #94bdf1; }
+    .disc { height: 38px; border-radius: 50%; box-shadow: inset 0 0 14px #79aee44d; }
+    .disc::before { content: ""; position: absolute; inset: 12px; border: 1px solid #94bdf1; border-radius: 50%; }
+    .drive { height: 26px; }
+    .drive::before { content: ""; position: absolute; inset: 7px 7px auto; height: 1px; background: #94bdf1; }
+    .drive::after { content: ""; position: absolute; inset: auto 7px 6px auto; width: 3px; height: 3px; border-radius: 50%; background: #94bdf1; }
+    .library { height: 36px; background: repeating-linear-gradient(0deg, transparent 0 10px, #94bdf1 10px 11px); }
+
+    .use-cases { background: #0c1525; }
+    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+    .split-copy p { max-width: 29em; margin-top: 18px; }
+    .case-list { margin: 0; border-top: 1px solid var(--line); }
+    .case-row { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .case-row dt { font-weight: 650; }
+    .case-row dd { margin: 0; color: var(--muted); font-size: 15px; }
+    .about-figure { min-height: 208px; display: grid; align-content: center; padding: 32px; border: 1px solid var(--line); background: linear-gradient(122deg, #102240, #111b2d); }
+    .about-figure strong { font-size: clamp(23px, 3vw, 35px); font-weight: 680; line-height: 1.25; }
+    .about-figure p { margin-top: 12px; }
+    .news { background: #0c1525; }
+    .stories { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .story { padding: 24px; border: 1px solid var(--line); background: var(--surface); }
+    .story h3 { margin-bottom: 10px; }
+    .story a { display: inline-flex; margin-top: 18px; color: var(--blue); font-size: 14px; text-underline-offset: 4px; }
+    .story a:hover { text-decoration: underline; }
+    .contact { background: radial-gradient(ellipse at 90% 25%, #1c3a68, transparent 65%), #0c182b; }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .contact p { margin-top: 14px; }
+    .contact .button { flex: 0 0 auto; }
+    .foot { padding-block: 27px; }
+    .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .foot p { font-size: 13px; }
+    .foot a:hover { color: white; }
+
+    @media (max-width: 1090px) {
+      .wrap { width: min(var(--width), calc(100% - 60px)); }
+      .head-inner { gap: 14px; }
+      .nav { gap: 15px; }
+    }
+    @media (max-width: 880px) {
+      .head-inner { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
+      .nav { order: 3; flex: 0 0 100%; margin: 0; padding: 0 0 12px; flex-wrap: wrap; }
+      .nav a { padding-block: 5px; }
+      .js .nav { display: none; }
+      .js .nav.open { display: flex; }
+      .js .menu-button { display: inline-block; }
+      .hero { min-height: 540px; }
+      .hero-inner { gap: 10px; }
+      .hero-visual { min-height: 240px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 38px); }
+      .head-inner { min-height: 61px; }
+      .nav { gap: 9px 16px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 7px; padding-block: 55px 24px; }
+      .hero-copy p { margin-top: 17px; }
+      .hero-actions { margin-top: 22px; }
+      .hero-visual { margin-inline: 4%; aspect-ratio: 1.6; min-height: 194px; max-height: 305px; }
+      .glass { width: min(68%, 265px); }
+      .section { padding-block: 57px; }
+      .section-intro, .split, .flow, .solutions, .stories { grid-template-columns: 1fr; gap: 16px; }
+      .section-intro { margin-bottom: 23px; }
+      .flow { gap: 1px; }
+      .solution-art { height: 41px; }
+      .case-row { grid-template-columns: 1fr; gap: 3px; }
+      .contact-inner { flex-wrap: wrap; }
+      .foot-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main"><span data-zh>跳至正文</span><span data-en lang="en">Skip to content</span></a>
+  <header class="head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name" data-zh>一尧科技</span>
+        <span class="brand-name" data-en lang="en">YIOTTA</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="主导航">
+        <a href="#technology"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></a>
+        <a href="#solutions"><span data-zh>产品与解决方案</span><span data-en lang="en">Solutions</span></a>
+        <a href="#applications"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></a>
+        <a href="#about"><span data-zh>关于我们</span><span data-en lang="en">About</span></a>
+        <a href="#news"><span data-zh>新闻与洞察</span><span data-en lang="en">News</span></a>
+        <a href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
+      </nav>
+      <div class="head-action">
+        <button type="button" class="language" id="language" hidden>
+          <span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span>
+        </button>
+        <button type="button" class="menu-button" id="menu" aria-expanded="false" aria-controls="site-nav">
+          <span data-zh>菜单</span><span data-en lang="en">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span data-zh>玻璃多维光存储</span><span data-en lang="en">Multidimensional optical storage in glass</span></div>
+          <h1 id="hero-title">
+            <span data-zh>探索数据存储的<br><strong>未来</strong></span>
+            <span data-en lang="en">Explore the future of <strong>data storage</strong></span>
+          </h1>
+          <p data-zh>以先进技术突破存储边界，为数字世界构建长久的数据基础设施。</p>
+          <p data-en lang="en">Advancing storage technology to build lasting data infrastructure for the digital world.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#technology"><span data-zh>探索核心技术</span><span data-en lang="en">Explore the technology</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button" href="#contact"><span data-zh>商务合作</span><span data-en lang="en">Partner with us</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit outer"></div><div class="orbit"></div><div class="beam"></div><div class="glass"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tech" id="technology" aria-labelledby="technology-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></span>
+            <h2 id="technology-title"><span data-zh>用飞秒激光，将数据写入石英玻璃</span><span data-en lang="en">Writing data into quartz glass with femtosecond lasers</span></h2>
+          </div>
+          <p data-zh>从石英玻璃介质到光学读写系统，多维光存储技术面向需要长期留存、低频访问的数据。</p>
+          <p data-en lang="en">From quartz media to optical reading and writing, the technology targets data that needs to be retained for long periods and accessed infrequently.</p>
+        </div>
+        <ol class="flow">
+          <li>
+            <h3><span data-zh>编码</span><span data-en lang="en">Encode</span></h3>
+            <p data-zh>将数字信息转换为可在玻璃内部记录的编码。</p>
+            <p data-en lang="en">Translate digital information into a code that can be recorded inside glass.</p>
+          </li>
+          <li>
+            <h3><span data-zh>刻写</span><span data-en lang="en">Write</span></h3>
+            <p data-zh>借助飞秒激光在石英玻璃内部形成可识别的微纳结构。</p>
+            <p data-en lang="en">Use femtosecond laser pulses to create identifiable micro- and nanoscale structures in quartz glass.</p>
+          </li>
+          <li>
+            <h3><span data-zh>读取</span><span data-en lang="en">Read</span></h3>
+            <p data-zh>通过光学系统识别存储结构，将信号还原为数字信息。</p>
+            <p data-en lang="en">Use an optical system to detect those structures and recover the digital information.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="solutions" aria-labelledby="solutions-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <div>
+            <h2 id="solutions-title"><span data-zh>产品与解决方案</span><span data-en lang="en">Products and solutions</span></h2>
+          </div>
+          <p data-zh>围绕长期归档，连接存储介质、读写设备与盘库系统。</p>
+          <p data-en lang="en">Archival media, optical drives and disc libraries form the core of the long-term storage system.</p>
+        </div>
+        <div class="solutions">
+          <article class="solution">
+            <div class="solution-art" aria-hidden="true"><span class="disc"></span></div>
+            <h3><span data-zh>玻璃光盘</span><span data-en lang="en">Glass optical disc</span></h3>
+            <p data-zh>以石英玻璃为记录介质，用于长期保留数字信息。</p>
+            <p data-en lang="en">Quartz glass serves as the recording medium for preserving digital information over time.</p>
+          </article>
+          <article class="solution">
+            <div class="solution-art" aria-hidden="true"><span class="drive"></span></div>
+            <h3><span data-zh>光学读写设备</span><span data-en lang="en">Optical read/write equipment</span></h3>
+            <p data-zh>完成数据在玻璃光盘上的写入与读出。</p>
+            <p data-en lang="en">Equipment for writing to and reading from glass optical discs.</p>
+          </article>
+          <article class="solution">
+            <div class="solution-art" aria-hidden="true"><span class="library"></span></div>
+            <h3><span data-zh>盘库系统</span><span data-en lang="en">Disc library system</span></h3>
+            <p data-zh>面向批量归档场景，管理盘片和数据调阅。</p>
+            <p data-en lang="en">Manages collections of discs and supports retrieval for large archives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section use-cases" id="applications" aria-labelledby="applications-title">
+      <div class="wrap split">
+        <div class="split-copy">
+          <h2 id="applications-title"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></h2>
+          <p data-zh>面向需要多年留存、偶尔调阅的数据，探索适合业务场景的长期归档方式。</p>
+          <p data-en lang="en">Long-term archival options for data that must be kept for years and retrieved only occasionally.</p>
+        </div>
+        <dl class="case-list">
+          <div class="case-row">
+            <dt><span data-zh>档案与数字文博</span><span data-en lang="en">Archives and cultural heritage</span></dt>
+            <dd><span data-zh>长期保存数字档案、馆藏影像和文物数字化成果。</span><span data-en lang="en">Preserve digital records, collection imagery and digitized heritage materials.</span></dd>
+          </div>
+          <div class="case-row">
+            <dt><span data-zh>科研数据</span><span data-en lang="en">Research data</span></dt>
+            <dd><span data-zh>归档实验观测数据和需要持续保留的原始记录。</span><span data-en lang="en">Archive scientific observations and original records that require extended retention.</span></dd>
+          </div>
+          <div class="case-row">
+            <dt><span data-zh>数据中心与云存储</span><span data-en lang="en">Data centers and cloud storage</span></dt>
+            <dd><span data-zh>为低频访问的数据探索冷存储介质与归档体系。</span><span data-en lang="en">Explore cold storage media and archival systems for infrequently accessed data.</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap split">
+        <div class="split-copy">
+          <h2 id="about-title"><span data-zh>关于一尧科技</span><span data-en lang="en">About YIOTTA</span></h2>
+          <p data-zh>一尧科技专注玻璃多维光存储技术研发，推进存储介质、光学读写与归档系统的工程化应用。</p>
+          <p data-en lang="en">YIOTTA develops multidimensional optical storage in glass, engineering recording media, optical equipment and archival systems for practical use.</p>
+        </div>
+        <div class="about-figure">
+          <strong data-zh>武汉一尧科技有限责任公司</strong>
+          <strong data-en lang="en">YIOTTA Technology</strong>
+          <p><span data-zh>中国 · 武汉</span><span data-en lang="en">Wuhan, China</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="news-title"><span data-zh>新闻与洞察</span><span data-en lang="en">News and insights</span></h2>
+        </div>
+        <div class="stories">
+          <article class="story">
+            <p class="section-meta"><span data-zh>标准化进展</span><span data-en lang="en">Standards development</span></p>
+            <h3><span data-zh>玻璃光盘技术要求项目登记</span><span data-en lang="en">Glass optical disc technical requirements project registered</span></h3>
+            <p data-zh>一尧科技与中国电子技术标准化研究院为项目的主要起草单位。</p>
+            <p data-en lang="en">YIOTTA and the China Electronics Standardization Institute are the project’s principal drafting organizations.</p>
+            <a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=5A7B292062FF1209E06397BE0A0A84D8"><span data-zh>查看项目登记 ↗</span><span data-en lang="en">View the project listing (Chinese) ↗</span></a>
+          </article>
+          <article class="story">
+            <p class="section-meta"><span data-zh>技术成果</span><span data-en lang="en">Research and development</span></p>
+            <h3><span data-zh>玻璃多维存储技术成果介绍</span><span data-en lang="en">A closer look at multidimensional glass storage</span></h3>
+            <p data-zh>京津冀国家技术创新中心介绍了飞秒激光写入、读写光驱和盘库系统等研发成果。</p>
+            <p data-en lang="en">The National Center of Technology Innovation in Beijing–Tianjin–Hebei profiles the laser writing, optical drive and disc library technologies.</p>
+            <a href="https://www.jingjinji.cn/xwzx/ywbb/d4c0014316294b4ca5628ae961ba8b40.htm"><span data-zh>阅读报道 ↗</span><span data-en lang="en">Read the profile (Chinese) ↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contact-title"><span data-zh>联系我们</span><span data-en lang="en">Contact us</span></h2>
+          <p data-zh>商务合作、归档需求与技术交流。</p>
+          <p data-en lang="en">Partnerships, archival projects and technical inquiries.</p>
+        </div>
+        <a class="button primary" href="mailto:yiyao@yiotta.com">yiyao@yiotta.com <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p><span data-zh>武汉一尧科技有限责任公司</span><span data-en lang="en">YIOTTA Technology · Wuhan, China</span></p>
+      <a href="#top"><span data-zh>返回顶部 ↑</span><span data-en lang="en">Back to top ↑</span></a>
+    </div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const language = document.querySelector('#language');
+    const menu = document.querySelector('#menu');
+    const navigation = document.querySelector('#site-nav');
+    const description = document.querySelector('meta[name="description"]');
+
+    function showLanguage(english) {
+      root.lang = english ? 'en' : 'zh-CN';
+      document.title = english ? 'YIOTTA · Explore the future of data storage' : '一尧科技 · 探索数据存储的未来';
+      description.content = english
+        ? 'YIOTTA develops multidimensional optical storage in glass for long-term archives, research records and data centers.'
+        : '一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。';
+      language.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
+      navigation.setAttribute('aria-label', english ? 'Main navigation' : '主导航');
+    }
+
+    function setMenu(open) {
+      navigation.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', String(open));
+    }
+
+    root.classList.add('js');
+    language.hidden = false;
+    showLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+
+    language.addEventListener('click', () => {
+      const english = root.lang !== 'en';
+      const url = new URL(location.href);
+      if (english) url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      if (location.protocol !== 'file:') history.replaceState(null, '', url);
+      showLanguage(english);
+    });
+
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'false';
+      setMenu(open);
+      if (open) navigation.querySelector('a').focus();
+    });
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+  </script>
+</body>
+</html>
