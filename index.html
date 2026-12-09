@@ -50,8 +50,9 @@
       background: #080f1df5;
     }
     .head-inner { min-height: 73px; display: flex; align-items: center; gap: 27px; }
-    .brand { display: inline-flex; align-items: center; white-space: nowrap; }
-    .brand-logo { display: block; width: 72px; height: 72px; object-fit: contain; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+    .brand-logo { display: block; width: 62px; height: 62px; object-fit: contain; }
+    .brand-name { font-size: 18px; font-weight: 720; letter-spacing: .05em; }
     .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); margin-inline: auto; }
     .nav a, .language, .menu-button { color: #bbc8dd; font-size: 14px; white-space: nowrap; }
     .nav a:hover, .language:hover, .menu-button:hover { color: white; }
@@ -255,6 +256,8 @@
     <div class="wrap head-inner">
       <a class="brand" href="#top">
         <img class="brand-logo" src="yiotta-logo.png" alt="YIOTTA 一尧科技">
+        <span class="brand-name" data-zh>一尧科技</span>
+        <span class="brand-name" data-en lang="en">YIOTTA</span>
       </a>
       <nav class="nav" id="site-nav" aria-label="主导航">
         <a href="#technology"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></a>
