@@ -323,7 +323,7 @@
           <p data-en lang="en">Three business lines share femtosecond lasers, optical imaging and motion control: glass optical storage at the core, supported by glass inspection and processing.</p>
         </div>
         <div class="catalog">
-          <details open>
+          <details id="catalog-storage" open>
             <summary>
               <h3><span data-zh>玻璃光存储</span><span data-en lang="en">Glass optical storage</span></h3>
               <span class="catalog-summary"><span data-zh>存储系统、刻录机、读取光驱与玻璃光盘</span><span data-en lang="en">Storage system, writer, reader and glass optical discs</span></span>
@@ -331,34 +331,46 @@
             </summary>
             <div class="catalog-grid">
               <article class="catalog-card">
-                <img src="product-gdss-system.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>GDSS-20M 玻璃光盘存储系统</span><span data-en lang="en">GDSS-20M glass disc storage system</span></h4>
+                <a class="catalog-entry" href="product.html?item=gdss-system">
+                  <img src="product-gdss-system.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>GDSS-20M 玻璃光盘存储系统</span><span data-en lang="en">GDSS-20M glass disc storage system</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>将飞秒激光写入、自动换盘和回读校验集成在一台机柜中，面向档案馆、数据中心和大科学装置的冷数据归档。</p>
                 <p data-en lang="en">Integrates femtosecond laser writing, automated disc exchange and read-back verification for cold-data archives in data centers, archives and large research facilities.</p>
                 <p class="catalog-spec"><span data-zh>单库容量 200 PB，含自动换盘机构。</span><span data-en lang="en">200 PB per disc library, with automated disc exchange.</span></p>
               </article>
               <article class="catalog-card">
-                <img src="product-gdss-writer.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>玻璃光盘刻录机</span><span data-en lang="en">Glass disc writer</span></h4>
+                <a class="catalog-entry" href="product.html?item=gdss-writer">
+                  <img src="product-gdss-writer.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>玻璃光盘刻录机</span><span data-en lang="en">Glass disc writer</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>桌面级写入设备，一次装载即可完成整盘刻写。可在实验室、产线或机房就近部署，用于小批量归档与离线交付。</p>
                 <p data-en lang="en">A desktop writer that records an entire disc in one load. It can be deployed near the data source for small-batch archiving and offline delivery.</p>
               </article>
               <article class="catalog-card">
-                <img src="product-gdss-reader.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>玻璃光盘读取光驱</span><span data-en lang="en">Glass disc reader</span></h4>
+                <a class="catalog-entry" href="product.html?item=gdss-reader">
+                  <img src="product-gdss-reader.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>玻璃光盘读取光驱</span><span data-en lang="en">Glass disc reader</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>独立的只读设备，可接入现有归档流程，无需搭配刻录机即可在异地调阅或定期校验数据。</p>
                 <p data-en lang="en">An independent read-only drive for existing archive workflows. Supports remote retrieval and periodic verification without a writer.</p>
               </article>
               <article class="catalog-card">
-                <img src="product-glass-disc.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>玻璃光盘（GOD）</span><span data-en lang="en">Glass optical disc (GOD)</span></h4>
+                <a class="catalog-entry" href="product.html?item=glass-disc">
+                  <img src="product-glass-disc.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>玻璃光盘（GOD）</span><span data-en lang="en">Glass optical disc (GOD)</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>一次写入的玻璃存储介质。通过飞秒激光在玻璃内部记录数据，支持离线保存。</p>
                 <p data-en lang="en">A write-once glass medium. A femtosecond laser records data inside the glass for offline retention.</p>
                 <p class="catalog-spec"><span data-zh>盘片直径 120 mm、厚 2 mm。单盘理论容量最高 360 TB。</span><span data-en lang="en">120 mm diameter × 2 mm thick. Theoretical capacity up to 360 TB per disc.</span></p>
               </article>
             </div>
           </details>
-          <details>
+          <details id="catalog-inspection">
             <summary>
               <h3><span data-zh>玻璃检测</span><span data-en lang="en">Glass inspection</span></h3>
               <span class="catalog-summary"><span data-zh>液晶双折射、TGV、光弹与全息成像，共 12 款</span><span data-en lang="en">12 models across liquid-crystal birefringence, TGV, photoelastic and holographic inspection</span></span>
@@ -366,8 +378,11 @@
             </summary>
             <div class="catalog-grid catalog-families">
               <article class="catalog-card">
-                <img src="product-lc.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>液晶双折射显微镜</span><span data-en lang="en">Liquid-crystal birefringence microscopy</span></h4>
+                <a class="catalog-entry" href="product.html?item=lc">
+                  <img src="product-lc.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>液晶双折射显微镜</span><span data-en lang="en">Liquid-crystal birefringence microscopy</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>利用液晶元件与偏振光测量光程差，输出应力分布与剖面曲线，用于玻璃基板、显示盖板和特种玻璃检测。</p>
                 <p data-en lang="en">Measures optical retardation with liquid-crystal modulation and polarized light to map stress in glass substrates, display cover glass and specialty glass.</p>
                 <dl class="catalog-models">
@@ -377,8 +392,11 @@
                 </dl>
               </article>
               <article class="catalog-card">
-                <img src="product-tgv.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>TGV 玻璃检测系统</span><span data-en lang="en">Through-glass via (TGV) inspection</span></h4>
+                <a class="catalog-entry" href="product.html?item=tgv">
+                  <img src="product-tgv.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>TGV 玻璃检测系统</span><span data-en lang="en">Through-glass via (TGV) inspection</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>扫描通孔阵列，测量孔径、圆度、锥度和孔位偏差，并识别崩边及裂纹。</p>
                 <p data-en lang="en">Scans via arrays to measure diameter, roundness, taper and position, and detects chipping and cracks.</p>
                 <dl class="catalog-models">
@@ -388,8 +406,11 @@
                 </dl>
               </article>
               <article class="catalog-card">
-                <img src="product-photoelastic.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>光弹式双折射测量</span><span data-en lang="en">Photoelastic birefringence measurement</span></h4>
+                <a class="catalog-entry" href="product.html?item=photoelastic">
+                  <img src="product-photoelastic.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>光弹式双折射测量</span><span data-en lang="en">Photoelastic birefringence measurement</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>通过光弹调制提取微弱双折射信号，支持局部精测与大面积扫描，输出应力分布、光程差数据与检测报告。</p>
                 <p data-en lang="en">Uses photoelastic modulation to detect weak birefringence signals and produce stress maps, retardation data and reports.</p>
                 <dl class="catalog-models">
@@ -399,8 +420,11 @@
                 </dl>
               </article>
               <article class="catalog-card">
-                <img src="product-holography.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>全息成像测量</span><span data-en lang="en">Holographic imaging and metrology</span></h4>
+                <a class="catalog-entry" href="product.html?item=holography">
+                  <img src="product-holography.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>全息成像测量</span><span data-en lang="en">Holographic imaging and metrology</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>以数字全息进行非接触测量，单次曝光获取整个视场的相位信息，用于分析三维形貌、厚度变化与缺陷。</p>
                 <p data-en lang="en">Uses digital holography to capture phase data across the field of view in one exposure, supporting non-contact measurement of 3D profiles, thickness variations and defects.</p>
                 <dl class="catalog-models">
@@ -411,7 +435,7 @@
               </article>
             </div>
           </details>
-          <details>
+          <details id="catalog-processing">
             <summary>
               <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
               <span class="catalog-summary"><span data-zh>玻璃激光加工、打孔与切割，共 6 款</span><span data-en lang="en">Six models for laser processing, drilling and cutting</span></span>
@@ -419,15 +443,21 @@
             </summary>
             <div class="catalog-grid catalog-families catalog-processing">
               <article class="catalog-card">
-                <img src="product-ultralab.webp" alt="" loading="lazy" decoding="async">
-                <h4><span data-zh>ULTRALAB 桌面级飞秒微纳加工工作站</span><span data-en lang="en">ULTRALAB desktop femtosecond fabrication workstation</span></h4>
+                <a class="catalog-entry" href="product.html?item=ultralab">
+                  <img src="product-ultralab.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>ULTRALAB 桌面级飞秒微纳加工工作站</span><span data-en lang="en">ULTRALAB desktop femtosecond fabrication workstation</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <p data-zh>面向实验室打样与小批量加工。集成全风冷飞秒激光器与纳米级运动控制，可用于透明材料内加工、三维光波导直写、微流控、TGV 微孔和双光子 3D 打印。</p>
                 <p data-en lang="en">An air-cooled workstation for prototyping and small batches, supporting internal processing of transparent materials, 3D waveguide writing, microfluidics, TGV microvias and two-photon 3D printing.</p>
                 <p class="catalog-spec"><span data-zh>波长 1035 ± 5 nm，功率 &gt;10 W，重复频率 1 MHz。</span><span data-en lang="en">1035 ± 5 nm wavelength, &gt;10 W output power and 1 MHz repetition rate.</span></p>
               </article>
               <article class="catalog-card">
-                <figure><img class="catalog-processing-photo" src="product-processing-line.webp" alt="" loading="lazy" decoding="async"></figure>
-                <h4><span data-zh>工业级加工、打孔与切割设备</span><span data-en lang="en">Industrial processing, drilling and cutting equipment</span></h4>
+                <a class="catalog-entry" href="product.html?item=processing-line">
+                  <img class="catalog-processing-photo" src="product-processing-line.webp" alt="" loading="lazy" decoding="async">
+                  <h4><span data-zh>工业级加工、打孔与切割设备</span><span data-en lang="en">Industrial processing, drilling and cutting equipment</span></h4>
+                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
+                </a>
                 <dl class="catalog-models">
                   <div><dt><span data-zh>工业级玻璃激光加工系统</span><span data-en lang="en">Industrial glass laser processing system</span></dt><dd><span data-zh>落地机柜与封闭光路，适合产线连续运行。</span><span data-en lang="en">Floor-standing enclosure with an enclosed beam path for continuous production.</span></dd></div>
                   <div><dt><span data-zh>高通量玻璃激光加工系统</span><span data-en lang="en">High-throughput glass laser processing system</span></dt><dd><span data-zh>通过多工位或自动上下料，按产线节拍批量加工。</span><span data-en lang="en">Multi-station or automated loading configurations for batch processing at line speed.</span></dd></div>
@@ -583,6 +613,7 @@
     const menu = document.querySelector('#menu');
     const navigation = document.querySelector('#site-nav');
     const description = document.querySelector('meta[name="description"]');
+    const productLinks = document.querySelectorAll('.catalog-entry');
 
     function showLanguage(english) {
       root.lang = english ? 'en' : 'zh-CN';
@@ -592,6 +623,12 @@
         : '一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。';
       language.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
       navigation.setAttribute('aria-label', english ? 'Main navigation' : '主导航');
+      productLinks.forEach(link => {
+        const url = new URL(link.href);
+        if (english) url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        link.setAttribute('href', 'product.html' + url.search);
+      });
     }
 
     function setMenu(open) {
@@ -602,6 +639,14 @@
     root.classList.add('js');
     language.hidden = false;
     showLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+
+    function openLinkedCatalog() {
+      const section = document.getElementById(location.hash.slice(1));
+      if (section?.matches('.catalog details')) section.open = true;
+    }
+
+    openLinkedCatalog();
+    window.addEventListener('hashchange', openLinkedCatalog);
 
     language.addEventListener('click', () => {
       const english = root.lang !== 'en';

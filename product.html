@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="查看一尧科技玻璃光存储、玻璃检测与玻璃加工产品的工作原理、性能参数和应用场景。">
+  <title>产品详情 · 一尧科技</title>
+  <script src="product-detail.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #5f5d57;
+      --line: #d2d0ca;
+      --canvas: #f4f2ed;
+      --surface: #fffdfa;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden], html[lang="zh-CN"] [data-en], html[lang="en"] [data-zh] { display: none; }
+    html { scroll-padding-top: 22px; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    button { font: inherit; }
+    h1, h2, p, figure { margin: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: min(1120px, calc(100% - 76px)); margin-inline: auto; }
+    .site-head { border-bottom: 1px solid var(--line); }
+    .site-head-inner, .head-actions { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
+    .site-head-inner { justify-content: space-between; min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none; font-weight: 650; }
+    .brand img { width: 53px; height: 53px; object-fit: contain; }
+    .head-actions { font-size: 14px; }
+    .language { padding: 4px 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+    .product-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(20px, 5vw, 72px); padding-block: clamp(32px, 7vw, 86px); }
+    .line-label { color: var(--muted); font-size: 13px; }
+    h1 { margin-block: 12px 16px; font-size: clamp(32px, 4.5vw, 61px); line-height: 1.14; font-weight: 580; overflow-wrap: anywhere; text-wrap: balance; }
+    .model-code { display: block; }
+    .summary { font-size: clamp(15px, 1.65vw, 19px); color: var(--muted); }
+    .product-view { display: grid; place-items: center; min-width: 0; min-height: 210px; padding: clamp(16px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line); }
+    .product-view img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+    .jump-links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 13px; border-block: 1px solid var(--line); font-size: 14px; }
+    .detail-section { display: grid; grid-template-columns: minmax(145px, .52fr) minmax(0, 1.48fr); gap: 13px 32px; padding-block: clamp(28px, 5vw, 59px); border-bottom: 1px solid var(--line); }
+    .detail-section h2 { font-weight: 600; font-size: clamp(23px, 2.8vw, 35px); line-height: 1.25; }
+    .principles, .applications { margin: 0; padding-inline-start: 1.35em; }
+    .principles li + li, .applications li + li { margin-top: 10px; }
+    .applications strong { display: block; }
+    .applications p, .spec-note { color: var(--muted); }
+    .specs { margin: 0; border-top: 1px solid var(--line); }
+    .specs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 18px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .specs dt { font-weight: 650; }
+    .specs dd { margin: 0; overflow-wrap: anywhere; }
+    .spec-note { margin-top: 12px; font-size: 13px; }
+    .footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 26px 52px; }
+    .button { display: inline-block; padding: 8px 14px; background: var(--ink); color: white; border: 1px solid var(--ink); text-decoration: none; font-size: 14px; }
+    .button:hover { color: var(--ink); background: var(--surface); }
+    .missing { padding-block: 56px; }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 36px); }
+      .site-head-inner { min-height: 66px; }
+      .brand img { width: 43px; height: 43px; }
+      .head-actions { gap: 9px; font-size: 13px; }
+      .product-hero, .detail-section { grid-template-columns: minmax(0, 1fr); }
+      .product-view img { max-height: 270px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap site-head-inner">
+      <a class="brand" data-home-link href="index.html">
+        <img src="yiotta-logo.png" alt="" width="53" height="53">
+        <span data-zh>一尧科技</span><span data-en lang="en">YIOTTA</span>
+      </a>
+      <div class="head-actions">
+        <a data-return-link href="index.html#solutions"><span aria-hidden="true">← </span><span data-zh>返回产品目录</span><span data-en lang="en">Product catalog</span></a>
+        <button class="language" id="product-language" type="button" hidden><span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript><p class="missing">请启用 JavaScript 查看产品详情，或<a href="index.html#solutions">返回产品目录</a>。</p></noscript>
+    <div id="missing-product" class="missing" hidden>
+      <h1><span data-zh>请选择要查看的产品</span><span data-en lang="en">Choose a product to view</span></h1>
+      <p><a data-return-link href="index.html#solutions"><span data-zh>打开产品目录</span><span data-en lang="en">Browse the product catalog</span></a></p>
+    </div>
+    <article id="product-detail" hidden>
+      <div class="product-hero">
+        <div>
+          <p class="line-label" id="product-line"></p>
+          <h1 id="product-title"></h1>
+          <p class="summary" id="product-summary"></p>
+        </div>
+        <figure class="product-view"><img id="product-image" alt=""></figure>
+      </div>
+      <nav class="jump-links" id="detail-navigation" aria-label="产品详情导航">
+        <a href="#principle"><span data-zh>工作原理</span><span data-en lang="en">How it works</span></a>
+        <a href="#specifications"><span data-zh>性能参数与配置</span><span data-en lang="en">Specifications</span></a>
+        <a href="#applications"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></a>
+      </nav>
+      <section class="detail-section" id="principle" aria-labelledby="principle-heading">
+        <h2 id="principle-heading"><span data-zh>工作原理</span><span data-en lang="en">How it works</span></h2>
+        <ul class="principles" id="product-principles"></ul>
+      </section>
+      <section class="detail-section" id="specifications" aria-labelledby="specs-heading">
+        <h2 id="specs-heading"><span data-zh>性能参数与配置</span><span data-en lang="en">Specifications and configurations</span></h2>
+        <div>
+          <dl class="specs" id="product-specifications"></dl>
+          <p class="spec-note"><span data-zh>参数与配置摘自企业手册，具体规格以选型确认资料为准。</span><span data-en lang="en">Specifications and configurations are from the company handbook. Confirm the final specifications when selecting a model.</span></p>
+        </div>
+      </section>
+      <section class="detail-section" id="applications" aria-labelledby="applications-heading">
+        <h2 id="applications-heading"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></h2>
+        <ul class="applications" id="product-applications"></ul>
+      </section>
+      <div class="footer-actions">
+        <a class="button" id="product-contact" href="index.html#contact"><span data-zh>咨询产品与选型</span><span data-en lang="en">Discuss your requirements</span></a>
+        <a id="product-handbook" href="yiotta-company-handbook.pdf"><span data-zh>查看手册对应页</span><span data-en lang="en">View the handbook page</span><span aria-hidden="true"> ↗</span></a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
