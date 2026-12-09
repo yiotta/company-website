@@ -195,12 +195,25 @@
     .about-figure { min-height: 208px; display: grid; align-content: center; padding: 32px; border: 1px solid var(--line); background: linear-gradient(122deg, #102240, #111b2d); }
     .about-figure strong { font-size: clamp(23px, 3vw, 35px); font-weight: 680; line-height: 1.25; }
     .about-figure p { margin-top: 12px; }
+    .about-panel { padding: 28px; border: 1px solid var(--line); background: linear-gradient(122deg, #102240, #111b2d); }
+    .about-panel > strong { display: block; font-size: clamp(23px, 3vw, 35px); font-weight: 680; line-height: 1.25; }
+    .about-panel > p { margin-top: 12px; }
+    .fact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 27px; border: 1px solid var(--line); background: var(--line); }
+    .fact { padding: 16px 14px; background: #0e1b30; }
+    .fact strong { display: block; color: var(--blue); font-size: 26px; line-height: 1; }
+    .fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .about-panel .button { margin-top: 24px; }
     .news { background: #0c1525; }
     .stories { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stories.three { grid-template-columns: repeat(3, 1fr); }
     .story { padding: 24px; border: 1px solid var(--line); background: var(--surface); }
     .story h3 { margin-bottom: 10px; }
+    .story .story-date { color: #8093b2; font-size: 12px; letter-spacing: .08em; }
     .story a { display: inline-flex; margin-top: 18px; color: var(--blue); font-size: 14px; text-underline-offset: 4px; }
     .story a:hover { text-decoration: underline; }
+    .news-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .archive-link { color: var(--blue); font-size: 14px; text-underline-offset: 4px; white-space: nowrap; }
+    .archive-link:hover { text-decoration: underline; }
     .contact { background: radial-gradient(ellipse at 90% 25%, #1c3a68, transparent 65%), #0c182b; }
     .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .contact p { margin-top: 14px; }
@@ -237,12 +250,14 @@
       .glass { width: min(68%, 265px); }
       .section { padding-block: 57px; }
       .section-intro, .split, .flow, .solutions, .stories { grid-template-columns: 1fr; gap: 16px; }
+      .stories.three { grid-template-columns: 1fr; }
       .section-intro { margin-bottom: 23px; }
       .flow { gap: 1px; }
       .solution-art { height: 41px; }
       .case-row { grid-template-columns: 1fr; gap: 3px; }
       .contact-inner { flex-wrap: wrap; }
       .foot-inner { align-items: flex-start; flex-direction: column; }
+      .fact-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -335,27 +350,27 @@
           <div>
             <h2 id="solutions-title"><span data-zh>产品与解决方案</span><span data-en lang="en">Products and solutions</span></h2>
           </div>
-          <p data-zh>围绕长期归档，连接存储介质、读写设备与盘库系统。</p>
-          <p data-en lang="en">Archival media, optical drives and disc libraries form the core of the long-term storage system.</p>
+          <p data-zh>三条业务线共享飞秒激光、光学成像与运动控制能力：以玻璃光存储为核心，延伸至玻璃检测与玻璃加工。</p>
+          <p data-en lang="en">Three business lines share femtosecond lasers, optical imaging and motion control: glass optical storage at the core, supported by glass inspection and processing.</p>
         </div>
         <div class="solutions">
           <article class="solution">
             <div class="solution-art" aria-hidden="true"><span class="disc"></span></div>
-            <h3><span data-zh>玻璃光盘</span><span data-en lang="en">Glass optical disc</span></h3>
-            <p data-zh>以石英玻璃为记录介质，用于长期保留数字信息。</p>
-            <p data-en lang="en">Quartz glass serves as the recording medium for preserving digital information over time.</p>
+            <h3><span data-zh>玻璃光存储</span><span data-en lang="en">Glass optical storage</span></h3>
+            <p data-zh>核心业务，覆盖GDSS-20M存储系统、刻录机与读取光驱，形成写入—归档—读取链路。</p>
+            <p data-en lang="en">The core business: GDSS-20M systems, recorders and optical readers for the write–archive–read workflow.</p>
           </article>
           <article class="solution">
             <div class="solution-art" aria-hidden="true"><span class="drive"></span></div>
-            <h3><span data-zh>光学读写设备</span><span data-en lang="en">Optical read/write equipment</span></h3>
-            <p data-zh>完成数据在玻璃光盘上的写入与读出。</p>
-            <p data-en lang="en">Equipment for writing to and reading from glass optical discs.</p>
+            <h3><span data-zh>玻璃检测</span><span data-en lang="en">Glass inspection</span></h3>
+            <p data-zh>覆盖液晶双折射、TGV、光弹与全息成像，面向玻璃内部应力与缺陷检测。</p>
+            <p data-en lang="en">Liquid-crystal birefringence, TGV, photoelastic and holographic imaging for stress and defect inspection.</p>
           </article>
           <article class="solution">
             <div class="solution-art" aria-hidden="true"><span class="library"></span></div>
-            <h3><span data-zh>盘库系统</span><span data-en lang="en">Disc library system</span></h3>
-            <p data-zh>面向批量归档场景，管理盘片和数据调阅。</p>
-            <p data-en lang="en">Manages collections of discs and supports retrieval for large archives.</p>
+            <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
+            <p data-zh>提供激光加工、TGV打孔与基板切割，面向玻璃基板与先进封装制程。</p>
+            <p data-en lang="en">Laser processing, TGV drilling and substrate cutting for glass substrates and advanced packaging.</p>
           </article>
         </div>
       </div>
@@ -389,36 +404,55 @@
       <div class="wrap split">
         <div class="split-copy">
           <h2 id="about-title"><span data-zh>关于一尧科技</span><span data-en lang="en">About YIOTTA</span></h2>
-          <p data-zh>一尧科技专注玻璃多维光存储技术研发，推进存储介质、光学读写与归档系统的工程化应用。</p>
-          <p data-en lang="en">YIOTTA develops multidimensional optical storage in glass, engineering recording media, optical equipment and archival systems for practical use.</p>
+          <p data-zh>武汉一尧科技有限责任公司由华中科技大学张静宇团队于2024年创立，定位于玻璃多维光存储技术的研发与产业化。</p>
+          <p data-en lang="en">Founded in 2024 by Prof. Zhang Jingyu’s team at Huazhong University of Science and Technology, YIOTTA develops and industrializes multidimensional optical storage in glass.</p>
         </div>
-        <div class="about-figure">
-          <strong data-zh>武汉一尧科技有限责任公司</strong>
-          <strong data-en lang="en">YIOTTA Technology</strong>
-          <p><span data-zh>中国 · 武汉</span><span data-en lang="en">Wuhan, China</span></p>
+        <div class="about-panel">
+          <strong data-zh>把时光刻进玻璃</strong>
+          <strong data-en lang="en">Write time into glass</strong>
+          <p data-zh>为全球用户提供“一尧字节”级的低成本、永久存储方案；让数据存得下、存得久、存得起。</p>
+          <p data-en lang="en">Deliver low-cost, permanent storage solutions at the “yotta-byte” scale, so data can be stored, retained and afforded.</p>
+          <div class="fact-grid" aria-label="企业介绍手册要点">
+            <div class="fact"><strong>近15年</strong><span data-zh>玻璃存储研究积累</span><span data-en lang="en">Glass-storage research</span></div>
+            <div class="fact"><strong>10项</strong><span data-zh>首席科学家美国专利</span><span data-en lang="en">US patents by the chief scientist</span></div>
+            <div class="fact"><strong>6大</strong><span data-zh>光机电技术方向</span><span data-en lang="en">Optical, mechanical and electronic disciplines</span></div>
+            <div class="fact"><strong>2地</strong><span data-zh>武汉研发 · 北京应用</span><span data-en lang="en">Wuhan R&amp;D · Beijing applications</span></div>
+          </div>
+          <a class="button" href="yiotta-company-handbook.pdf" download><span data-zh>下载企业介绍手册</span><span data-en lang="en">Download company profile</span><span class="arrow" aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
     <section class="section news" id="news" aria-labelledby="news-title">
       <div class="wrap">
-        <div class="section-intro">
+        <div class="section-intro news-heading">
           <h2 id="news-title"><span data-zh>新闻与洞察</span><span data-en lang="en">News and insights</span></h2>
+          <a class="archive-link" href="news.html"><span data-zh>查看公众号内容归档 ↗</span><span data-en lang="en">View public-account archive ↗</span></a>
         </div>
-        <div class="stories">
+        <div class="stories three">
           <article class="story">
-            <p class="section-meta"><span data-zh>标准化进展</span><span data-en lang="en">Standards development</span></p>
-            <h3><span data-zh>玻璃光盘技术要求项目登记</span><span data-en lang="en">Glass optical disc technical requirements project registered</span></h3>
-            <p data-zh>一尧科技与中国电子技术标准化研究院为项目的主要起草单位。</p>
-            <p data-en lang="en">YIOTTA and the China Electronics Standardization Institute are the project’s principal drafting organizations.</p>
-            <a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=5A7B292062FF1209E06397BE0A0A84D8"><span data-zh>查看项目登记 ↗</span><span data-en lang="en">View the project listing (Chinese) ↗</span></a>
+            <p class="section-meta"><span data-zh>行业峰会</span><span data-en lang="en">Industry summit</span></p>
+            <p class="story-date">2026-11-28</p>
+            <h3><span data-zh>共话存储新路径：张静宇受邀在2026中国数据与存储峰会发表主题报告</span><span data-en lang="en">Zhang Jingyu shares a new path for long-term storage at the 2026 China Data &amp; Storage Summit</span></h3>
+            <p data-zh>围绕长期数据存储这一行业命题，探讨用玻璃存储突破传统存储的成本与寿命瓶颈。</p>
+            <p data-en lang="en">A discussion on breaking the cost and lifespan limits of conventional storage with glass.</p>
+            <a href="https://mp.weixin.qq.com/s/TwaepzYK3W0C3Kt8JHgW_A" target="_blank" rel="noopener"><span data-zh>阅读公众号原文 ↗</span><span data-en lang="en">Read on WeChat ↗</span></a>
           </article>
           <article class="story">
-            <p class="section-meta"><span data-zh>技术成果</span><span data-en lang="en">Research and development</span></p>
-            <h3><span data-zh>玻璃多维存储技术成果介绍</span><span data-en lang="en">A closer look at multidimensional glass storage</span></h3>
-            <p data-zh>京津冀国家技术创新中心介绍了飞秒激光写入、读写光驱和盘库系统等研发成果。</p>
-            <p data-en lang="en">The National Center of Technology Innovation in Beijing–Tianjin–Hebei profiles the laser writing, optical drive and disc library technologies.</p>
-            <a href="https://www.jingjinji.cn/xwzx/ywbb/d4c0014316294b4ca5628ae961ba8b40.htm"><span data-zh>阅读报道 ↗</span><span data-en lang="en">Read the profile (Chinese) ↗</span></a>
+            <p class="section-meta"><span data-zh>展会动态</span><span data-en lang="en">Exhibition</span></p>
+            <p class="story-date">2026-11-23</p>
+            <h3><span data-zh>一尧科技玻璃存储亮相第十四届中博会</span><span data-en lang="en">YIOTTA glass storage draws attention at the 14th China Central Investment and Trade Expo</span></h3>
+            <p data-zh>玻璃存储作为硬核科技代表亮相湖北展区核心位置，展示企业在数据存储领域的技术积累。</p>
+            <p data-en lang="en">Glass storage was showcased as a frontier technology in Hubei’s exhibition area.</p>
+            <a href="https://mp.weixin.qq.com/s/QOc01X3pdiIvUuZtObvFdQ" target="_blank" rel="noopener"><span data-zh>阅读公众号原文 ↗</span><span data-en lang="en">Read on WeChat ↗</span></a>
+          </article>
+          <article class="story">
+            <p class="section-meta"><span data-zh>国家标准</span><span data-en lang="en">National standard</span></p>
+            <p class="story-date">2026-11-01</p>
+            <h3><span data-zh>玻璃光盘（GOD）国家标准启动会顺利召开</span><span data-en lang="en">National standard project for glass optical discs (GOD) gets underway</span></h3>
+            <p data-zh>一尧科技牵头参与《信息技术 玻璃光盘（GOD）技术要求》国家标准编制工作。</p>
+            <p data-en lang="en">YIOTTA is leading the drafting of the national standard for glass optical disc technical requirements.</p>
+            <a href="https://mp.weixin.qq.com/s/L-kuSS8buF3W340t_MnE9g" target="_blank" rel="noopener"><span data-zh>阅读公众号原文 ↗</span><span data-en lang="en">Read on WeChat ↗</span></a>
           </article>
         </div>
       </div>
