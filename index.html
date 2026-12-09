@@ -64,10 +64,8 @@
     .head-action { display: flex; gap: 17px; align-items: center; }
     .menu-button { display: none; }
 
-    .hero { position: relative; overflow: hidden; isolation: isolate; min-height: 735px; display: grid; align-items: center; border-bottom: 1px solid var(--line); background: var(--canvas); }
-    .hero::before { position: absolute; content: ""; inset: 0; z-index: -1; background-image: linear-gradient(90deg, #1b1b1b08 1px, transparent 1px), linear-gradient(0deg, #1b1b1b08 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg, transparent 0, black 62%); }
+    .hero { min-height: 735px; display: grid; align-items: center; border-bottom: 1px solid var(--line); background: var(--canvas); }
     .hero-inner { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(28px, 6vw, 96px); padding-block: 96px; }
-    .hero-copy { position: relative; z-index: 1; }
     .eyebrow { display: block; margin-bottom: 20px; color: #5b5953; font-size: 12px; font-weight: 600; letter-spacing: .18em; }
     h1 { font-size: clamp(52px, 8.2vw, 112px); letter-spacing: -.085em; }
     h1 strong { font-weight: inherit; color: inherit; }
@@ -79,15 +77,9 @@
     .button.primary:hover { background: #fff; color: #171717; }
     .button .arrow { font-size: 16px; line-height: 1; }
 
-    .hero-visual { position: relative; display: grid; place-items: center; min-height: 448px; aspect-ratio: 1.15; border-left: 1px solid var(--line-strong); background: repeating-linear-gradient(90deg, transparent 0 63px, #1a1a1a0b 64px 65px), repeating-linear-gradient(0deg, transparent 0 63px, #1a1a1a0b 64px 65px); }
-    .hero-visual::before { position: absolute; content: "YIOTTA / GLASS OPTICAL STORAGE"; top: 18px; right: 20px; color: #77746d; font-size: 10px; letter-spacing: .16em; }
-    .hero-visual::after { position: absolute; content: "+"; left: 20px; top: 18px; color: #77746d; font-size: 16px; font-weight: 300; }
-    .orbit { position: absolute; width: 83%; height: 76%; border: 1px solid #89867e; border-radius: 0; transform: rotate(-12deg) skewX(-12deg); }
-    .orbit.outer { width: 96%; height: 88%; opacity: .6; transform: rotate(-12deg) skewX(-12deg); }
-    .beam { position: absolute; width: 112%; height: 1px; z-index: -1; background: #222; box-shadow: none; transform: rotate(-27deg); }
-    .glass { position: absolute; width: min(62%, 390px); aspect-ratio: 1.12; border: 1px solid #171717; border-radius: 0; display: grid; place-items: center; transform: rotate(-10deg); background: linear-gradient(135deg, transparent 0 46%, #171717 46.2% 46.8%, transparent 47%), repeating-linear-gradient(90deg, transparent 0 28px, #252525 29px 30px), repeating-linear-gradient(0deg, transparent 0 28px, #252525 29px 30px); box-shadow: 16px 16px 0 -15px var(--canvas), 16px 16px 0 -14px #171717; }
-    .glass::before { position: absolute; content: ""; inset: 13%; border: 1px solid #171717; border-radius: 0; background: linear-gradient(90deg, transparent 49%, #171717 49.4% 50.6%, transparent 51%), linear-gradient(0deg, transparent 49%, #171717 49.4% 50.6%, transparent 51%); mask-image: none; }
-    .glass::after { position: absolute; content: ""; inset: 28%; border-radius: 0; border: 1px dashed #55524c; background: transparent; mask-image: none; }
+    .hero-visual { min-width: 0; }
+    .hero-visual img { display: block; width: 100%; height: auto; background: #e7e3dd; }
+    .hero-visual figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; text-align: right; }
 
     .section { padding-block: clamp(78px, 9vw, 132px); border-bottom: 1px solid var(--line); }
     .section h2 { font-size: clamp(34px, 4.8vw, 64px); letter-spacing: -.07em; }
@@ -170,7 +162,6 @@
       .js .menu-button { display: inline-block; }
       .hero { min-height: 590px; }
       .hero-inner { gap: 10px; }
-      .hero-visual { min-height: 300px; }
     }
     @media (max-width: 620px) {
       .wrap { width: calc(100% - 38px); }
@@ -180,11 +171,9 @@
       .brand-name { font-size: 15px; }
       .product-nav { min-height: 38px; gap: 5px; padding: 6px 8px; }
       .nav { gap: 9px 16px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 7px; padding-block: 60px 28px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 26px; padding-block: 60px 28px; }
       .hero-copy p { margin-top: 18px; }
       .hero-actions { margin-top: 24px; }
-      .hero-visual { margin-inline: 4%; aspect-ratio: 1.35; min-height: 235px; max-height: 305px; }
-      .glass { width: min(68%, 265px); }
       .section { padding-block: 62px; }
       .section-intro, .split, .flow { grid-template-columns: 1fr; gap: 0; }
       .section-intro { margin-bottom: 25px; gap: 18px; }
@@ -249,9 +238,10 @@
             <a class="button" href="#contact"><span data-zh>商务合作</span><span data-en lang="en">Partner with us</span></a>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="orbit outer"></div><div class="orbit"></div><div class="beam"></div><div class="glass"></div>
-        </div>
+        <figure class="hero-visual">
+          <img src="hero-glass-optical-disc.webp" width="1280" height="960" alt="" fetchpriority="high">
+          <figcaption><span data-zh>玻璃光盘示意图</span><span data-en lang="en">Glass optical disc illustration</span></figcaption>
+        </figure>
       </div>
     </section>
 
