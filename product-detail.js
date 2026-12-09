@@ -6,7 +6,7 @@ const productLines = {
 
 const products = {
   'gdss-system': {
-    line: 'storage', page: 12,
+    line: 'storage', page: 10,
     name: ['GDSS-20M 玻璃光盘存储系统', 'GDSS-20M glass disc storage system'],
     summary: ['将激光刻写、自动盘库与回读校验集成在一台机柜中，支持长期归档、按需调阅与数据校验。', 'A single cabinet integrates laser writing, an automated disc library and read-back verification for long-term archives and on-demand retrieval.'],
     principles: [
@@ -26,7 +26,7 @@ const products = {
     ],
   },
   'gdss-writer': {
-    line: 'storage', page: 13,
+    line: 'storage', page: 11,
     name: ['玻璃光盘刻录机', 'Glass disc writer'],
     summary: ['GDSS-20M 系列桌面级写入设备，可就近部署在数据产生现场，用于单机刻写与小批量归档。', 'A desktop writer in the GDSS-20M series, designed for deployment near the data source and for small archival batches.'],
     principles: [
@@ -44,7 +44,7 @@ const products = {
     ],
   },
   'gdss-reader': {
-    line: 'storage', page: 13,
+    line: 'storage', page: 11,
     name: ['玻璃光盘读取光驱', 'Glass disc reader'],
     summary: ['独立只读光驱，适用于现有归档流程中的光盘调阅、异地回读和定期校验。', 'An independent read-only drive for disc retrieval, off-site read-back and periodic verification.'],
     principles: [
@@ -62,7 +62,7 @@ const products = {
     ],
   },
   'glass-disc': {
-    line: 'storage', page: 14,
+    line: 'storage', page: 12,
     name: ['玻璃光盘（GOD）', 'Glass optical disc (GOD)'],
     summary: ['以石英玻璃为介质，用于一次写入、后续可多次调阅的长期归档。', 'Fused-silica media for long-term archives written once and read multiple times.'],
     principles: [
@@ -81,7 +81,7 @@ const products = {
     ],
   },
   lc: {
-    line: 'inspection', page: 16,
+    line: 'inspection', page: 14,
     name: ['液晶双折射显微镜', 'Liquid-crystal birefringence microscope'],
     summary: ['通过偏振光观察样品中的光程差，用于量化玻璃内部应力分布。', 'Uses polarized light to measure optical retardation and quantify internal stress distribution in glass.'],
     principles: [
@@ -100,7 +100,7 @@ const products = {
     ],
   },
   tgv: {
-    line: 'inspection', page: 17,
+    line: 'inspection', page: 15,
     name: ['TGV 玻璃检测系统', 'Through-glass via (TGV) inspection system'],
     summary: ['测量玻璃通孔的几何特征并识别孔口缺陷，覆盖打样验证和产线全检。', 'Measures through-glass via geometry and detects edge defects, from prototype validation to in-line inspection.'],
     principles: [
@@ -119,7 +119,7 @@ const products = {
     ],
   },
   photoelastic: {
-    line: 'inspection', page: 18,
+    line: 'inspection', page: 16,
     name: ['光弹式双折射测量', 'Photoelastic birefringence measurement'],
     summary: ['测量玻璃与晶体的微弱双折射，覆盖关键区域精测和大面积应力扫描。', 'Measures weak birefringence in glass and crystals, from detailed region measurements to large-area stress scans.'],
     principles: [
@@ -138,7 +138,7 @@ const products = {
     ],
   },
   holography: {
-    line: 'inspection', page: 19,
+    line: 'inspection', page: 17,
     name: ['全息成像测量', 'Holographic imaging and metrology'],
     summary: ['利用数字全息进行非接触测量，获取样品的相位图、三维形貌或缺陷分布。', 'Digital holography enables non-contact measurement of phase, 3D profiles and defect distributions.'],
     principles: [
@@ -157,7 +157,7 @@ const products = {
     ],
   },
   ultralab: {
-    line: 'processing', page: 21,
+    line: 'processing', page: 19,
     name: ['ULTRALAB 桌面级飞秒微纳加工工作站', 'ULTRALAB desktop femtosecond fabrication workstation'],
     summary: ['为高校、科研机构与企业研发部门设计的桌面级平台，用于打样及小批量微纳加工。', 'A desktop microfabrication platform for research labs and industrial R&D, designed for prototyping and small batches.'],
     principles: [
@@ -181,7 +181,7 @@ const products = {
     ],
   },
   'processing-line': {
-    line: 'processing', page: 22,
+    line: 'processing', page: 20,
     name: ['工业级加工、打孔与切割设备', 'Industrial processing, drilling and cutting equipment'],
     summary: ['五款面向产线的设备，覆盖玻璃激光加工、通孔阵列制备与基板划片。', 'Five production-oriented systems for glass laser processing, via-array fabrication and substrate dicing.'],
     principles: [
@@ -269,7 +269,7 @@ function renderProduct(english) {
   );
   document.getElementById('detail-navigation').setAttribute('aria-label', english ? 'Product detail navigation' : '产品详情导航');
   document.getElementById('product-contact').href = home + '#contact';
-  document.getElementById('product-handbook').href = 'yiotta-company-handbook.pdf#page=' + product.page;
+  document.getElementById('product-handbook').href = 'yiotta-product-handbook.pdf#page=' + product.page;
   detail.hidden = false;
 }
 
