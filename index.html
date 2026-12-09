@@ -6,6 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。">
   <title>一尧科技 · 探索数据存储的未来</title>
+  <link rel="stylesheet" href="news-layout.css">
+  <link rel="stylesheet" href="product-catalog.css">
   <style>
     :root {
       color-scheme: light;
@@ -43,6 +45,21 @@
     .nav { display: flex; align-items: center; gap: clamp(15px, 2vw, 31px); margin-inline: auto; }
     .nav a, .language, .menu-button { color: #5f5d57; font-size: 13px; white-space: nowrap; letter-spacing: .04em; }
     .nav a:hover, .language:hover, .menu-button:hover { color: var(--ink); }
+    .nav a.product-nav, .product-nav {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .nav a.product-nav:hover, .product-nav:hover { background: var(--surface); color: var(--ink); }
+    .head-action .product-nav { display: none; }
     .language, .menu-button { border: 0; background: transparent; cursor: pointer; padding: 8px 0; }
     .head-action { display: flex; gap: 17px; align-items: center; }
     .menu-button { display: none; }
@@ -80,20 +97,8 @@
     .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
     .flow li { min-height: 200px; padding: 30px 28px 30px 0; }
     .flow li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-    .flow h3, .solution h3, .story h3 { font-size: clamp(19px, 2.3vw, 25px); }
-    .flow p, .solution p { margin-top: 13px; font-size: 15px; }
-    .section-meta { color: #77746d; font-size: 11px; padding-bottom: 13px; margin-bottom: 16px; border-bottom: 1px solid var(--line); letter-spacing: .14em; }
-    .solutions { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-    .solution { min-height: 286px; padding: 30px 28px 30px 0; background: transparent; }
-    .solution + .solution { padding-left: 28px; border-left: 1px solid var(--line); }
-    .solution-art { height: 68px; display: flex; align-items: center; margin-bottom: 19px; }
-    .disc, .drive, .library { display: block; width: 38px; position: relative; border: 1px solid #222; }
-    .disc { height: 38px; border-radius: 50%; }
-    .disc::before { content: ""; position: absolute; inset: 12px; border: 1px solid #222; border-radius: 50%; }
-    .drive { height: 26px; }
-    .drive::before { content: ""; position: absolute; inset: 7px 7px auto; height: 1px; background: #222; }
-    .drive::after { content: ""; position: absolute; inset: auto 7px 6px auto; width: 3px; height: 3px; border-radius: 50%; background: #222; }
-    .library { height: 36px; background: repeating-linear-gradient(0deg, transparent 0 10px, #222 10px 11px); }
+    .flow h3 { font-size: clamp(19px, 2.3vw, 25px); }
+    .flow p { margin-top: 13px; font-size: 15px; }
 
     .use-cases { background: #f8f7f3; }
     .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
@@ -114,15 +119,7 @@
     .fact strong { display: block; color: var(--ink); font-size: 26px; line-height: 1; font-weight: 600; }
     .fact span { display: block; margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.45; }
     .about-panel .button { margin-top: 24px; }
-    .stories { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-    .stories.three { grid-template-columns: repeat(3, 1fr); }
-    .story { min-height: 310px; padding: 26px 24px 26px 0; background: transparent; }
-    .story + .story { padding-left: 24px; border-left: 1px solid var(--line); }
-    .story h3 { margin-bottom: 11px; }
-    .story .story-date { color: #77746d; font-size: 11px; letter-spacing: .12em; }
-    .story a { display: inline-flex; margin-top: 18px; color: var(--ink); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
-    .story a:hover { color: #77746d; }
-    .news-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .news-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 20px; }
     .archive-link { color: var(--ink); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
     .archive-link:hover { color: #77746d; }
     .contact { background: var(--canvas); }
@@ -143,6 +140,8 @@
       .head-inner { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
       .nav { order: 3; flex: 0 0 100%; margin: 0; padding: 0 0 12px; flex-wrap: wrap; }
       .nav a { padding-block: 5px; }
+      .nav a.product-nav { display: none; }
+      .head-action .product-nav { display: inline-flex; }
       .js .nav { display: none; }
       .js .nav.open { display: flex; }
       .js .menu-button { display: inline-block; }
@@ -154,6 +153,9 @@
       .wrap { width: calc(100% - 38px); }
       .head-inner { min-height: 65px; }
       .brand-logo { width: 48px; height: 48px; }
+      .head-inner, .head-action, .brand { gap: 8px; }
+      .brand-name { font-size: 15px; }
+      .product-nav { min-height: 38px; gap: 5px; padding: 6px 8px; }
       .nav { gap: 9px 16px; }
       .hero-inner { grid-template-columns: 1fr; gap: 7px; padding-block: 60px 28px; }
       .hero-copy p { margin-top: 18px; }
@@ -161,12 +163,10 @@
       .hero-visual { margin-inline: 4%; aspect-ratio: 1.35; min-height: 235px; max-height: 305px; }
       .glass { width: min(68%, 265px); }
       .section { padding-block: 62px; }
-      .section-intro, .split, .flow, .solutions, .stories { grid-template-columns: 1fr; gap: 0; }
-      .stories.three { grid-template-columns: 1fr; }
+      .section-intro, .split, .flow { grid-template-columns: 1fr; gap: 0; }
       .section-intro { margin-bottom: 25px; gap: 18px; }
-      .flow li, .solution, .story { min-height: 0; padding: 24px 0; }
-      .flow li + li, .solution + .solution, .story + .story { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-      .solution-art { height: 41px; }
+      .flow li { min-height: 0; padding: 24px 0; }
+      .flow li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
       .case-row { grid-template-columns: 1fr; gap: 3px; }
       .contact-inner { flex-wrap: wrap; }
       .foot-inner { align-items: flex-start; flex-direction: column; }
@@ -189,13 +189,14 @@
       </a>
       <nav class="nav" id="site-nav" aria-label="主导航">
         <a href="#technology"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></a>
-        <a href="#solutions"><span data-zh>产品与解决方案</span><span data-en lang="en">Solutions</span></a>
+        <a class="product-nav" href="#solutions"><span data-zh>产品与解决方案</span><span data-en lang="en">Products &amp; Solutions</span><span aria-hidden="true">↓</span></a>
         <a href="#applications"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></a>
         <a href="#about"><span data-zh>关于我们</span><span data-en lang="en">About</span></a>
-        <a href="#news"><span data-zh>新闻与洞察</span><span data-en lang="en">News</span></a>
+        <a href="#news"><span data-zh>新闻与活动</span><span data-en lang="en">News</span></a>
         <a href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
       </nav>
       <div class="head-action">
+        <a class="product-nav" href="#solutions"><span data-zh>产品</span><span data-en lang="en">Products</span><span aria-hidden="true">↓</span></a>
         <button type="button" class="language" id="language" hidden>
           <span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span>
         </button>
@@ -267,26 +268,128 @@
           <p data-zh>三条业务线共享飞秒激光、光学成像与运动控制能力：以玻璃光存储为核心，延伸至玻璃检测与玻璃加工。</p>
           <p data-en lang="en">Three business lines share femtosecond lasers, optical imaging and motion control: glass optical storage at the core, supported by glass inspection and processing.</p>
         </div>
-        <div class="solutions">
-          <article class="solution">
-            <div class="solution-art" aria-hidden="true"><span class="disc"></span></div>
-            <h3><span data-zh>玻璃光存储</span><span data-en lang="en">Glass optical storage</span></h3>
-            <p data-zh>核心业务，覆盖GDSS-20M存储系统、刻录机与读取光驱，形成写入—归档—读取链路。</p>
-            <p data-en lang="en">The core business: GDSS-20M systems, recorders and optical readers for the write–archive–read workflow.</p>
-          </article>
-          <article class="solution">
-            <div class="solution-art" aria-hidden="true"><span class="drive"></span></div>
-            <h3><span data-zh>玻璃检测</span><span data-en lang="en">Glass inspection</span></h3>
-            <p data-zh>覆盖液晶双折射、TGV、光弹与全息成像，面向玻璃内部应力与缺陷检测。</p>
-            <p data-en lang="en">Liquid-crystal birefringence, TGV, photoelastic and holographic imaging for stress and defect inspection.</p>
-          </article>
-          <article class="solution">
-            <div class="solution-art" aria-hidden="true"><span class="library"></span></div>
-            <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
-            <p data-zh>提供激光加工、TGV打孔与基板切割，面向玻璃基板与先进封装制程。</p>
-            <p data-en lang="en">Laser processing, TGV drilling and substrate cutting for glass substrates and advanced packaging.</p>
-          </article>
+        <div class="catalog">
+          <details open>
+            <summary>
+              <h3><span data-zh>玻璃光存储</span><span data-en lang="en">Glass optical storage</span></h3>
+              <span class="catalog-summary"><span data-zh>存储系统、刻录机、读取光驱与玻璃光盘</span><span data-en lang="en">Storage system, writer, reader and glass optical discs</span></span>
+              <span class="catalog-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="catalog-grid">
+              <article class="catalog-card">
+                <img src="product-gdss-system.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>GDSS-20M 玻璃光盘存储系统</span><span data-en lang="en">GDSS-20M glass disc storage system</span></h4>
+                <p data-zh>将飞秒激光写入、自动换盘和回读校验集成在一台机柜中，面向档案馆、数据中心和大科学装置的冷数据归档。</p>
+                <p data-en lang="en">Integrates femtosecond laser writing, automated disc exchange and read-back verification for cold-data archives in data centers, archives and large research facilities.</p>
+                <p class="catalog-spec"><span data-zh>单库容量 200 PB，含自动换盘机构。</span><span data-en lang="en">200 PB per disc library, with automated disc exchange.</span></p>
+              </article>
+              <article class="catalog-card">
+                <img src="product-gdss-writer.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>玻璃光盘刻录机</span><span data-en lang="en">Glass disc writer</span></h4>
+                <p data-zh>桌面级写入设备，一次装载即可完成整盘刻写。可在实验室、产线或机房就近部署，用于小批量归档与离线交付。</p>
+                <p data-en lang="en">A desktop writer that records an entire disc in one load. It can be deployed near the data source for small-batch archiving and offline delivery.</p>
+              </article>
+              <article class="catalog-card">
+                <img src="product-gdss-reader.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>玻璃光盘读取光驱</span><span data-en lang="en">Glass disc reader</span></h4>
+                <p data-zh>独立的只读设备，可接入现有归档流程，无需搭配刻录机即可在异地调阅或定期校验数据。</p>
+                <p data-en lang="en">An independent read-only drive for existing archive workflows. Supports remote retrieval and periodic verification without a writer.</p>
+              </article>
+              <article class="catalog-card">
+                <img src="product-glass-disc.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>玻璃光盘（GOD）</span><span data-en lang="en">Glass optical disc (GOD)</span></h4>
+                <p data-zh>一次写入的玻璃存储介质。通过飞秒激光在玻璃内部记录数据，支持离线保存。</p>
+                <p data-en lang="en">A write-once glass medium. A femtosecond laser records data inside the glass for offline retention.</p>
+                <p class="catalog-spec"><span data-zh>盘片直径 120 mm、厚 2 mm。单盘理论容量最高 360 TB。</span><span data-en lang="en">120 mm diameter × 2 mm thick. Theoretical capacity up to 360 TB per disc.</span></p>
+              </article>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <h3><span data-zh>玻璃检测</span><span data-en lang="en">Glass inspection</span></h3>
+              <span class="catalog-summary"><span data-zh>液晶双折射、TGV、光弹与全息成像，共 12 款</span><span data-en lang="en">12 models across liquid-crystal birefringence, TGV, photoelastic and holographic inspection</span></span>
+              <span class="catalog-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="catalog-grid catalog-families">
+              <article class="catalog-card">
+                <img src="product-lc.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>液晶双折射显微镜</span><span data-en lang="en">Liquid-crystal birefringence microscopy</span></h4>
+                <p data-zh>利用液晶元件与偏振光测量光程差，输出应力分布与剖面曲线，用于玻璃基板、显示盖板和特种玻璃检测。</p>
+                <p data-en lang="en">Measures optical retardation with liquid-crystal modulation and polarized light to map stress in glass substrates, display cover glass and specialty glass.</p>
+                <dl class="catalog-models">
+                  <div><dt><span data-zh>液晶绿光（手动）</span><span data-en lang="en">Green light · manual</span></dt><dd><span data-zh>绿光光源与手动载物台，用于抽检和样品验证。</span><span data-en lang="en">Green light source and manual stage for spot checks and sample validation.</span></dd></div>
+                  <div><dt><span data-zh>液晶红外（手动）</span><span data-en lang="en">Infrared · manual</span></dt><dd><span data-zh>长波光源，用于厚样或镀膜件的内应力检测。</span><span data-en lang="en">Long-wavelength source for internal stress in thick or coated samples.</span></dd></div>
+                  <div><dt><span data-zh>液晶绿光（电动）</span><span data-en lang="en">Green light · motorized</span></dt><dd><span data-zh>电动载物台支持网格采点和整片成图。</span><span data-en lang="en">Motorized stage for grid sampling and full-sheet mapping.</span></dd></div>
+                </dl>
+              </article>
+              <article class="catalog-card">
+                <img src="product-tgv.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>TGV 玻璃检测系统</span><span data-en lang="en">Through-glass via (TGV) inspection</span></h4>
+                <p data-zh>扫描通孔阵列，测量孔径、圆度、锥度和孔位偏差，并识别崩边及裂纹。</p>
+                <p data-en lang="en">Scans via arrays to measure diameter, roundness, taper and position, and detects chipping and cracks.</p>
+                <dl class="catalog-models">
+                  <div><dt><span data-zh>TGV 低配版</span><span data-en lang="en">TGV · standard</span></dt><dd><span data-zh>基础光学配置与手动上下料，用于样品验证和来料抽检。</span><span data-en lang="en">Standard optics and manual loading for sample validation and incoming spot checks.</span></dd></div>
+                  <div><dt><span data-zh>液晶 TGV 高配版</span><span data-en lang="en">Liquid-crystal TGV · advanced</span></dt><dd><span data-zh>液晶光学配置，提高分辨率与成像质量，适合中小批量全检。</span><span data-en lang="en">Liquid-crystal optics for higher-resolution imaging and full inspection of small to mid-sized batches.</span></dd></div>
+                  <div><dt><span data-zh>液晶 TGV 高通量</span><span data-en lang="en">Liquid-crystal TGV · high throughput</span></dt><dd><span data-zh>自动上下料与多工位并行，适合产线全检。</span><span data-en lang="en">Automated loading and parallel stations for in-line inspection.</span></dd></div>
+                </dl>
+              </article>
+              <article class="catalog-card">
+                <img src="product-photoelastic.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>光弹式双折射测量</span><span data-en lang="en">Photoelastic birefringence measurement</span></h4>
+                <p data-zh>通过光弹调制提取微弱双折射信号，支持局部精测与大面积扫描，输出应力分布、光程差数据与检测报告。</p>
+                <p data-en lang="en">Uses photoelastic modulation to detect weak birefringence signals and produce stress maps, retardation data and reports.</p>
+                <dl class="catalog-models">
+                  <div><dt><span data-zh>光弹显微镜（电动）</span><span data-en lang="en">Photoelastic microscope · motorized</span></dt><dd><span data-zh>小视场高分辨率，用于关键区域精测。</span><span data-en lang="en">High-resolution measurement of selected areas.</span></dd></div>
+                  <div><dt><span data-zh>光弹式测量系统</span><span data-en lang="en">Photoelastic measurement system</span></dt><dd><span data-zh>提供分析软件与报告输出，用于实验室建标及来料检验。</span><span data-en lang="en">Analysis software and report export for lab reference measurements and incoming inspection.</span></dd></div>
+                  <div><dt><span data-zh>光弹式高通量</span><span data-en lang="en">Photoelastic system · high throughput</span></dt><dd><span data-zh>自动上下料，面向连续批量检测。</span><span data-en lang="en">Automated loading for continuous batch inspection.</span></dd></div>
+                </dl>
+              </article>
+              <article class="catalog-card">
+                <img src="product-holography.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>全息成像测量</span><span data-en lang="en">Holographic imaging and metrology</span></h4>
+                <p data-zh>以数字全息进行非接触测量，单次曝光获取整个视场的相位信息，用于分析三维形貌、厚度变化与缺陷。</p>
+                <p data-en lang="en">Uses digital holography to capture phase data across the field of view in one exposure, supporting non-contact measurement of 3D profiles, thickness variations and defects.</p>
+                <dl class="catalog-models">
+                  <div><dt><span data-zh>全息显微系统</span><span data-en lang="en">Holographic microscopy system</span></dt><dd><span data-zh>小视场、高横向分辨率，用于小样品精细测量。</span><span data-en lang="en">Small field of view and high lateral resolution for detailed sample measurements.</span></dd></div>
+                  <div><dt><span data-zh>全息大幅面</span><span data-en lang="en">Large-area holographic system</span></dt><dd><span data-zh>拼接视场以覆盖整片玻璃和面板级样品。</span><span data-en lang="en">Stitches fields of view to cover full glass sheets or panel-scale samples.</span></dd></div>
+                  <div><dt><span data-zh>全息高通量系统</span><span data-en lang="en">High-throughput holographic system</span></dt><dd><span data-zh>自动上下料与批量输出，面向产线全检。</span><span data-en lang="en">Automated loading and batch reporting for in-line inspection.</span></dd></div>
+                </dl>
+              </article>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
+              <span class="catalog-summary"><span data-zh>玻璃激光加工、打孔与切割，共 6 款</span><span data-en lang="en">Six models for laser processing, drilling and cutting</span></span>
+              <span class="catalog-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="catalog-grid catalog-families catalog-processing">
+              <article class="catalog-card">
+                <img src="product-ultralab.webp" alt="" loading="lazy" decoding="async">
+                <h4><span data-zh>ULTRALAB 桌面级飞秒微纳加工工作站</span><span data-en lang="en">ULTRALAB desktop femtosecond fabrication workstation</span></h4>
+                <p data-zh>面向实验室打样与小批量加工。集成全风冷飞秒激光器与纳米级运动控制，可用于透明材料内加工、三维光波导直写、微流控、TGV 微孔和双光子 3D 打印。</p>
+                <p data-en lang="en">An air-cooled workstation for prototyping and small batches, supporting internal processing of transparent materials, 3D waveguide writing, microfluidics, TGV microvias and two-photon 3D printing.</p>
+                <p class="catalog-spec"><span data-zh>波长 1035 ± 5 nm，功率 &gt;10 W，重复频率 1 MHz。</span><span data-en lang="en">1035 ± 5 nm wavelength, &gt;10 W output power and 1 MHz repetition rate.</span></p>
+              </article>
+              <article class="catalog-card">
+                <figure><img class="catalog-processing-photo" src="product-processing-line.webp" alt="" loading="lazy" decoding="async"></figure>
+                <h4><span data-zh>工业级加工、打孔与切割设备</span><span data-en lang="en">Industrial processing, drilling and cutting equipment</span></h4>
+                <dl class="catalog-models">
+                  <div><dt><span data-zh>工业级玻璃激光加工系统</span><span data-en lang="en">Industrial glass laser processing system</span></dt><dd><span data-zh>落地机柜与封闭光路，适合产线连续运行。</span><span data-en lang="en">Floor-standing enclosure with an enclosed beam path for continuous production.</span></dd></div>
+                  <div><dt><span data-zh>高通量玻璃激光加工系统</span><span data-en lang="en">High-throughput glass laser processing system</span></dt><dd><span data-zh>通过多工位或自动上下料，按产线节拍批量加工。</span><span data-en lang="en">Multi-station or automated loading configurations for batch processing at line speed.</span></dd></div>
+                  <div><dt><span data-zh>TGV 玻璃打孔系统</span><span data-en lang="en">TGV glass drilling system</span></dt><dd><span data-zh>面向玻璃通孔阵列的批量打孔。</span><span data-en lang="en">Batch drilling of through-glass via arrays.</span></dd></div>
+                  <div><dt><span data-zh>振镜 + 贝塞尔玻璃打孔系统</span><span data-en lang="en">Galvanometer and Bessel-beam glass drilling system</span></dt><dd><span data-zh>将振镜扫描与贝塞尔光束结合，适合厚板与异形孔。</span><span data-en lang="en">Combines galvanometer scanning with a Bessel beam for thick substrates and irregular holes.</span></dd></div>
+                  <div><dt><span data-zh>玻璃基板切割系统</span><span data-en lang="en">Glass substrate cutting system</span></dt><dd><span data-zh>用于玻璃基板划片与外形切割。</span><span data-en lang="en">Dicing and contour cutting for glass substrates.</span></dd></div>
+                </dl>
+              </article>
+            </div>
+          </details>
         </div>
+        <div class="catalog-cta">
+          <a class="button primary" href="#contact"><span data-zh>咨询产品与选型</span><span data-en lang="en">Discuss your requirements</span></a>
+          <a class="button" href="yiotta-company-handbook.pdf#page=10"><span data-zh>查看企业手册产品页</span><span data-en lang="en">View the company handbook</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="catalog-note"><span data-zh>具体配置与交付规格以确认的产品资料为准。</span><span data-en lang="en">Configurations and delivery specifications are subject to confirmation.</span></p>
       </div>
     </section>
 
@@ -340,33 +443,63 @@
     <section class="section news" id="news" aria-labelledby="news-title">
       <div class="wrap">
         <div class="section-intro news-heading">
-          <h2 id="news-title"><span data-zh>新闻与洞察</span><span data-en lang="en">News and insights</span></h2>
+          <h2 id="news-title"><span data-zh>新闻与活动</span><span data-en lang="en">News and events</span></h2>
           <a class="archive-link" href="news.html"><span data-zh>查看公众号内容归档 ↗</span><span data-en lang="en">View public-account archive ↗</span></a>
         </div>
-        <div class="stories three">
-          <article class="story">
-            <p class="section-meta"><span data-zh>行业峰会</span><span data-en lang="en">Industry summit</span></p>
-            <p class="story-date">2026-11-28</p>
-            <h3><span data-zh>共话存储新路径：张静宇受邀在2026中国数据与存储峰会发表主题报告</span><span data-en lang="en">Zhang Jingyu shares a new path for long-term storage at the 2026 China Data &amp; Storage Summit</span></h3>
-            <p data-zh>围绕长期数据存储这一行业命题，探讨用玻璃存储突破传统存储的成本与寿命瓶颈。</p>
-            <p data-en lang="en">A discussion on breaking the cost and lifespan limits of conventional storage with glass.</p>
-            <a href="https://mp.weixin.qq.com/s/TwaepzYK3W0C3Kt8JHgW_A" target="_blank" rel="noopener"><span data-zh>阅读公众号原文 ↗</span><span data-en lang="en">Read on WeChat ↗</span></a>
+        <div class="news-featured">
+          <article>
+            <a class="news-lead" href="https://mp.weixin.qq.com/s/TwaepzYK3W0C3Kt8JHgW_A" target="_blank" rel="noopener">
+              <img src="news-2026-11-28.webp" alt="" loading="lazy" decoding="async">
+              <span class="news-category"><span data-zh>行业峰会</span><span data-en lang="en">Industry summit</span></span>
+              <h3><span data-zh>张静宇在中国数据与存储峰会分享玻璃存储新路径</span><span data-en lang="en">Zhang Jingyu presents a new approach to glass storage at the China Data &amp; Storage Summit</span></h3>
+              <time datetime="2026-11-28">2026-11-28</time>
+            </a>
           </article>
-          <article class="story">
-            <p class="section-meta"><span data-zh>展会动态</span><span data-en lang="en">Exhibition</span></p>
-            <p class="story-date">2026-11-23</p>
-            <h3><span data-zh>一尧科技玻璃存储亮相第十四届中博会</span><span data-en lang="en">YIOTTA glass storage draws attention at the 14th China Central Investment and Trade Expo</span></h3>
-            <p data-zh>玻璃存储作为硬核科技代表亮相湖北展区核心位置，展示企业在数据存储领域的技术积累。</p>
-            <p data-en lang="en">Glass storage was showcased as a frontier technology in Hubei’s exhibition area.</p>
-            <a href="https://mp.weixin.qq.com/s/QOc01X3pdiIvUuZtObvFdQ" target="_blank" rel="noopener"><span data-zh>阅读公众号原文 ↗</span><span data-en lang="en">Read on WeChat ↗</span></a>
+          <article>
+            <a class="news-lead" href="https://mp.weixin.qq.com/s/QOc01X3pdiIvUuZtObvFdQ" target="_blank" rel="noopener">
+              <img src="news-2026-11-23.webp" alt="" loading="lazy" decoding="async">
+              <span class="news-category"><span data-zh>展会动态</span><span data-en lang="en">Exhibition</span></span>
+              <h3><span data-zh>一尧科技玻璃存储亮相第十四届中博会</span><span data-en lang="en">YIOTTA showcases glass storage at the 14th Expo Central China</span></h3>
+              <time datetime="2026-11-23">2026-11-23</time>
+            </a>
           </article>
-          <article class="story">
-            <p class="section-meta"><span data-zh>国家标准</span><span data-en lang="en">National standard</span></p>
-            <p class="story-date">2026-11-01</p>
-            <h3><span data-zh>玻璃光盘（GOD）国家标准启动会顺利召开</span><span data-en lang="en">National standard project for glass optical discs (GOD) gets underway</span></h3>
-            <p data-zh>一尧科技牵头参与《信息技术 玻璃光盘（GOD）技术要求》国家标准编制工作。</p>
-            <p data-en lang="en">YIOTTA is leading the drafting of the national standard for glass optical disc technical requirements.</p>
-            <a href="https://mp.weixin.qq.com/s/L-kuSS8buF3W340t_MnE9g" target="_blank" rel="noopener"><span data-zh>阅读公众号原文 ↗</span><span data-en lang="en">Read on WeChat ↗</span></a>
+        </div>
+        <div class="news-briefs">
+          <article>
+            <a class="news-brief" href="https://mp.weixin.qq.com/s/0rEw8m5DcJTe3Z6ACV8kHw" target="_blank" rel="noopener">
+              <img src="news-2026-11-27.webp" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3><span data-zh>新面孔，新力量｜一尧科技新员工欢迎会</span><span data-en lang="en">YIOTTA welcomes its newest team members</span></h3>
+                <time datetime="2026-11-27">2026-11-27</time>
+              </div>
+            </a>
+          </article>
+          <article>
+            <a class="news-brief" href="https://mp.weixin.qq.com/s/dBaheK8XL9fV_qG-5xWEFw" target="_blank" rel="noopener">
+              <img src="news-2026-11-11.webp" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3><span data-zh>张静宇谈玻璃光存储：从原理创新到工程实践</span><span data-en lang="en">Zhang Jingyu discusses glass storage from research to engineering</span></h3>
+                <time datetime="2026-11-11">2026-11-11</time>
+              </div>
+            </a>
+          </article>
+          <article>
+            <a class="news-brief" href="https://mp.weixin.qq.com/s/L-kuSS8buF3W340t_MnE9g" target="_blank" rel="noopener">
+              <img src="news-2026-11-01.webp" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3><span data-zh>玻璃光盘（GOD）国家标准编制工作启动</span><span data-en lang="en">Work begins on the national standard for glass optical discs</span></h3>
+                <time datetime="2026-11-01">2026-11-01</time>
+              </div>
+            </a>
+          </article>
+          <article>
+            <a class="news-brief" href="https://mp.weixin.qq.com/s/GC7UDjMtLnPJ_e7COwbSMw" target="_blank" rel="noopener">
+              <img src="news-2026-09-22.webp" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3><span data-zh>一尧科技启动「初光计划」2027校园招聘</span><span data-en lang="en">YIOTTA launches its 2027 graduate recruitment program</span></h3>
+                <time datetime="2026-09-22">2026-09-22</time>
+              </div>
+            </a>
           </article>
         </div>
       </div>
