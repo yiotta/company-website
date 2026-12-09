@@ -1,696 +1,961 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。">
-  <title>一尧科技 · 探索数据存储的未来</title>
-  <link rel="stylesheet" href="news-layout.css">
-  <link rel="stylesheet" href="product-catalog.css">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #171717;
-      --muted: #6c6a64;
-      --line: #d2d0ca;
-      --line-strong: #9d9a92;
-      --canvas: #f4f2ed;
-      --surface: #fffdfa;
-      --soft: #eceae4;
-      --width: 1280px;
-      font-family: "Arial", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。">
+<title>一尧科技 · 探索数据存储的未来</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #171717;
+  --muted: #6c6a64;
+  --line: #d2d0ca;
+  --line-strong: #9d9a92;
+  --canvas: #f4f2ed;
+  --surface: #fffdfa;
+  --soft: #eceae4;
+  --width: 1280px;
+  --glass-hi: rgba(255, 253, 250, .74);
+  --glass-lo: rgba(255, 253, 250, .40);
+  --edge: rgba(255, 255, 255, .78);
+  --shadow: 0 30px 60px -38px rgba(23, 23, 23, .26), 0 2px 6px rgba(23, 23, 23, .04);
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-    html[lang="zh-CN"] [data-en], html[lang="en"] [data-zh] { display: none; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.65; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #171717; outline-offset: 5px; }
-    h1, h2, h3, p, figure { margin: 0; }
-    h1, h2, h3 { line-height: 1.15; text-wrap: balance; font-weight: 500; }
-    p { color: var(--muted); }
-    .wrap { width: min(var(--width), calc(100% - 88px)); margin-inline: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+html[lang="zh-CN"] [data-en], html[lang="en"] [data-zh] { display: none; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #171717; outline-offset: 5px; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; font-weight: 500; }
+p { color: var(--muted); }
+.wrap { width: min(var(--width), calc(100% - 88px)); margin-inline: auto; }
+.skip { position: fixed; inset: 12px auto auto 12px; z-index: 20; padding: 10px 18px; background: #171717; color: #fff; transform: translateY(-150%); }
+.skip:focus { transform: translateY(0); }
 
-    .skip { position: fixed; inset: 12px auto auto 12px; z-index: 5; padding: 10px 18px; background: #171717; color: #fff; transform: translateY(-150%); }
-    .skip:focus { transform: translateY(0); }
+/* ───────── 背景光场：极淡的焦散，玻璃需要东西可折射 ───────── */
+.lightfield {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: var(--canvas);
+}
+.lightfield i {
+  position: absolute; display: block; border-radius: 50%;
+  filter: blur(70px); opacity: .5;
+  animation: drift 34s ease-in-out infinite alternate;
+}
+.lightfield i:nth-child(1) { width: 46vw; height: 46vw; left: -10vw; top: -14vw; background: radial-gradient(circle, #fff, transparent 68%); }
+.lightfield i:nth-child(2) { width: 40vw; height: 40vw; right: -8vw; top: 6vh; background: radial-gradient(circle, #fffaf0, transparent 66%); animation-duration: 41s; animation-direction: alternate-reverse; }
+.lightfield i:nth-child(3) { width: 52vw; height: 52vw; left: 22vw; bottom: -22vw; background: radial-gradient(circle, #fbfcff, transparent 70%); animation-duration: 47s; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3.5vw, 2.5vh, 0) scale(1.12); }
+}
 
-    .head { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line); background: #f4f2edf2; backdrop-filter: blur(14px); }
-    .head-inner { min-height: 78px; display: flex; align-items: center; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
-    .brand-logo { display: block; width: 56px; height: 56px; object-fit: contain; }
-    .brand-name { font-size: 17px; font-weight: 600; letter-spacing: .12em; }
-    .nav { display: flex; align-items: center; gap: clamp(15px, 2vw, 31px); margin-inline: auto; }
-    .nav a, .language, .menu-button { color: #5f5d57; font-size: 13px; white-space: nowrap; letter-spacing: .04em; }
-    .nav a:hover, .language:hover, .menu-button:hover { color: var(--ink); }
-    .nav a.product-nav, .product-nav {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 650;
-      white-space: nowrap;
-    }
-    .nav a.product-nav:hover, .product-nav:hover { background: var(--surface); color: var(--ink); }
-    .head-action .product-nav { display: none; }
-    .language, .menu-button { border: 0; background: transparent; cursor: pointer; padding: 8px 0; }
-    .head-action { display: flex; gap: 17px; align-items: center; }
-    .menu-button { display: none; }
+/* ───────── 玻璃材质 ───────── */
+.glass {
+  position: relative; isolation: isolate;
+  background: linear-gradient(158deg, var(--glass-hi), var(--glass-lo) 58%, var(--glass-hi));
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -1px 0 rgba(23, 23, 23, .05),
+    var(--shadow);
+}
+/* 边缘追光：只有 1px 宽的高光跟着指针走 */
+.glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; padding: 1px; border-radius: inherit;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: var(--lit, 0); transition: opacity .4s ease;
+  pointer-events: none;
+}
+/* 表面掠光 */
+.glass::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .62), rgba(255, 255, 255, 0) 66%);
+  opacity: var(--lit, 0); transition: opacity .4s ease;
+  pointer-events: none;
+}
 
-    .hero { min-height: 735px; display: grid; align-items: center; border-bottom: 1px solid var(--line); background: var(--canvas); }
-    .hero-inner { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(28px, 6vw, 96px); padding-block: 96px; }
-    .eyebrow { display: block; margin-bottom: 20px; color: #5b5953; font-size: 12px; font-weight: 600; letter-spacing: .18em; }
-    h1 { font-size: clamp(52px, 8.2vw, 112px); letter-spacing: -.085em; }
-    h1 strong { font-weight: inherit; color: inherit; }
-    .hero-copy p { max-width: 29em; margin-top: 28px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 46px; padding: 10px 18px; font-size: 13px; font-weight: 600; letter-spacing: .03em; border: 1px solid #222; transition: background .18s ease, color .18s ease; }
-    .button:hover { background: #e4e1d9; }
-    .button.primary { background: #171717; color: #fff; border-color: #171717; }
-    .button.primary:hover { background: #fff; color: #171717; }
-    .button .arrow { font-size: 16px; line-height: 1; }
+/* ───────── 顶栏 ───────── */
+.head { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: #f4f2edcc; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.head-inner { min-height: 78px; display: flex; align-items: center; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.brand-logo { display: block; width: 56px; height: 56px; object-fit: contain; }
+.brand-name { font-size: 17px; font-weight: 600; letter-spacing: .12em; }
+.nav { display: flex; align-items: center; gap: clamp(15px, 2vw, 31px); margin-inline: auto; }
+.nav a, .language, .menu-button { color: #5f5d57; font-size: 13px; white-space: nowrap; letter-spacing: .04em; }
+.nav a:hover, .language:hover, .menu-button:hover { color: var(--ink); }
+.product-nav {
+  display: inline-flex; min-height: 42px; align-items: center; gap: 8px;
+  padding: 7px 13px; border: 1px solid var(--ink); background: var(--ink);
+  color: #fff; font-size: 13px; font-weight: 650; white-space: nowrap;
+}
+.product-nav:hover { background: var(--surface); color: var(--ink); }
+.head-action .product-nav { display: none; }
+.language, .menu-button { border: 0; background: transparent; cursor: pointer; padding: 8px 0; }
+.head-action { display: flex; gap: 17px; align-items: center; }
+.menu-button { display: none; }
 
-    .hero-visual { min-width: 0; }
-    .hero-visual img { display: block; width: 100%; height: auto; background: #e7e3dd; }
-    .hero-visual figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; text-align: right; }
+/* ───────── 首屏 ───────── */
+.hero { border-bottom: 1px solid var(--line); }
+.hero-inner { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: clamp(28px, 5vw, 80px); padding-block: clamp(56px, 7vw, 96px); }
+.eyebrow { display: block; margin-bottom: 20px; color: #5b5953; font-size: 12px; font-weight: 600; letter-spacing: .18em; }
+h1 { font-size: clamp(50px, 7.2vw, 100px); letter-spacing: -.06em; }
+html[lang="en"] h1 { font-size: clamp(42px, 5.6vw, 78px); letter-spacing: -.032em; }
+.hero-copy p { max-width: 29em; margin-top: 28px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.button {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+  min-height: 46px; padding: 10px 18px; font-size: 13px; font-weight: 600; letter-spacing: .03em;
+  border: 1px solid #222; background: linear-gradient(160deg, rgba(255, 253, 250, .8), rgba(255, 253, 250, .4));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 10px 22px -16px rgba(23, 23, 23, .3);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.button::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .9), transparent 70%);
+  opacity: var(--lit, 0); transition: opacity .3s ease;
+}
+.button:hover { transform: translateY(-1px); }
+.button.primary { background: #171717; color: #fff; border-color: #171717; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 12px 24px -18px rgba(23, 23, 23, .6); }
+.button.primary::after { background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), transparent 70%); }
+.button .arrow { font-size: 16px; line-height: 1; }
 
-    .section { padding-block: clamp(78px, 9vw, 132px); border-bottom: 1px solid var(--line); }
-    .section h2 { font-size: clamp(34px, 4.8vw, 64px); letter-spacing: -.07em; }
-    .section-intro { display: grid; grid-template-columns: 1fr .85fr; gap: 28px; align-items: end; margin-bottom: 42px; }
-    .section-intro p { max-width: 35em; }
-    .tech, .news { background: var(--soft); }
-    #technology-title [data-zh] { word-break: keep-all; }
-    .tech h3 { font-size: clamp(22px, 3vw, 36px); }
-    .tech-dimensions { padding: clamp(22px, 3.2vw, 42px); border: 1px solid var(--line-strong); background: var(--surface); }
-    .tech-dimensions .tech-explanation { max-width: 62ch; margin-top: 10px; }
-    .dimension-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; margin: 23px 0 0; }
-    .dimension-grid > div { min-width: 0; padding-block: 15px 0; border-top: 1px solid var(--line); }
-    .dimension-grid dt { margin-bottom: 7px; font-weight: 650; }
-    .dimension-grid dd { margin: 0; color: var(--muted); font-size: 15px; }
-    .dimension-grid dd + dd { margin-top: 5px; }
-    .dimension-grid dd strong { color: var(--ink); font-weight: 600; }
-    .tech-workflow-title { margin: clamp(30px, 4.2vw, 56px) 0 16px; }
-    .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line-strong); counter-reset: workflow; }
-    .flow li { min-width: 0; padding: 23px clamp(12px, 2vw, 28px); counter-increment: workflow; }
-    .flow li + li { border-left: 1px solid var(--line); }
-    .flow li::before { content: counter(workflow, decimal-leading-zero); display: block; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
-    .flow h4 { margin: 0; font-size: clamp(17px, 1.75vw, 23px); font-weight: 650; line-height: 1.25; text-wrap: balance; }
-    .flow p { margin-top: 9px; font-size: 15px; }
-    .tech-archive { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; margin-top: clamp(26px, 4vw, 46px); }
-    .tech-archive h3 { font-size: clamp(20px, 2.5vw, 30px); }
-    .tech-archive p { max-width: 66ch; margin-top: 9px; }
-    .tech-links { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 18px; font-size: 13px; }
-    .tech-links a { text-decoration: underline; text-underline-offset: 4px; }
+/* ───────── 玻璃光盘（CSS 3D + canvas 体素） ───────── */
+.stage { position: relative; width: min(100%, 560px); aspect-ratio: 1 / 1; margin-inline: auto; perspective: 1500px; }
+.stage svg.beam { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.disc { position: absolute; inset: 6%; transform-style: preserve-3d; transform: rotateX(64deg) rotateZ(-16deg); }
+.disc-layer { position: absolute; inset: 0; border-radius: 50%; }
+.disc-thick {
+  transform: translateZ(-5px);
+  background: linear-gradient(180deg, #d6d5d0, #efeeea);
+  box-shadow: 0 34px 46px -30px rgba(23, 23, 23, .34);
+}
+.disc-face {
+  transform: translateZ(0); transform-style: flat;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 11.4%, rgba(255, 255, 255, .95) 11.7%, rgba(255, 255, 255, .5) 12.4%, transparent 12.9%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .10) 0 24%, rgba(206, 204, 198, .30) 58%, rgba(232, 230, 224, .58) 90%, rgba(255, 255, 255, .95) 100%);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 11.4%, #000 11.9%);
+  mask: radial-gradient(circle at 50% 50%, transparent 0 11.4%, #000 11.9%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), inset 0 0 34px rgba(255, 255, 255, .55);
+}
+/* 各向异性反光：像真实盘片那样随角度转动的扇形高光 */
+.disc-aniso {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from var(--ang, 0deg),
+    rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 1) 11deg, rgba(255, 255, 255, .42) 22deg, rgba(255, 255, 255, 0) 38deg,
+    rgba(255, 255, 255, 0) 176deg, rgba(255, 255, 255, .9) 187deg, rgba(255, 255, 255, .34) 198deg, rgba(255, 255, 255, 0) 214deg,
+    rgba(255, 255, 255, 0) 360deg);
+  mix-blend-mode: screen; opacity: 1;
+}
+/* 棱镜色散：只在盘面外圈、极低饱和度 */
+.disc-disp {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from var(--ang2, 0deg),
+    rgba(120, 180, 255, 0) 0deg, rgba(120, 180, 255, .5) 28deg, rgba(176, 150, 255, .42) 56deg,
+    rgba(255, 176, 150, .44) 84deg, rgba(150, 240, 200, .36) 112deg, rgba(120, 180, 255, 0) 150deg,
+    rgba(120, 180, 255, 0) 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 68%, #000 94%, transparent 100%);
+  mask: radial-gradient(circle, transparent 0 34%, #000 68%, #000 94%, transparent 100%);
+  mix-blend-mode: soft-light; opacity: 1;
+}
+.disc-face canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.disc-rim {
+  position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 1), inset 0 0 0 2.5px rgba(23, 23, 23, .10), inset 0 0 30px rgba(255, 255, 255, .42);
+}
+.disc-hole {
+  position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9), inset 0 0 0 3px rgba(23, 23, 23, .06);
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 11.4%, transparent 12.4%);
+  mask: radial-gradient(circle at 50% 50%, #000 0 11.4%, transparent 12.4%);
+}
+.disc-ground {
+  position: absolute; left: 50%; top: 84%; width: 92%; height: 26%; transform: translate(-50%, -50%);
+  background:
+    radial-gradient(closest-side, rgba(23, 23, 23, .22), transparent 76%),
+    radial-gradient(50% 34% at 62% 56%, rgba(255, 255, 255, 1), transparent 74%);
+  filter: blur(7px);
+}
+.stage figcaption { position: absolute; right: 0; bottom: -6px; color: var(--muted); font-size: 12px; }
+.stage-hint { position: absolute; left: 0; bottom: -6px; color: #8b8881; font-size: 12px; }
 
-    @media (min-width: 621px) and (max-width: 900px) {
-      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .flow li + li:nth-child(odd) { border-left: 0; }
-      .flow li:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    }
+/* ───────── 区块通用 ───────── */
+.section { padding-block: clamp(78px, 9vw, 132px); border-bottom: 1px solid var(--line); }
+.section h2 { font-size: clamp(34px, 4.8vw, 64px); letter-spacing: -.055em; }
+html[lang="en"] .section h2 { letter-spacing: -.03em; }
+.section-intro { display: grid; grid-template-columns: 1fr .85fr; gap: 28px; align-items: end; margin-bottom: 42px; }
+.section-intro p { max-width: 35em; }
+.tech, .news { background: transparent; }
+#technology-title [data-zh] { word-break: keep-all; }
+.tech h3 { font-size: clamp(22px, 3vw, 36px); }
+.tech-dimensions { padding: clamp(22px, 3.2vw, 42px); border-radius: 2px; }
+.tech-dimensions .tech-explanation { max-width: 62ch; margin-top: 10px; }
+.dimension-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; margin: 23px 0 0; }
+.dimension-grid > div { min-width: 0; padding-block: 15px 0; border-top: 1px solid rgba(23, 23, 23, .12); }
+.dimension-grid dt { margin-bottom: 7px; font-weight: 650; }
+.dimension-grid dd { margin: 0; color: var(--muted); font-size: 15px; }
+.dimension-grid dd + dd { margin-top: 5px; }
+.dimension-grid dd strong { color: var(--ink); font-weight: 600; }
+.tech-workflow-title { margin: clamp(30px, 4.2vw, 56px) 0 16px; }
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: workflow; }
+.flow li { position: relative; isolation: isolate; min-width: 0; padding: 23px clamp(16px, 1.8vw, 26px); counter-increment: workflow; border-radius: 2px; }
+.flow li::before { content: counter(workflow, decimal-leading-zero); display: block; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.flow h4 { margin: 0; font-size: clamp(17px, 1.75vw, 23px); font-weight: 650; line-height: 1.25; text-wrap: balance; }
+.flow p { margin-top: 9px; font-size: 15px; }
+.tech-archive { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; margin-top: clamp(26px, 4vw, 46px); }
+.tech-archive h3 { font-size: clamp(20px, 2.5vw, 30px); }
+.tech-archive p { max-width: 66ch; margin-top: 9px; }
+.tech-links { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 18px; font-size: 13px; }
+.tech-links a { text-decoration: underline; text-underline-offset: 4px; }
 
-    .use-cases { background: #f8f7f3; }
-    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
-    .split-copy p { max-width: 29em; margin-top: 20px; }
-    .case-list { margin: 0; border-top: 1px solid var(--line-strong); }
-    .case-row { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-    .case-row dt { font-weight: 600; }
-    .case-row dd { margin: 0; color: var(--muted); font-size: 15px; }
-    .about-figure { min-height: 208px; display: grid; align-content: center; padding: 32px; border: 1px solid var(--line); background: var(--surface); }
-    .about-figure strong { font-size: clamp(23px, 3vw, 35px); font-weight: 600; line-height: 1.25; }
-    .about-figure p { margin-top: 12px; }
-    .about-panel { padding: 30px; border: 1px solid var(--line-strong); background: var(--surface); }
-    .about-panel > strong { display: block; font-size: clamp(23px, 3vw, 35px); font-weight: 600; line-height: 1.25; }
-    .about-panel > p { margin-top: 13px; }
-    .fact-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 27px; border: 1px solid var(--line); }
-    .fact { min-height: 108px; padding: 16px 14px; background: transparent; }
-    .fact + .fact { border-left: 1px solid var(--line); }
-    .fact strong { display: block; color: var(--ink); font-size: 26px; line-height: 1; font-weight: 600; }
-    .fact span { display: block; margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.45; }
-    .about-panel .button { margin-top: 24px; }
-    .news-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 20px; }
-    .archive-link { color: var(--ink); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
-    .archive-link:hover { color: #77746d; }
-    .contact { background: var(--canvas); }
-    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-    .contact p { margin-top: 14px; }
-    .contact .button { flex: 0 0 auto; }
-    .foot { padding-block: 27px; }
-    .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .foot p { font-size: 13px; }
-    .foot a:hover { color: #77746d; }
+/* ───────── 产品目录 ───────── */
+.catalog { border-top: 1px solid var(--line-strong); }
+.catalog details { border-bottom: 1px solid var(--line-strong); }
+.catalog summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 26px; align-items: center; gap: clamp(10px, 2.4vw, 34px); padding: clamp(19px, 2.6vw, 33px) 4px; list-style: none; cursor: pointer; }
+.catalog summary::-webkit-details-marker { display: none; }
+.catalog summary:hover { background: rgba(23, 23, 23, .03); }
+.catalog summary h3 { font-size: clamp(21px, 3vw, 34px); font-weight: 600; }
+.catalog-summary { font-size: 14px; color: var(--muted); }
+.catalog-toggle { text-align: center; font-size: 26px; line-height: 1; }
+.catalog-toggle::before { content: "+"; }
+.catalog details[open] .catalog-toggle::before { content: "−"; }
+.catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(15px, 2vw, 27px); padding-block: 9px clamp(28px, 4vw, 50px); }
+.catalog-grid.catalog-families { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.catalog-card { padding: clamp(14px, 1.7vw, 23px); border-radius: 2px; }
+.catalog-entry { display: block; }
+.catalog-entry img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; margin-bottom: 14px; background: rgba(247, 246, 242, .7); }
+.catalog-families .catalog-entry img { max-height: 218px; }
+.catalog-card h4 { margin: 0; font-size: clamp(18px, 1.8vw, 24px); font-weight: 650; line-height: 1.28; }
+.catalog-link-label { display: inline-block; margin-top: 9px; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: .25em; }
+.catalog-entry:hover .catalog-link-label { color: var(--ink); }
+.catalog-card p { margin-top: 10px; font-size: 14px; }
+.catalog-spec { padding-top: 9px; border-top: 1px solid rgba(23, 23, 23, .12); }
+/* 理论值标签：紧贴数字，避免只在页脚事后免责 */
+.spec-figure { white-space: nowrap; }
+.spec-tag {
+  display: inline-block; margin-inline-start: 6px; padding: 1px 6px 2px;
+  border: 1px solid var(--line-strong); border-radius: 2px;
+  color: #5b5953; font-size: 11px; line-height: 1.5; letter-spacing: .06em; white-space: nowrap;
+  vertical-align: 1px;
+}
+.catalog-models { margin: 14px 0 0; }
+.catalog-models > div { padding: 10px 0; border-top: 1px solid rgba(23, 23, 23, .12); }
+.catalog-models dt { margin: 0; font-size: 14px; font-weight: 650; }
+.catalog-models dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.catalog-processing { align-items: start; }
+.catalog-entry .catalog-processing-photo { aspect-ratio: auto; }
+.catalog-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.catalog-note { font-size: 13px; margin-top: 14px; }
 
-    @media (max-width: 1090px) {
-      .wrap { width: min(var(--width), calc(100% - 60px)); }
-      .head-inner { gap: 14px; }
-      .nav { gap: 15px; }
-    }
-    @media (max-width: 880px) {
-      .head-inner { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
-      .nav { order: 3; flex: 0 0 100%; margin: 0; padding: 0 0 12px; flex-wrap: wrap; }
-      .nav a { padding-block: 5px; }
-      .nav a.product-nav { display: none; }
-      .head-action .product-nav { display: inline-flex; }
-      .js .nav { display: none; }
-      .js .nav.open { display: flex; }
-      .js .menu-button { display: inline-block; }
-      .hero { min-height: 590px; }
-      .hero-inner { gap: 10px; }
-    }
-    @media (max-width: 620px) {
-      .wrap { width: calc(100% - 38px); }
-      .head-inner { min-height: 65px; }
-      .brand-logo { width: 48px; height: 48px; }
-      .head-inner, .head-action, .brand { gap: 8px; }
-      .brand-name { font-size: 15px; }
-      .product-nav { min-height: 38px; gap: 5px; padding: 6px 8px; }
-      .nav { gap: 9px 16px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 26px; padding-block: 60px 28px; }
-      .hero-copy p { margin-top: 18px; }
-      .hero-actions { margin-top: 24px; }
-      .section { padding-block: 62px; }
-      .section-intro, .split, .flow { grid-template-columns: 1fr; gap: 0; }
-      .section-intro { margin-bottom: 25px; gap: 18px; }
-      .flow li { min-height: 0; padding: 24px 0; }
-      .flow li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-      .dimension-grid, .tech-archive { grid-template-columns: minmax(0, 1fr); }
-      .dimension-grid { row-gap: 14px; }
-      .tech-archive .button { justify-self: start; }
-      .case-row { grid-template-columns: 1fr; gap: 3px; }
-      .contact-inner { flex-wrap: wrap; }
-      .foot-inner { align-items: flex-start; flex-direction: column; }
-      .fact-grid { grid-template-columns: repeat(2, 1fr); }
-      .fact + .fact { border-left: 0; }
-      .fact:nth-child(odd) { border-right: 1px solid var(--line); }
-      .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+/* ───────── 应用场景 / 关于 ───────── */
+.split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+.split-copy p { max-width: 29em; margin-top: 20px; }
+.case-list { margin: 0; }
+.case-row { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.case-row:first-child { border-top: 1px solid var(--line-strong); }
+.case-row dt { font-weight: 600; }
+.case-row dd { margin: 0; color: var(--muted); font-size: 15px; }
+.about-panel { padding: 30px; border-radius: 2px; }
+.about-panel > strong { display: block; font-size: clamp(23px, 3vw, 35px); font-weight: 600; line-height: 1.25; }
+.about-panel > p { margin-top: 13px; }
+.fact-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 27px; border: 1px solid rgba(23, 23, 23, .14); }
+.fact { min-height: 108px; padding: 16px 14px; }
+.fact + .fact { border-left: 1px solid rgba(23, 23, 23, .14); }
+.fact strong { display: block; color: var(--ink); font-size: 26px; line-height: 1; font-weight: 600; }
+.fact span { display: block; margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.about-panel .button { margin-top: 24px; }
+
+/* ───────── 新闻 ───────── */
+.news-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 20px; }
+.archive-link { color: var(--ink); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.archive-link:hover { color: #77746d; }
+.news-featured, .news-briefs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 34px); }
+.news-featured article, .news-briefs article { min-width: 0; }
+.news-lead { position: relative; display: grid; align-content: end; min-height: clamp(245px, 28vw, 398px); overflow: hidden; isolation: isolate; padding: clamp(18px, 2.6vw, 38px); color: #fff; }
+.news-lead img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 240ms ease; }
+.news-lead::after { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 21%, #10141738 42%, #101417d9 77%, #101417f5); content: ""; }
+.news-lead:hover img { transform: scale(1.025); }
+.news-lead h3 { font-size: clamp(19px, 2.05vw, 30px); line-height: 1.32; font-weight: 630; }
+.news-lead:hover h3, .news-brief:hover h3 { text-decoration: underline; text-underline-offset: .19em; }
+.news-lead .news-category { justify-self: start; margin-bottom: 12px; padding: 3px 8px; border: 1px solid #ffffff70; font-size: 11px; letter-spacing: .08em; }
+.news-lead time, .news-brief time { display: block; font-size: 12px; letter-spacing: .055em; }
+.news-lead time { margin-top: 11px; color: #f2f1ed; }
+.news-briefs { margin-top: clamp(18px, 3vw, 38px); column-gap: clamp(16px, 2.4vw, 34px); row-gap: 0; }
+.news-brief { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(13px, 1.8vw, 24px); padding-block: 18px; border-top: 1px solid var(--line); }
+.news-brief img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--line); }
+.news-brief h3 { font-size: clamp(16px, 1.6vw, 21px); line-height: 1.45; font-weight: 600; }
+.news-brief time { margin-top: 9px; color: var(--muted); }
+
+/* ───────── 联系 / 页脚 ───────── */
+.contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.contact p { margin-top: 14px; }
+.contact .button { flex: 0 0 auto; }
+.foot { padding-block: 27px; }
+.foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.foot p { font-size: 13px; }
+.foot a:hover { color: #77746d; }
+
+/* ───────── 响应式 ───────── */
+@media (max-width: 1090px) {
+  .wrap { width: min(var(--width), calc(100% - 60px)); }
+  .head-inner { gap: 14px; }
+  .nav { gap: 15px; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) {
+  .head-inner { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
+  .nav { order: 3; flex: 0 0 100%; margin: 0; padding: 0 0 12px; flex-wrap: wrap; }
+  .nav a { padding-block: 5px; }
+  .nav a.product-nav { display: none; }
+  .head-action .product-nav { display: inline-flex; }
+  .js .nav { display: none; }
+  .js .nav.open { display: flex; }
+  .js .menu-button { display: inline-block; }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .catalog summary { grid-template-columns: minmax(0, 1fr) 24px; }
+  .catalog-summary { grid-column: 1; grid-row: 2; }
+  .catalog-toggle { grid-column: 2; grid-row: 1 / span 2; }
+  .catalog-grid, .catalog-grid.catalog-families { grid-template-columns: minmax(0, 1fr); }
+  .catalog-entry img { max-height: 200px; }
+}
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 38px); }
+  .head-inner { min-height: 65px; }
+  .brand-logo { width: 48px; height: 48px; }
+  .head-inner, .head-action, .brand { gap: 8px; }
+  .brand-name { font-size: 15px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 34px; padding-block: 48px 40px; }
+  .hero-copy p { margin-top: 18px; }
+  .hero-actions { margin-top: 24px; }
+  .stage { width: min(100%, 400px); }
+  h1 { font-size: clamp(34px, 9.2vw, 100px); letter-spacing: -.04em; }
+  html[lang="en"] h1 { font-size: clamp(30px, 8vw, 78px); }
+  .section { padding-block: 62px; }
+  .section-intro, .split, .flow { grid-template-columns: 1fr; gap: 0; }
+  .section-intro { margin-bottom: 25px; gap: 18px; }
+  .flow { gap: 12px; }
+  .dimension-grid, .tech-archive { grid-template-columns: minmax(0, 1fr); }
+  .dimension-grid { row-gap: 14px; }
+  .tech-archive .button { justify-self: start; }
+  .case-row { grid-template-columns: 1fr; gap: 3px; }
+  .contact-inner { flex-wrap: wrap; }
+  .foot-inner { align-items: flex-start; flex-direction: column; }
+  .fact-grid { grid-template-columns: repeat(2, 1fr); }
+  .fact + .fact { border-left: 0; }
+  .fact:nth-child(odd) { border-right: 1px solid rgba(23, 23, 23, .14); }
+  .fact:nth-child(n + 3) { border-top: 1px solid rgba(23, 23, 23, .14); }
+  .news-featured, .news-briefs { grid-template-columns: minmax(0, 1fr); }
+  .news-lead { min-height: 255px; }
+}
+@media (max-width: 390px) {
+  .news-brief { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lightfield i { animation: none; }
+  .news-lead img { transition: none; }
+}
+</style>
 </head>
-<body id="top">
-  <a class="skip" href="#main"><span data-zh>跳至正文</span><span data-en lang="en">Skip to content</span></a>
-  <header class="head">
-    <div class="wrap head-inner">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="yiotta-logo.png" alt="YIOTTA 一尧科技">
-        <span class="brand-name" data-zh>一尧科技</span>
-        <span class="brand-name" data-en lang="en">YIOTTA</span>
-      </a>
-      <nav class="nav" id="site-nav" aria-label="主导航">
-        <a href="#technology"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></a>
-        <a class="product-nav" href="#solutions"><span data-zh>产品与解决方案</span><span data-en lang="en">Products &amp; Solutions</span><span aria-hidden="true">↓</span></a>
-        <a href="#applications"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></a>
-        <a href="#about"><span data-zh>关于我们</span><span data-en lang="en">About</span></a>
-        <a href="#news"><span data-zh>新闻与活动</span><span data-en lang="en">News</span></a>
-        <a href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
-      </nav>
-      <div class="head-action">
-        <a class="product-nav" href="#solutions"><span data-zh>产品</span><span data-en lang="en">Products</span><span aria-hidden="true">↓</span></a>
-        <button type="button" class="language" id="language" hidden>
-          <span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span>
-        </button>
-        <button type="button" class="menu-button" id="menu" aria-expanded="false" aria-controls="site-nav">
-          <span data-zh>菜单</span><span data-en lang="en">Menu</span>
-        </button>
+<body>
+<a class="skip" href="#main"><span data-zh>跳至正文</span><span data-en lang="en">Skip to content</span></a>
+<div class="lightfield" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="https://yiotta.github.io/company-website/yiotta-logo.png" alt="YIOTTA 一尧科技">
+      <span class="brand-name" data-zh>一尧科技</span><span class="brand-name" data-en lang="en">YIOTTA</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="#technology"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></a>
+      <a class="product-nav" href="#solutions"><span data-zh>产品与解决方案</span><span data-en lang="en">Products &amp; Solutions</span><span aria-hidden="true">↓</span></a>
+      <a href="#applications"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></a>
+      <a href="#about"><span data-zh>关于我们</span><span data-en lang="en">About</span></a>
+      <a href="#news"><span data-zh>新闻与活动</span><span data-en lang="en">News</span></a>
+      <a href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
+    </nav>
+    <div class="head-action">
+      <a class="product-nav" href="#solutions"><span data-zh>产品</span><span data-en lang="en">Products</span><span aria-hidden="true">↓</span></a>
+      <button type="button" class="language" id="language" hidden>
+        <span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="menu-button" id="menu" aria-expanded="false" aria-controls="site-nav">
+        <span data-zh>菜单</span><span data-en lang="en">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span data-zh>玻璃多维光存储</span><span data-en lang="en">Multidimensional optical storage in glass</span></span>
+      <h1><span data-zh>探索数据存储的未来</span><span data-en lang="en">Explore the future of data storage</span></h1>
+      <p><span data-zh>以先进技术突破存储边界，为数字世界构建长久的数据基础设施。</span><span data-en lang="en">Advancing storage technology to build lasting data infrastructure for the digital world.</span></p>
+      <div class="hero-actions">
+        <a class="button primary" href="#technology"><span data-zh>探索核心技术</span><span data-en lang="en">Explore the technology</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="button" href="#contact"><span data-zh>商务合作</span><span data-en lang="en">Partner with us</span></a>
       </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow"><span data-zh>玻璃多维光存储</span><span data-en lang="en">Multidimensional optical storage in glass</span></div>
-          <h1 id="hero-title">
-            <span data-zh>探索数据存储的<br><strong>未来</strong></span>
-            <span data-en lang="en">Explore the future of <strong>data storage</strong></span>
-          </h1>
-          <p data-zh>以先进技术突破存储边界，为数字世界构建长久的数据基础设施。</p>
-          <p data-en lang="en">Advancing storage technology to build lasting data infrastructure for the digital world.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#technology"><span data-zh>探索核心技术</span><span data-en lang="en">Explore the technology</span><span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="button" href="#contact"><span data-zh>商务合作</span><span data-en lang="en">Partner with us</span></a>
-          </div>
+    <figure class="stage" id="stage">
+      <svg class="beam" id="beam" aria-hidden="true">
+        <defs>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="hot" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+        </defs>
+        <linearGradient id="beamFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".55" stop-color="#fff" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="shadeFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0" stop-color="#171717" stop-opacity="0"/>
+          <stop offset=".6" stop-color="#171717" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#171717" stop-opacity=".22"/>
+        </linearGradient>
+        <line id="beamShade" stroke="url(#shadeFade)" stroke-width="11" stroke-linecap="round" filter="url(#soft)"/>
+        <line id="beamGlow" stroke="url(#beamFade)" stroke-width="7" stroke-linecap="round" filter="url(#soft)"/>
+        <line id="beamCore" stroke="url(#beamFade)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle id="spotGlow" r="26" fill="rgba(255,255,255,.95)" filter="url(#hot)"/>
+        <circle id="spotCore" r="3.6" fill="#fff"/>
+      </svg>
+      <div class="disc" id="disc">
+        <div class="disc-layer disc-thick"></div>
+        <div class="disc-layer disc-face" id="face">
+          <div class="disc-aniso"></div>
+          <div class="disc-disp"></div>
+          <canvas id="voxels" aria-hidden="true"></canvas>
+          <div class="disc-rim"></div>
+          <div class="disc-hole"></div>
         </div>
-        <figure class="hero-visual">
-          <img src="hero-glass-optical-disc.webp" width="1280" height="960" alt="" fetchpriority="high">
-          <figcaption><span data-zh>玻璃光盘示意图</span><span data-en lang="en">Glass optical disc illustration</span></figcaption>
-        </figure>
       </div>
-    </section>
+      <div class="disc-ground" aria-hidden="true"></div>
+      <figcaption><span data-zh>玻璃光盘示意图</span><span data-en lang="en">Glass optical disc illustration</span></figcaption>
+      <span class="stage-hint"><span data-zh>移动指针，激光在盘内刻写</span><span data-en lang="en">Move the pointer to write into the glass</span></span>
+    </figure>
+  </div>
+</section>
 
-    <section class="section tech" id="technology" aria-labelledby="technology-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <div>
-            <span class="eyebrow"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></span>
-            <h2 id="technology-title"><span data-zh>用飞秒激光，<wbr>把数据写进<wbr>石英玻璃</span><span data-en lang="en">Writing data into fused silica with femtosecond lasers</span></h2>
-          </div>
-          <p data-zh>飞秒激光在玻璃内部形成纳米级结构。每个记录点称为「体素」，其位置和光学特征共同承载数据。读取时，偏振显微成像系统采集这些特征，再由算法还原成数字文件。</p>
-          <p data-en lang="en">Femtosecond laser pulses create nanoscale structures inside the glass. Each recorded point, or voxel, encodes data through its position and optical properties. Polarization microscopy measures those properties so software can reconstruct the original file.</p>
+<section class="section tech" id="technology">
+  <div class="wrap">
+    <div class="section-intro">
+      <div>
+        <span class="eyebrow"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></span>
+        <h2 id="technology-title"><span data-zh>用飞秒激光，<br>把数据写进石英玻璃</span><span data-en lang="en">Writing data into fused silica with femtosecond lasers</span></h2>
+      </div>
+      <p><span data-zh>飞秒激光在玻璃内部形成纳米级结构。每个记录点称为「体素」，其位置和光学特征共同承载数据。读取时，偏振显微成像系统采集这些特征，再由算法还原成数字文件。</span><span data-en lang="en">Femtosecond laser pulses create nanoscale structures inside the glass. Each recorded point, or voxel, encodes data through its position and optical properties. Polarization microscopy measures those properties so software can reconstruct the original file.</span></p>
+    </div>
+
+    <div class="tech-dimensions glass" data-tilt>
+      <h3><span data-zh>玻璃光存储的「五维」是什么？</span><span data-en lang="en">What are the five dimensions?</span></h3>
+      <p class="tech-explanation"><span data-zh>三个空间坐标确定体素写在哪里，两种可测量的光学属性决定该位置记录什么信息。</span><span data-en lang="en">Three spatial coordinates locate a voxel. Two measurable optical properties encode the value stored at that location.</span></p>
+      <dl class="dimension-grid">
+        <div>
+          <dt><span data-zh>三个空间坐标</span><span data-en lang="en">Three spatial coordinates</span></dt>
+          <dd><strong>X / Y</strong> <span data-zh>确定体素在同一层内的位置。</span><span data-en lang="en">locate the voxel within a layer.</span></dd>
+          <dd><strong>Z</strong> <span data-zh>确定体素的深度，使数据可以分层写入玻璃内部。</span><span data-en lang="en">sets its depth so data can be written across multiple layers.</span></dd>
         </div>
-
-        <div class="tech-dimensions">
-          <h3><span data-zh>玻璃光存储的「五维」是什么？</span><span data-en lang="en">What are the five dimensions?</span></h3>
-          <p class="tech-explanation" data-zh>三个空间坐标确定体素写在哪里，两种可测量的光学属性决定该位置记录什么信息。</p>
-          <p class="tech-explanation" data-en lang="en">Three spatial coordinates locate a voxel. Two measurable optical properties encode the value stored at that location.</p>
-          <dl class="dimension-grid">
-            <div>
-              <dt><span data-zh>三个空间坐标</span><span data-en lang="en">Three spatial coordinates</span></dt>
-              <dd><strong>X / Y</strong> <span data-zh>确定体素在同一层内的位置。</span><span data-en lang="en">locate the voxel within a layer.</span></dd>
-              <dd><strong>Z</strong> <span data-zh>确定体素的深度，使数据可以分层写入玻璃内部。</span><span data-en lang="en">sets its depth so data can be written across multiple layers.</span></dd>
-            </div>
-            <div>
-              <dt><span data-zh>两种光学属性</span><span data-en lang="en">Two optical properties</span></dt>
-              <dd><strong><span data-zh>光学慢轴方向</span><span data-en lang="en">Slow-axis orientation</span></strong> <span data-zh>反映纳米结构的取向。</span><span data-en lang="en">reflects the orientation of the nanostructure.</span></dd>
-              <dd><strong><span data-zh>双折射相位延迟</span><span data-en lang="en">Birefringent retardance</span></strong> <span data-zh>表示光沿两种偏振方向通过体素后产生的相位差。</span><span data-en lang="en">is the phase difference introduced between the two polarization components.</span></dd>
-            </div>
-          </dl>
+        <div>
+          <dt><span data-zh>两种光学属性</span><span data-en lang="en">Two optical properties</span></dt>
+          <dd><strong><span data-zh>光学慢轴方向</span><span data-en lang="en">Slow-axis orientation</span></strong> <span data-zh>反映纳米结构的取向。</span><span data-en lang="en">reflects the orientation of the nanostructure.</span></dd>
+          <dd><strong><span data-zh>双折射相位延迟</span><span data-en lang="en">Birefringent retardance</span></strong> <span data-zh>表示光沿两种偏振方向通过体素后产生的相位差。</span><span data-en lang="en">is the phase difference introduced between the two polarization components.</span></dd>
         </div>
+      </dl>
+    </div>
 
-        <h3 class="tech-workflow-title"><span data-zh>从数字文件到玻璃归档</span><span data-en lang="en">From digital file to glass archive</span></h3>
-        <ol class="flow" role="list">
-          <li>
-            <h4><span data-zh>编码</span><span data-en lang="en">Encode</span></h4>
-            <p data-zh>把文件转换为可写入的编码序列，将编码映射到体素的空间位置和光学状态。</p>
-            <p data-en lang="en">Convert the file into a sequence of symbols and map each symbol to a voxel location and optical state.</p>
-          </li>
-          <li>
-            <h4><span data-zh>飞秒激光刻写</span><span data-en lang="en">Write with a laser</span></h4>
-            <p data-zh>将超短激光脉冲聚焦到玻璃内部，在不同深度形成具有指定光学特征的纳米结构。</p>
-            <p data-en lang="en">Focus ultrashort laser pulses inside the glass to create nanostructures with selected optical properties at different depths.</p>
-          </li>
-          <li>
-            <h4><span data-zh>归档保存</span><span data-en lang="en">Archive</span></h4>
-            <p data-zh>刻写完成后回读校验，确认文件可还原。随后盘片可脱离设备离线保存，介质在静置期间无需持续供电。</p>
-            <p data-en lang="en">Read back the recorded data to verify recovery. The disc can then be stored offline without continuous power to the medium.</p>
-          </li>
-          <li>
-            <h4><span data-zh>读取与还原</span><span data-en lang="en">Read and recover</span></h4>
-            <p data-zh>调阅时按层采集体素的双折射信号，识别所存编码，再通过解码和纠错还原数据。</p>
-            <p data-en lang="en">Capture birefringence signals layer by layer, identify the recorded symbols, and recover the data through decoding and error correction.</p>
-          </li>
-        </ol>
+    <h3 class="tech-workflow-title"><span data-zh>从数字文件到玻璃归档</span><span data-en lang="en">From digital file to glass archive</span></h3>
+    <ol class="flow">
+      <li class="glass" data-tilt><h4><span data-zh>编码</span><span data-en lang="en">Encode</span></h4><p><span data-zh>把文件转换为可写入的编码序列，将编码映射到体素的空间位置和光学状态。</span><span data-en lang="en">Convert the file into a sequence of symbols and map each symbol to a voxel location and optical state.</span></p></li>
+      <li class="glass" data-tilt><h4><span data-zh>飞秒激光刻写</span><span data-en lang="en">Write with a laser</span></h4><p><span data-zh>将超短激光脉冲聚焦到玻璃内部，在不同深度形成具有指定光学特征的纳米结构。</span><span data-en lang="en">Focus ultrashort laser pulses inside the glass to create nanostructures with selected optical properties at different depths.</span></p></li>
+      <li class="glass" data-tilt><h4><span data-zh>归档保存</span><span data-en lang="en">Archive</span></h4><p><span data-zh>刻写完成后回读校验，确认文件可还原。随后盘片可脱离设备离线保存，介质在静置期间无需持续供电。</span><span data-en lang="en">Read back the recorded data to verify recovery. The disc can then be stored offline without continuous power to the medium.</span></p></li>
+      <li class="glass" data-tilt><h4><span data-zh>读取与还原</span><span data-en lang="en">Read and recover</span></h4><p><span data-zh>调阅时按层采集体素的双折射信号，识别所存编码，再通过解码和纠错还原数据。</span><span data-en lang="en">Capture birefringence signals layer by layer, identify the recorded symbols, and recover the data through decoding and error correction.</span></p></li>
+    </ol>
 
-        <div class="tech-archive">
-          <div>
-            <h3><span data-zh>面向长期留存、低频调阅的数据</span><span data-en lang="en">For long-term, infrequently accessed data</span></h3>
-            <p data-zh>玻璃光盘适合一次写入、后续多次读取的归档用途，例如数字档案、科研原始记录和数据中心冷数据。</p>
-            <p data-en lang="en">Write-once glass discs suit archives that are retrieved occasionally, such as digital records, original research data and cold data in data centers.</p>
-          </div>
-          <a class="button" href="#solutions"><span data-zh>查看玻璃光存储产品</span><span data-en lang="en">View glass storage products</span><span class="arrow" aria-hidden="true">↓</span></a>
-        </div>
+    <div class="tech-archive">
+      <div>
+        <h3><span data-zh>面向长期留存、低频调阅的数据</span><span data-en lang="en">For long-term, infrequently accessed data</span></h3>
+        <p><span data-zh>玻璃光盘适合一次写入、后续多次读取的归档用途，例如数字档案、科研原始记录和数据中心冷数据。</span><span data-en lang="en">Write-once glass discs suit archives that are retrieved occasionally, such as digital records, original research data and cold data in data centers.</span></p>
         <div class="tech-links">
-          <a href="yiotta-product-handbook.pdf#page=4"><span data-zh>产品介绍手册 · 技术原理</span><span data-en lang="en">Product handbook · Technology</span></a>
+          <a href="https://yiotta.github.io/company-website/yiotta-product-handbook.pdf"><span data-zh>产品介绍手册 · 技术原理</span><span data-en lang="en">Product handbook · Technology</span></a>
           <a href="https://eprints.soton.ac.uk/364916/1/5973.pdf#page=1"><span data-zh>五维存储研究论文（2013）</span><span data-en lang="en">5D storage research paper (2013)</span></a>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="solutions" aria-labelledby="solutions-title">
-      <div class="wrap">
-        <div class="section-intro">
-          <div>
-            <h2 id="solutions-title"><span data-zh>产品与解决方案</span><span data-en lang="en">Products and solutions</span></h2>
-          </div>
-          <p data-zh>三条业务线共享飞秒激光、光学成像与运动控制能力：以玻璃光存储为核心，延伸至玻璃检测与玻璃加工。</p>
-          <p data-en lang="en">Three business lines share femtosecond lasers, optical imaging and motion control: glass optical storage at the core, supported by glass inspection and processing.</p>
-        </div>
-        <div class="catalog">
-          <details id="catalog-storage" open>
-            <summary>
-              <h3><span data-zh>玻璃光存储</span><span data-en lang="en">Glass optical storage</span></h3>
-              <span class="catalog-summary"><span data-zh>存储系统、刻录机、读取光驱与玻璃光盘</span><span data-en lang="en">Storage system, writer, reader and glass optical discs</span></span>
-              <span class="catalog-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="catalog-grid">
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=gdss-system">
-                  <img src="product-gdss-system.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>GDSS-20M 玻璃光盘存储系统</span><span data-en lang="en">GDSS-20M glass disc storage system</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>将飞秒激光写入、自动换盘和回读校验集成在一台机柜中，面向档案馆、数据中心和大科学装置的冷数据归档。</p>
-                <p data-en lang="en">Integrates femtosecond laser writing, automated disc exchange and read-back verification for cold-data archives in data centers, archives and large research facilities.</p>
-                <p class="catalog-spec"><span data-zh>单库容量 200 PB，含自动换盘机构。</span><span data-en lang="en">200 PB per disc library, with automated disc exchange.</span></p>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=gdss-writer">
-                  <img src="product-gdss-writer.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>玻璃光盘刻录机</span><span data-en lang="en">Glass disc writer</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>桌面级写入设备，一次装载即可完成整盘刻写。可在实验室、产线或机房就近部署，用于小批量归档与离线交付。</p>
-                <p data-en lang="en">A desktop writer that records an entire disc in one load. It can be deployed near the data source for small-batch archiving and offline delivery.</p>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=gdss-reader">
-                  <img src="product-gdss-reader.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>玻璃光盘读取光驱</span><span data-en lang="en">Glass disc reader</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>独立的只读设备，可接入现有归档流程，无需搭配刻录机即可在异地调阅或定期校验数据。</p>
-                <p data-en lang="en">An independent read-only drive for existing archive workflows. Supports remote retrieval and periodic verification without a writer.</p>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=glass-disc">
-                  <img src="product-glass-disc.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>玻璃光盘（GOD）</span><span data-en lang="en">Glass optical disc (GOD)</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>一次写入的玻璃存储介质。通过飞秒激光在玻璃内部记录数据，支持离线保存。</p>
-                <p data-en lang="en">A write-once glass medium. A femtosecond laser records data inside the glass for offline retention.</p>
-                <p class="catalog-spec"><span data-zh>盘片直径 120 mm、厚 2 mm。单盘理论容量最高 360 TB。</span><span data-en lang="en">120 mm diameter × 2 mm thick. Theoretical capacity up to 360 TB per disc.</span></p>
-              </article>
-            </div>
-          </details>
-          <details id="catalog-inspection">
-            <summary>
-              <h3><span data-zh>玻璃检测</span><span data-en lang="en">Glass inspection</span></h3>
-              <span class="catalog-summary"><span data-zh>液晶双折射、TGV、光弹与全息成像，共 12 款</span><span data-en lang="en">12 models across liquid-crystal birefringence, TGV, photoelastic and holographic inspection</span></span>
-              <span class="catalog-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="catalog-grid catalog-families">
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=lc">
-                  <img src="product-lc.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>液晶双折射显微镜</span><span data-en lang="en">Liquid-crystal birefringence microscopy</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>利用液晶元件与偏振光测量光程差，输出应力分布与剖面曲线，用于玻璃基板、显示盖板和特种玻璃检测。</p>
-                <p data-en lang="en">Measures optical retardation with liquid-crystal modulation and polarized light to map stress in glass substrates, display cover glass and specialty glass.</p>
-                <dl class="catalog-models">
-                  <div><dt><span data-zh>液晶绿光（手动）</span><span data-en lang="en">Green light · manual</span></dt><dd><span data-zh>绿光光源与手动载物台，用于抽检和样品验证。</span><span data-en lang="en">Green light source and manual stage for spot checks and sample validation.</span></dd></div>
-                  <div><dt><span data-zh>液晶红外（手动）</span><span data-en lang="en">Infrared · manual</span></dt><dd><span data-zh>长波光源，用于厚样或镀膜件的内应力检测。</span><span data-en lang="en">Long-wavelength source for internal stress in thick or coated samples.</span></dd></div>
-                  <div><dt><span data-zh>液晶绿光（电动）</span><span data-en lang="en">Green light · motorized</span></dt><dd><span data-zh>电动载物台支持网格采点和整片成图。</span><span data-en lang="en">Motorized stage for grid sampling and full-sheet mapping.</span></dd></div>
-                </dl>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=tgv">
-                  <img src="product-tgv.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>TGV 玻璃检测系统</span><span data-en lang="en">Through-glass via (TGV) inspection</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>扫描通孔阵列，测量孔径、圆度、锥度和孔位偏差，并识别崩边及裂纹。</p>
-                <p data-en lang="en">Scans via arrays to measure diameter, roundness, taper and position, and detects chipping and cracks.</p>
-                <dl class="catalog-models">
-                  <div><dt><span data-zh>TGV 低配版</span><span data-en lang="en">TGV · standard</span></dt><dd><span data-zh>基础光学配置与手动上下料，用于样品验证和来料抽检。</span><span data-en lang="en">Standard optics and manual loading for sample validation and incoming spot checks.</span></dd></div>
-                  <div><dt><span data-zh>液晶 TGV 高配版</span><span data-en lang="en">Liquid-crystal TGV · advanced</span></dt><dd><span data-zh>液晶光学配置，提高分辨率与成像质量，适合中小批量全检。</span><span data-en lang="en">Liquid-crystal optics for higher-resolution imaging and full inspection of small to mid-sized batches.</span></dd></div>
-                  <div><dt><span data-zh>液晶 TGV 高通量</span><span data-en lang="en">Liquid-crystal TGV · high throughput</span></dt><dd><span data-zh>自动上下料与多工位并行，适合产线全检。</span><span data-en lang="en">Automated loading and parallel stations for in-line inspection.</span></dd></div>
-                </dl>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=photoelastic">
-                  <img src="product-photoelastic.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>光弹式双折射测量</span><span data-en lang="en">Photoelastic birefringence measurement</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>通过光弹调制提取微弱双折射信号，支持局部精测与大面积扫描，输出应力分布、光程差数据与检测报告。</p>
-                <p data-en lang="en">Uses photoelastic modulation to detect weak birefringence signals and produce stress maps, retardation data and reports.</p>
-                <dl class="catalog-models">
-                  <div><dt><span data-zh>光弹显微镜（电动）</span><span data-en lang="en">Photoelastic microscope · motorized</span></dt><dd><span data-zh>小视场高分辨率，用于关键区域精测。</span><span data-en lang="en">High-resolution measurement of selected areas.</span></dd></div>
-                  <div><dt><span data-zh>光弹式测量系统</span><span data-en lang="en">Photoelastic measurement system</span></dt><dd><span data-zh>提供分析软件与报告输出，用于实验室建标及来料检验。</span><span data-en lang="en">Analysis software and report export for lab reference measurements and incoming inspection.</span></dd></div>
-                  <div><dt><span data-zh>光弹式高通量</span><span data-en lang="en">Photoelastic system · high throughput</span></dt><dd><span data-zh>自动上下料，面向连续批量检测。</span><span data-en lang="en">Automated loading for continuous batch inspection.</span></dd></div>
-                </dl>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=holography">
-                  <img src="product-holography.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>全息成像测量</span><span data-en lang="en">Holographic imaging and metrology</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>以数字全息进行非接触测量，单次曝光获取整个视场的相位信息，用于分析三维形貌、厚度变化与缺陷。</p>
-                <p data-en lang="en">Uses digital holography to capture phase data across the field of view in one exposure, supporting non-contact measurement of 3D profiles, thickness variations and defects.</p>
-                <dl class="catalog-models">
-                  <div><dt><span data-zh>全息显微系统</span><span data-en lang="en">Holographic microscopy system</span></dt><dd><span data-zh>小视场、高横向分辨率，用于小样品精细测量。</span><span data-en lang="en">Small field of view and high lateral resolution for detailed sample measurements.</span></dd></div>
-                  <div><dt><span data-zh>全息大幅面</span><span data-en lang="en">Large-area holographic system</span></dt><dd><span data-zh>拼接视场以覆盖整片玻璃和面板级样品。</span><span data-en lang="en">Stitches fields of view to cover full glass sheets or panel-scale samples.</span></dd></div>
-                  <div><dt><span data-zh>全息高通量系统</span><span data-en lang="en">High-throughput holographic system</span></dt><dd><span data-zh>自动上下料与批量输出，面向产线全检。</span><span data-en lang="en">Automated loading and batch reporting for in-line inspection.</span></dd></div>
-                </dl>
-              </article>
-            </div>
-          </details>
-          <details id="catalog-processing">
-            <summary>
-              <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
-              <span class="catalog-summary"><span data-zh>玻璃激光加工、打孔与切割，共 6 款</span><span data-en lang="en">Six models for laser processing, drilling and cutting</span></span>
-              <span class="catalog-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="catalog-grid catalog-families catalog-processing">
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=ultralab">
-                  <img src="product-ultralab.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>ULTRALAB 桌面级飞秒微纳加工工作站</span><span data-en lang="en">ULTRALAB desktop femtosecond fabrication workstation</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <p data-zh>面向实验室打样与小批量加工。集成全风冷飞秒激光器与纳米级运动控制，可用于透明材料内加工、三维光波导直写、微流控、TGV 微孔和双光子 3D 打印。</p>
-                <p data-en lang="en">An air-cooled workstation for prototyping and small batches, supporting internal processing of transparent materials, 3D waveguide writing, microfluidics, TGV microvias and two-photon 3D printing.</p>
-                <p class="catalog-spec"><span data-zh>波长 1035 ± 5 nm，功率 &gt;10 W，重复频率 1 MHz。</span><span data-en lang="en">1035 ± 5 nm wavelength, &gt;10 W output power and 1 MHz repetition rate.</span></p>
-              </article>
-              <article class="catalog-card">
-                <a class="catalog-entry" href="product.html?item=processing-line">
-                  <img class="catalog-processing-photo" src="product-processing-line.webp" alt="" loading="lazy" decoding="async">
-                  <h4><span data-zh>工业级加工、打孔与切割设备</span><span data-en lang="en">Industrial processing, drilling and cutting equipment</span></h4>
-                  <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span><span aria-hidden="true"> ↗</span></span>
-                </a>
-                <dl class="catalog-models">
-                  <div><dt><span data-zh>工业级玻璃激光加工系统</span><span data-en lang="en">Industrial glass laser processing system</span></dt><dd><span data-zh>落地机柜与封闭光路，适合产线连续运行。</span><span data-en lang="en">Floor-standing enclosure with an enclosed beam path for continuous production.</span></dd></div>
-                  <div><dt><span data-zh>高通量玻璃激光加工系统</span><span data-en lang="en">High-throughput glass laser processing system</span></dt><dd><span data-zh>通过多工位或自动上下料，按产线节拍批量加工。</span><span data-en lang="en">Multi-station or automated loading configurations for batch processing at line speed.</span></dd></div>
-                  <div><dt><span data-zh>TGV 玻璃打孔系统</span><span data-en lang="en">TGV glass drilling system</span></dt><dd><span data-zh>面向玻璃通孔阵列的批量打孔。</span><span data-en lang="en">Batch drilling of through-glass via arrays.</span></dd></div>
-                  <div><dt><span data-zh>振镜 + 贝塞尔玻璃打孔系统</span><span data-en lang="en">Galvanometer and Bessel-beam glass drilling system</span></dt><dd><span data-zh>将振镜扫描与贝塞尔光束结合，适合厚板与异形孔。</span><span data-en lang="en">Combines galvanometer scanning with a Bessel beam for thick substrates and irregular holes.</span></dd></div>
-                  <div><dt><span data-zh>玻璃基板切割系统</span><span data-en lang="en">Glass substrate cutting system</span></dt><dd><span data-zh>用于玻璃基板划片与外形切割。</span><span data-en lang="en">Dicing and contour cutting for glass substrates.</span></dd></div>
-                </dl>
-              </article>
-            </div>
-          </details>
-        </div>
-        <div class="catalog-cta">
-          <a class="button primary" href="#contact"><span data-zh>咨询产品与选型</span><span data-en lang="en">Discuss your requirements</span></a>
-          <a class="button" href="yiotta-product-handbook.pdf#page=8"><span data-zh>查看产品介绍手册</span><span data-en lang="en">View the product handbook</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="catalog-note"><span data-zh>具体配置与交付规格以确认的产品资料为准。</span><span data-en lang="en">Configurations and delivery specifications are subject to confirmation.</span></p>
-      </div>
-    </section>
-
-    <section class="section use-cases" id="applications" aria-labelledby="applications-title">
-      <div class="wrap split">
-        <div class="split-copy">
-          <h2 id="applications-title"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></h2>
-          <p data-zh>从长期数据归档到玻璃检测与微纳加工，面向不同领域的实际需求，探索玻璃技术的更多可能。</p>
-          <p data-en lang="en">From long-term data archiving to glass inspection and microfabrication, our technologies support a range of practical needs.</p>
-        </div>
-        <dl class="case-list">
-          <div class="case-row">
-            <dt><span data-zh>档案与公共事业</span><span data-en lang="en">Archives and public services</span></dt>
-            <dd><span data-zh>长期保存电子档案、历史记录与数字化馆藏。</span><span data-en lang="en">Preserve electronic archives, historical records and digitized collections over the long term.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>金融与合规留存</span><span data-en lang="en">Finance and compliance</span></dt>
-            <dd><span data-zh>为交易日志、票据影像等数据提供长期归档与备份。</span><span data-en lang="en">Archive and back up transaction logs, document images and other records.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>数据中心与云存储</span><span data-en lang="en">Data centers and cloud storage</span></dt>
-            <dd><span data-zh>为低频访问的数据探索冷存储介质与分层归档体系。</span><span data-en lang="en">Explore cold-storage media and tiered archives for infrequently accessed data.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>科研机构与高校</span><span data-en lang="en">Research and universities</span></dt>
-            <dd><span data-zh>归档科学观测、实验、基因测序和天文影像等原始数据。</span><span data-en lang="en">Archive original scientific observations, experimental data, genomic sequences and astronomical images.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>医疗与能源</span><span data-en lang="en">Healthcare and energy</span></dt>
-            <dd><span data-zh>长期留存医学影像、地震勘探等专业领域数据。</span><span data-en lang="en">Retain medical imaging, seismic exploration and other specialist datasets.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>先进封装与玻璃基板</span><span data-en lang="en">Advanced packaging and glass substrates</span></dt>
-            <dd><span data-zh>面向 TGV 通孔加工，以及孔径、缺陷和周边应力检测。</span><span data-en lang="en">Fabricate through-glass vias and inspect via dimensions, defects and surrounding stress.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>光学玻璃与显示器件</span><span data-en lang="en">Optical glass and displays</span></dt>
-            <dd><span data-zh>检测光学玻璃、面板和盖板玻璃的双折射与应力分布。</span><span data-en lang="en">Measure birefringence and stress in optical, panel and cover glass.</span></dd>
-          </div>
-          <div class="case-row">
-            <dt><span data-zh>微纳制造与研发</span><span data-en lang="en">Microfabrication and R&amp;D</span></dt>
-            <dd><span data-zh>支持透明材料内部加工、三维光波导、微流控和微结构打样。</span><span data-en lang="en">Support internal processing of transparent materials, 3D waveguides, microfluidics and microstructure prototyping.</span></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="wrap split">
-        <div class="split-copy">
-          <h2 id="about-title"><span data-zh>关于一尧科技</span><span data-en lang="en">About YIOTTA</span></h2>
-          <p data-zh>武汉一尧科技有限责任公司由华中科技大学张静宇团队于2024年创立，定位于玻璃多维光存储技术的研发与产业化。</p>
-          <p data-en lang="en">Founded in 2024 by Prof. Zhang Jingyu’s team at Huazhong University of Science and Technology, YIOTTA develops and industrializes multidimensional optical storage in glass.</p>
-        </div>
-        <div class="about-panel">
-          <strong data-zh>把时光刻进玻璃</strong>
-          <strong data-en lang="en">Write time into glass</strong>
-          <p data-zh>为全球用户提供“一尧字节”级的低成本、永久存储方案；让数据存得下、存得久、存得起。</p>
-          <p data-en lang="en">Deliver low-cost, permanent storage solutions at the “yotta-byte” scale, so data can be stored, retained and afforded.</p>
-          <div class="fact-grid" aria-label="企业介绍手册要点">
-            <div class="fact"><strong><span data-zh>近15年</span><span data-en lang="en">Nearly 15 years</span></strong><span data-zh>玻璃存储研究积累</span><span data-en lang="en">Glass-storage research</span></div>
-            <div class="fact"><strong><span data-zh>10项</span><span data-en lang="en">10</span></strong><span data-zh>首席科学家美国专利</span><span data-en lang="en">US patents by the chief scientist</span></div>
-            <div class="fact"><strong><span data-zh>6大</span><span data-en lang="en">6</span></strong><span data-zh>光机电技术方向</span><span data-en lang="en">Optical, mechanical and electronic disciplines</span></div>
-            <div class="fact"><strong><span data-zh>2地</span><span data-en lang="en">2 locations</span></strong><span data-zh>武汉研发 · 北京应用</span><span data-en lang="en">Wuhan R&amp;D · Beijing applications</span></div>
-          </div>
-          <a class="button" href="yiotta-product-handbook.pdf" download><span data-zh>下载产品介绍手册</span><span data-en lang="en">Download product handbook</span><span class="arrow" aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section news" id="news" aria-labelledby="news-title">
-      <div class="wrap">
-        <div class="section-intro news-heading">
-          <h2 id="news-title"><span data-zh>新闻与活动</span><span data-en lang="en">News and events</span></h2>
-          <a class="archive-link" href="news.html"><span data-zh>查看公众号内容归档 ↗</span><span data-en lang="en">View public-account archive ↗</span></a>
-        </div>
-        <div class="news-featured">
-          <article>
-            <a class="news-lead" href="https://mp.weixin.qq.com/s/TwaepzYK3W0C3Kt8JHgW_A" target="_blank" rel="noopener">
-              <img src="news-2026-11-28.webp" alt="" loading="lazy" decoding="async">
-              <span class="news-category"><span data-zh>行业峰会</span><span data-en lang="en">Industry summit</span></span>
-              <h3><span data-zh>张静宇在中国数据与存储峰会分享玻璃存储新路径</span><span data-en lang="en">Zhang Jingyu presents a new approach to glass storage at the China Data &amp; Storage Summit</span></h3>
-              <time datetime="2026-11-28">2026-11-28</time>
-            </a>
-          </article>
-          <article>
-            <a class="news-lead" href="https://mp.weixin.qq.com/s/QOc01X3pdiIvUuZtObvFdQ" target="_blank" rel="noopener">
-              <img src="news-2026-11-23.webp" alt="" loading="lazy" decoding="async">
-              <span class="news-category"><span data-zh>展会动态</span><span data-en lang="en">Exhibition</span></span>
-              <h3><span data-zh>一尧科技玻璃存储亮相第十四届中博会</span><span data-en lang="en">YIOTTA showcases glass storage at the 14th Expo Central China</span></h3>
-              <time datetime="2026-11-23">2026-11-23</time>
-            </a>
-          </article>
-        </div>
-        <div class="news-briefs">
-          <article>
-            <a class="news-brief" href="https://mp.weixin.qq.com/s/0rEw8m5DcJTe3Z6ACV8kHw" target="_blank" rel="noopener">
-              <img src="news-2026-11-27.webp" alt="" loading="lazy" decoding="async">
-              <div>
-                <h3><span data-zh>新面孔，新力量｜一尧科技新员工欢迎会</span><span data-en lang="en">YIOTTA welcomes its newest team members</span></h3>
-                <time datetime="2026-11-27">2026-11-27</time>
-              </div>
-            </a>
-          </article>
-          <article>
-            <a class="news-brief" href="https://mp.weixin.qq.com/s/dBaheK8XL9fV_qG-5xWEFw" target="_blank" rel="noopener">
-              <img src="news-2026-11-11.webp" alt="" loading="lazy" decoding="async">
-              <div>
-                <h3><span data-zh>张静宇谈玻璃光存储：从原理创新到工程实践</span><span data-en lang="en">Zhang Jingyu discusses glass storage from research to engineering</span></h3>
-                <time datetime="2026-11-11">2026-11-11</time>
-              </div>
-            </a>
-          </article>
-          <article>
-            <a class="news-brief" href="https://mp.weixin.qq.com/s/L-kuSS8buF3W340t_MnE9g" target="_blank" rel="noopener">
-              <img src="news-2026-11-01.webp" alt="" loading="lazy" decoding="async">
-              <div>
-                <h3><span data-zh>玻璃光盘（GOD）国家标准编制工作启动</span><span data-en lang="en">Work begins on the national standard for glass optical discs</span></h3>
-                <time datetime="2026-11-01">2026-11-01</time>
-              </div>
-            </a>
-          </article>
-          <article>
-            <a class="news-brief" href="https://mp.weixin.qq.com/s/GC7UDjMtLnPJ_e7COwbSMw" target="_blank" rel="noopener">
-              <img src="news-2026-09-22.webp" alt="" loading="lazy" decoding="async">
-              <div>
-                <h3><span data-zh>一尧科技启动「初光计划」2027校园招聘</span><span data-en lang="en">YIOTTA launches its 2027 graduate recruitment program</span></h3>
-                <time datetime="2026-09-22">2026-09-22</time>
-              </div>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title"><span data-zh>联系我们</span><span data-en lang="en">Contact us</span></h2>
-          <p data-zh>商务合作、归档需求与技术交流。</p>
-          <p data-en lang="en">Partnerships, archival projects and technical inquiries.</p>
-        </div>
-        <a class="button primary" href="mailto:hr@yiotta.com">hr@yiotta.com <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-inner">
-      <p><span data-zh>武汉一尧科技有限责任公司</span><span data-en lang="en">YIOTTA Technology · Wuhan, China</span></p>
-      <a href="#top"><span data-zh>返回顶部 ↑</span><span data-en lang="en">Back to top ↑</span></a>
+      <a class="button" href="#solutions"><span data-zh>查看玻璃光存储产品</span><span data-en lang="en">View glass storage products</span><span class="arrow" aria-hidden="true">↓</span></a>
     </div>
-  </footer>
-  <script>
-    const root = document.documentElement;
-    const language = document.querySelector('#language');
-    const menu = document.querySelector('#menu');
-    const navigation = document.querySelector('#site-nav');
-    const description = document.querySelector('meta[name="description"]');
-    const productLinks = document.querySelectorAll('.catalog-entry');
+  </div>
+</section>
 
-    function showLanguage(english) {
-      root.lang = english ? 'en' : 'zh-CN';
-      document.title = english ? 'YIOTTA · Explore the future of data storage' : '一尧科技 · 探索数据存储的未来';
-      description.content = english
-        ? 'YIOTTA develops multidimensional optical storage in glass for long-term archives, research records and data centers.'
-        : '一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。';
-      language.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
-      navigation.setAttribute('aria-label', english ? 'Main navigation' : '主导航');
-      productLinks.forEach(link => {
-        const url = new URL(link.href);
-        if (english) url.searchParams.set('lang', 'en');
-        else url.searchParams.delete('lang');
-        link.setAttribute('href', 'product.html' + url.search);
-      });
-    }
+<section class="section" id="solutions">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2><span data-zh>产品与解决方案</span><span data-en lang="en">Products and solutions</span></h2>
+      <p><span data-zh>三条业务线共享飞秒激光、光学成像与运动控制能力：以玻璃光存储为核心，延伸至玻璃检测与玻璃加工。</span><span data-en lang="en">Three business lines share femtosecond lasers, optical imaging and motion control: glass optical storage at the core, supported by glass inspection and processing.</span></p>
+    </div>
 
-    function setMenu(open) {
-      navigation.classList.toggle('open', open);
-      menu.setAttribute('aria-expanded', String(open));
-    }
+    <div class="catalog">
+      <details open>
+        <summary>
+          <h3><span data-zh>玻璃光存储</span><span data-en lang="en">Glass optical storage</span></h3>
+          <span class="catalog-summary"><span data-zh>存储系统、刻录机、读取光驱与玻璃光盘</span><span data-en lang="en">Storage system, writer, reader and glass optical discs</span></span>
+          <span class="catalog-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="catalog-grid">
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=gdss-system">
+              <img src="https://yiotta.github.io/company-website/product-gdss-system.webp" alt="GDSS-20M 玻璃光盘存储系统" loading="lazy" decoding="async">
+              <h4><span data-zh>GDSS-20M 玻璃光盘存储系统</span><span data-en lang="en">GDSS-20M glass disc storage system</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>将飞秒激光写入、自动换盘和回读校验集成在一台机柜中，面向档案馆、数据中心和大科学装置的冷数据归档。</span><span data-en lang="en">Integrates femtosecond laser writing, automated disc exchange and read-back verification for cold-data archives in data centers, archives and large research facilities.</span></p>
+              <p class="catalog-spec"><span data-zh>单库容量 <span class="spec-figure">200 PB<span class="spec-tag">理论值</span></span>，含自动换盘机构。</span><span data-en lang="en"><span class="spec-figure">200 PB<span class="spec-tag">Theoretical</span></span> per disc library, with automated disc exchange.</span></p>
+            </a>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=gdss-writer">
+              <img src="https://yiotta.github.io/company-website/product-gdss-writer.webp" alt="玻璃光盘刻录机" loading="lazy" decoding="async">
+              <h4><span data-zh>玻璃光盘刻录机</span><span data-en lang="en">Glass disc writer</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>桌面级写入设备，一次装载即可完成整盘刻写。可在实验室、产线或机房就近部署，用于小批量归档与离线交付。</span><span data-en lang="en">A desktop writer that records an entire disc in one load. It can be deployed near the data source for small-batch archiving and offline delivery.</span></p>
+            </a>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=gdss-reader">
+              <img src="https://yiotta.github.io/company-website/product-gdss-reader.webp" alt="玻璃光盘读取光驱" loading="lazy" decoding="async">
+              <h4><span data-zh>玻璃光盘读取光驱</span><span data-en lang="en">Glass disc reader</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>独立的只读设备，可接入现有归档流程，无需搭配刻录机即可在异地调阅或定期校验数据。</span><span data-en lang="en">An independent read-only drive for existing archive workflows. Supports remote retrieval and periodic verification without a writer.</span></p>
+            </a>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=glass-disc">
+              <img src="https://yiotta.github.io/company-website/product-glass-disc.webp" alt="玻璃光盘（GOD）" loading="lazy" decoding="async">
+              <h4><span data-zh>玻璃光盘（GOD）</span><span data-en lang="en">Glass optical disc (GOD)</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>一次写入的玻璃存储介质。通过飞秒激光在玻璃内部记录数据，支持离线保存。</span><span data-en lang="en">A write-once glass medium. A femtosecond laser records data inside the glass for offline retention.</span></p>
+              <p class="catalog-spec"><span data-zh>盘片直径 120 mm、厚 2 mm。单盘容量最高 <span class="spec-figure">360 TB<span class="spec-tag">理论值</span></span>。</span><span data-en lang="en">120 mm diameter × 2 mm thick. Capacity up to <span class="spec-figure">360 TB<span class="spec-tag">Theoretical</span></span> per disc.</span></p>
+            </a>
+          </div>
+        </div>
+      </details>
 
-    root.classList.add('js');
-    language.hidden = false;
-    showLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+      <details>
+        <summary>
+          <h3><span data-zh>玻璃检测</span><span data-en lang="en">Glass inspection</span></h3>
+          <span class="catalog-summary"><span data-zh>液晶双折射、TGV、光弹与全息成像，共 12 款</span><span data-en lang="en">12 models across liquid-crystal birefringence, TGV, photoelastic and holographic inspection</span></span>
+          <span class="catalog-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="catalog-grid catalog-families">
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=lc">
+              <img src="https://yiotta.github.io/company-website/product-lc.webp" alt="液晶双折射显微镜" loading="lazy" decoding="async">
+              <h4><span data-zh>液晶双折射显微镜</span><span data-en lang="en">Liquid-crystal birefringence microscopy</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>利用液晶元件与偏振光测量光程差，输出应力分布与剖面曲线，用于玻璃基板、显示盖板和特种玻璃检测。</span><span data-en lang="en">Measures optical retardation with liquid-crystal modulation and polarized light to map stress in glass substrates, display cover glass and specialty glass.</span></p>
+            </a>
+            <dl class="catalog-models">
+              <div><dt><span data-zh>液晶绿光（手动）</span><span data-en lang="en">Green light · manual</span></dt><dd><span data-zh>绿光光源与手动载物台，用于抽检和样品验证。</span><span data-en lang="en">Green light source and manual stage for spot checks and sample validation.</span></dd></div>
+              <div><dt><span data-zh>液晶红外（手动）</span><span data-en lang="en">Infrared · manual</span></dt><dd><span data-zh>长波光源，用于厚样或镀膜件的内应力检测。</span><span data-en lang="en">Long-wavelength source for internal stress in thick or coated samples.</span></dd></div>
+              <div><dt><span data-zh>液晶绿光（电动）</span><span data-en lang="en">Green light · motorized</span></dt><dd><span data-zh>电动载物台支持网格采点和整片成图。</span><span data-en lang="en">Motorized stage for grid sampling and full-sheet mapping.</span></dd></div>
+            </dl>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=tgv">
+              <img src="https://yiotta.github.io/company-website/product-tgv.webp" alt="TGV 玻璃检测系统" loading="lazy" decoding="async">
+              <h4><span data-zh>TGV 玻璃检测系统</span><span data-en lang="en">Through-glass via (TGV) inspection</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>扫描通孔阵列，测量孔径、圆度、锥度和孔位偏差，并识别崩边及裂纹。</span><span data-en lang="en">Scans via arrays to measure diameter, roundness, taper and position, and detects chipping and cracks.</span></p>
+            </a>
+            <dl class="catalog-models">
+              <div><dt><span data-zh>TGV 低配版</span><span data-en lang="en">TGV · standard</span></dt><dd><span data-zh>基础光学配置与手动上下料，用于样品验证和来料抽检。</span><span data-en lang="en">Standard optics and manual loading for sample validation and incoming spot checks.</span></dd></div>
+              <div><dt><span data-zh>液晶 TGV 高配版</span><span data-en lang="en">Liquid-crystal TGV · advanced</span></dt><dd><span data-zh>液晶光学配置，提高分辨率与成像质量，适合中小批量全检。</span><span data-en lang="en">Liquid-crystal optics for higher-resolution imaging and full inspection of small to mid-sized batches.</span></dd></div>
+              <div><dt><span data-zh>液晶 TGV 高通量</span><span data-en lang="en">Liquid-crystal TGV · high throughput</span></dt><dd><span data-zh>自动上下料与多工位并行，适合产线全检。</span><span data-en lang="en">Automated loading and parallel stations for in-line inspection.</span></dd></div>
+            </dl>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=photoelastic">
+              <img src="https://yiotta.github.io/company-website/product-photoelastic.webp" alt="光弹式双折射测量" loading="lazy" decoding="async">
+              <h4><span data-zh>光弹式双折射测量</span><span data-en lang="en">Photoelastic birefringence measurement</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>通过光弹调制提取微弱双折射信号，支持局部精测与大面积扫描，输出应力分布、光程差数据与检测报告。</span><span data-en lang="en">Uses photoelastic modulation to detect weak birefringence signals and produce stress maps, retardation data and reports.</span></p>
+            </a>
+            <dl class="catalog-models">
+              <div><dt><span data-zh>光弹显微镜（电动）</span><span data-en lang="en">Photoelastic microscope · motorized</span></dt><dd><span data-zh>小视场高分辨率，用于关键区域精测。</span><span data-en lang="en">High-resolution measurement of selected areas.</span></dd></div>
+              <div><dt><span data-zh>光弹式测量系统</span><span data-en lang="en">Photoelastic measurement system</span></dt><dd><span data-zh>提供分析软件与报告输出，用于实验室建标及来料检验。</span><span data-en lang="en">Analysis software and report export for lab reference measurements and incoming inspection.</span></dd></div>
+              <div><dt><span data-zh>光弹式高通量</span><span data-en lang="en">Photoelastic system · high throughput</span></dt><dd><span data-zh>自动上下料，面向连续批量检测。</span><span data-en lang="en">Automated loading for continuous batch inspection.</span></dd></div>
+            </dl>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=holography">
+              <img src="https://yiotta.github.io/company-website/product-holography.webp" alt="全息成像测量" loading="lazy" decoding="async">
+              <h4><span data-zh>全息成像测量</span><span data-en lang="en">Holographic imaging and metrology</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>以数字全息进行非接触测量，单次曝光获取整个视场的相位信息，用于分析三维形貌、厚度变化与缺陷。</span><span data-en lang="en">Uses digital holography to capture phase data across the field of view in one exposure, supporting non-contact measurement of 3D profiles, thickness variations and defects.</span></p>
+            </a>
+            <dl class="catalog-models">
+              <div><dt><span data-zh>全息显微系统</span><span data-en lang="en">Holographic microscopy system</span></dt><dd><span data-zh>小视场、高横向分辨率，用于小样品精细测量。</span><span data-en lang="en">Small field of view and high lateral resolution for detailed sample measurements.</span></dd></div>
+              <div><dt><span data-zh>全息大幅面</span><span data-en lang="en">Large-area holographic system</span></dt><dd><span data-zh>拼接视场以覆盖整片玻璃和面板级样品。</span><span data-en lang="en">Stitches fields of view to cover full glass sheets or panel-scale samples.</span></dd></div>
+              <div><dt><span data-zh>全息高通量系统</span><span data-en lang="en">High-throughput holographic system</span></dt><dd><span data-zh>自动上下料与批量输出，面向产线全检。</span><span data-en lang="en">Automated loading and batch reporting for in-line inspection.</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </details>
 
-    function openLinkedCatalog() {
-      const section = document.getElementById(location.hash.slice(1));
-      if (section?.matches('.catalog details')) section.open = true;
-    }
+      <details>
+        <summary>
+          <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
+          <span class="catalog-summary"><span data-zh>玻璃激光加工、打孔与切割，共 6 款</span><span data-en lang="en">Six models for laser processing, drilling and cutting</span></span>
+          <span class="catalog-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="catalog-grid catalog-families catalog-processing">
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=ultralab">
+              <img src="https://yiotta.github.io/company-website/product-ultralab.webp" alt="ULTRALAB 桌面级飞秒微纳加工工作站" loading="lazy" decoding="async">
+              <h4><span data-zh>ULTRALAB 桌面级飞秒微纳加工工作站</span><span data-en lang="en">ULTRALAB desktop femtosecond fabrication workstation</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+              <p><span data-zh>面向实验室打样与小批量加工。集成全风冷飞秒激光器与纳米级运动控制，可用于透明材料内加工、三维光波导直写、微流控、TGV 微孔和双光子 3D 打印。</span><span data-en lang="en">An air-cooled workstation for prototyping and small batches, supporting internal processing of transparent materials, 3D waveguide writing, microfluidics, TGV microvias and two-photon 3D printing.</span></p>
+              <p class="catalog-spec"><span data-zh>波长 1035 ± 5 nm，功率 &gt;10 W，重复频率 1 MHz。</span><span data-en lang="en">1035 ± 5 nm wavelength, &gt;10 W output power and 1 MHz repetition rate.</span></p>
+            </a>
+          </div>
+          <div class="catalog-card glass" data-tilt>
+            <a class="catalog-entry" href="product.html?item=processing-line">
+              <img class="catalog-processing-photo" src="https://yiotta.github.io/company-website/product-processing-line.webp" alt="工业级加工、打孔与切割设备" loading="lazy" decoding="async">
+              <h4><span data-zh>工业级加工、打孔与切割设备</span><span data-en lang="en">Industrial processing, drilling and cutting equipment</span></h4>
+              <span class="catalog-link-label"><span data-zh>查看详情</span><span data-en lang="en">View details</span> ↗</span>
+            </a>
+            <dl class="catalog-models">
+              <div><dt><span data-zh>工业级玻璃激光加工系统</span><span data-en lang="en">Industrial glass laser processing system</span></dt><dd><span data-zh>落地机柜与封闭光路，适合产线连续运行。</span><span data-en lang="en">Floor-standing enclosure with an enclosed beam path for continuous production.</span></dd></div>
+              <div><dt><span data-zh>高通量玻璃激光加工系统</span><span data-en lang="en">High-throughput glass laser processing system</span></dt><dd><span data-zh>通过多工位或自动上下料，按产线节拍批量加工。</span><span data-en lang="en">Multi-station or automated loading configurations for batch processing at line speed.</span></dd></div>
+              <div><dt><span data-zh>TGV 玻璃打孔系统</span><span data-en lang="en">TGV glass drilling system</span></dt><dd><span data-zh>面向玻璃通孔阵列的批量打孔。</span><span data-en lang="en">Batch drilling of through-glass via arrays.</span></dd></div>
+              <div><dt><span data-zh>振镜 + 贝塞尔玻璃打孔系统</span><span data-en lang="en">Galvanometer and Bessel-beam glass drilling system</span></dt><dd><span data-zh>将振镜扫描与贝塞尔光束结合，适合厚板与异形孔。</span><span data-en lang="en">Combines galvanometer scanning with a Bessel beam for thick substrates and irregular holes.</span></dd></div>
+              <div><dt><span data-zh>玻璃基板切割系统</span><span data-en lang="en">Glass substrate cutting system</span></dt><dd><span data-zh>用于玻璃基板划片与外形切割。</span><span data-en lang="en">Dicing and contour cutting for glass substrates.</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </details>
+    </div>
 
-    openLinkedCatalog();
-    window.addEventListener('hashchange', openLinkedCatalog);
+    <div class="catalog-cta">
+      <a class="button primary" href="#contact"><span data-zh>咨询产品与选型</span><span data-en lang="en">Discuss your requirements</span></a>
+      <a class="button" href="https://yiotta.github.io/company-website/yiotta-product-handbook.pdf"><span data-zh>查看产品介绍手册</span><span data-en lang="en">View the product handbook</span><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="catalog-note"><span data-zh>具体配置与交付规格以确认的产品资料为准。</span><span data-en lang="en">Configurations and delivery specifications are subject to confirmation.</span></p>
+  </div>
+</section>
 
-    language.addEventListener('click', () => {
-      const english = root.lang !== 'en';
-      const url = new URL(location.href);
-      if (english) url.searchParams.set('lang', 'en');
-      else url.searchParams.delete('lang');
-      if (location.protocol !== 'file:') history.replaceState(null, '', url);
-      showLanguage(english);
+<section class="section" id="applications">
+  <div class="wrap split">
+    <div class="split-copy">
+      <span class="eyebrow"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></span>
+      <h2><span data-zh>应用场景</span><span data-en lang="en">Applications</span></h2>
+      <p><span data-zh>从长期数据归档到玻璃检测与微纳加工，面向不同领域的实际需求，探索玻璃技术的更多可能。</span><span data-en lang="en">From long-term data archiving to glass inspection and microfabrication, our technologies support a range of practical needs.</span></p>
+    </div>
+    <dl class="case-list">
+      <div class="case-row"><dt><span data-zh>档案与公共事业</span><span data-en lang="en">Archives and public services</span></dt><dd><span data-zh>长期保存电子档案、历史记录与数字化馆藏。</span><span data-en lang="en">Preserve electronic archives, historical records and digitized collections over the long term.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>金融与合规留存</span><span data-en lang="en">Finance and compliance</span></dt><dd><span data-zh>为交易日志、票据影像等数据提供长期归档与备份。</span><span data-en lang="en">Archive and back up transaction logs, document images and other records.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>数据中心与云存储</span><span data-en lang="en">Data centers and cloud storage</span></dt><dd><span data-zh>为低频访问的数据探索冷存储介质与分层归档体系。</span><span data-en lang="en">Explore cold-storage media and tiered archives for infrequently accessed data.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>科研机构与高校</span><span data-en lang="en">Research and universities</span></dt><dd><span data-zh>归档科学观测、实验、基因测序和天文影像等原始数据。</span><span data-en lang="en">Archive original scientific observations, experimental data, genomic sequences and astronomical images.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>医疗与能源</span><span data-en lang="en">Healthcare and energy</span></dt><dd><span data-zh>长期留存医学影像、地震勘探等专业领域数据。</span><span data-en lang="en">Retain medical imaging, seismic exploration and other specialist datasets.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>先进封装与玻璃基板</span><span data-en lang="en">Advanced packaging and glass substrates</span></dt><dd><span data-zh>面向 TGV 通孔加工，以及孔径、缺陷和周边应力检测。</span><span data-en lang="en">Fabricate through-glass vias and inspect via dimensions, defects and surrounding stress.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>光学玻璃与显示器件</span><span data-en lang="en">Optical glass and displays</span></dt><dd><span data-zh>检测光学玻璃、面板和盖板玻璃的双折射与应力分布。</span><span data-en lang="en">Measure birefringence and stress in optical, panel and cover glass.</span></dd></div>
+      <div class="case-row"><dt><span data-zh>微纳制造与研发</span><span data-en lang="en">Microfabrication and R&amp;D</span></dt><dd><span data-zh>支持透明材料内部加工、三维光波导、微流控和微结构打样。</span><span data-en lang="en">Support internal processing of transparent materials, 3D waveguides, microfluidics and microstructure prototyping.</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap split">
+    <div class="split-copy">
+      <span class="eyebrow"><span data-zh>关于我们</span><span data-en lang="en">About YIOTTA</span></span>
+      <h2><span data-zh>关于一尧科技</span><span data-en lang="en">About YIOTTA</span></h2>
+      <p><span data-zh>武汉一尧科技有限责任公司由华中科技大学张静宇团队于2024年创立，定位于玻璃多维光存储技术的研发与产业化。</span><span data-en lang="en">Founded in 2024 by Prof. Zhang Jingyu’s team at Huazhong University of Science and Technology, YIOTTA develops and industrializes multidimensional optical storage in glass.</span></p>
+    </div>
+    <div class="about-panel glass" data-tilt>
+      <strong><span data-zh>把时光刻进玻璃</span><span data-en lang="en">Write time into glass</span></strong>
+      <p><span data-zh>为全球用户提供“一尧字节”级的低成本、永久存储方案；让数据存得下、存得久、存得起。</span><span data-en lang="en">Deliver low-cost, permanent storage solutions at the “yotta-byte” scale, so data can be stored, retained and afforded.</span></p>
+      <div class="fact-grid">
+        <div class="fact"><strong><span data-zh>近15年</span><span data-en lang="en">Nearly 15 years</span></strong><span><span data-zh>玻璃存储研究积累</span><span data-en lang="en">Glass-storage research</span></span></div>
+        <div class="fact"><strong><span data-zh>10项</span><span data-en lang="en">10</span></strong><span><span data-zh>首席科学家美国专利</span><span data-en lang="en">US patents by the chief scientist</span></span></div>
+        <div class="fact"><strong><span data-zh>6大</span><span data-en lang="en">6</span></strong><span><span data-zh>光机电技术方向</span><span data-en lang="en">Optical, mechanical and electronic disciplines</span></span></div>
+        <div class="fact"><strong><span data-zh>2地</span><span data-en lang="en">2 locations</span></strong><span><span data-zh>武汉研发 · 北京应用</span><span data-en lang="en">Wuhan R&amp;D · Beijing applications</span></span></div>
+      </div>
+      <a class="button" href="https://yiotta.github.io/company-website/yiotta-product-handbook.pdf"><span data-zh>下载产品介绍手册</span><span data-en lang="en">Download product handbook</span><span class="arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section news" id="news">
+  <div class="wrap">
+    <div class="section-intro news-heading">
+      <h2><span data-zh>新闻与活动</span><span data-en lang="en">News and events</span></h2>
+      <a class="archive-link" href="news.html"><span data-zh>查看公众号内容归档 ↗</span><span data-en lang="en">View public-account archive ↗</span></a>
+    </div>
+    <div class="news-featured">
+      <article class="news-lead">
+        <img src="https://yiotta.github.io/company-website/news-2026-11-28.webp" alt="张静宇在中国数据与存储峰会分享玻璃存储新路径" loading="lazy" decoding="async">
+        <span class="news-category"><span data-zh>行业峰会</span><span data-en lang="en">Industry summit</span></span>
+        <h3><a href="https://mp.weixin.qq.com/s/GC7UDjMtLnPJ_e7COwbSMw"><span data-zh>张静宇在中国数据与存储峰会分享玻璃存储新路径</span><span data-en lang="en">Zhang Jingyu presents a new approach to glass storage at the China Data &amp; Storage Summit</span></a></h3>
+        <time datetime="2026-11-28">2026-11-28</time>
+      </article>
+      <article class="news-lead">
+        <img src="https://yiotta.github.io/company-website/news-2026-11-23.webp" alt="一尧科技玻璃存储亮相第十四届中博会" loading="lazy" decoding="async">
+        <span class="news-category"><span data-zh>展会动态</span><span data-en lang="en">Exhibition</span></span>
+        <h3><a href="https://mp.weixin.qq.com/s/0rEw8m5DcJTe3Z6ACV8kHw"><span data-zh>一尧科技玻璃存储亮相第十四届中博会</span><span data-en lang="en">YIOTTA showcases glass storage at the 14th Expo Central China</span></a></h3>
+        <time datetime="2026-11-23">2026-11-23</time>
+      </article>
+    </div>
+    <div class="news-briefs">
+      <article class="news-brief">
+        <img src="https://yiotta.github.io/company-website/news-2026-11-27.webp" alt="一尧科技新员工欢迎会" loading="lazy" decoding="async">
+        <div><h3><a href="https://mp.weixin.qq.com/s/TwaepzYK3W0C3Kt8JHgW_A"><span data-zh>新面孔，新力量｜一尧科技新员工欢迎会</span><span data-en lang="en">YIOTTA welcomes its newest team members</span></a></h3><time datetime="2026-11-27">2026-11-27</time></div>
+      </article>
+      <article class="news-brief">
+        <img src="https://yiotta.github.io/company-website/news-2026-11-11.webp" alt="张静宇谈玻璃光存储" loading="lazy" decoding="async">
+        <div><h3><a href="https://mp.weixin.qq.com/s/dBaheK8XL9fV_qG-5xWEFw"><span data-zh>张静宇谈玻璃光存储：从原理创新到工程实践</span><span data-en lang="en">Zhang Jingyu discusses glass storage from research to engineering</span></a></h3><time datetime="2026-11-11">2026-11-11</time></div>
+      </article>
+      <article class="news-brief">
+        <img src="https://yiotta.github.io/company-website/news-2026-11-01.webp" alt="玻璃光盘国家标准编制工作启动" loading="lazy" decoding="async">
+        <div><h3><a href="https://mp.weixin.qq.com/s/L-kuSS8buF3W340t_MnE9g"><span data-zh>玻璃光盘（GOD）国家标准编制工作启动</span><span data-en lang="en">Work begins on the national standard for glass optical discs</span></a></h3><time datetime="2026-11-01">2026-11-01</time></div>
+      </article>
+      <article class="news-brief">
+        <img src="https://yiotta.github.io/company-website/news-2026-09-22.webp" alt="一尧科技启动初光计划校园招聘" loading="lazy" decoding="async">
+        <div><h3><a href="https://mp.weixin.qq.com/s/QOc01X3pdiIvUuZtObvFdQ"><span data-zh>一尧科技启动「初光计划」2027校园招聘</span><span data-en lang="en">YIOTTA launches its 2027 graduate recruitment program</span></a></h3><time datetime="2026-09-22">2026-09-22</time></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap contact-inner">
+    <div>
+      <h2><span data-zh>联系我们</span><span data-en lang="en">Contact us</span></h2>
+      <p><span data-zh>商务合作、归档需求与技术交流。</span><span data-en lang="en">Partnerships, archival projects and technical inquiries.</span></p>
+    </div>
+    <a class="button primary" href="mailto:hr@yiotta.com">hr@yiotta.com<span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p><span data-zh>武汉一尧科技有限责任公司</span><span data-en lang="en">YIOTTA Technology · Wuhan, China</span></p>
+    <a href="#top"><span data-zh>返回顶部 ↑</span><span data-en lang="en">Back to top ↑</span></a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const language = document.querySelector('#language');
+  const menu = document.querySelector('#menu');
+  const navigation = document.querySelector('#site-nav');
+  const description = document.querySelector('meta[name="description"]');
+  const productLinks = document.querySelectorAll('.catalog-entry');
+
+  function showLanguage(english) {
+    root.lang = english ? 'en' : 'zh-CN';
+    document.title = english ? 'YIOTTA · Explore the future of data storage' : '一尧科技 · 探索数据存储的未来';
+    description.content = english
+      ? 'YIOTTA develops multidimensional optical storage in glass for long-term archives, research records and data centers.'
+      : '一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。';
+    language.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
+    navigation.setAttribute('aria-label', english ? 'Main navigation' : '主导航');
+    productLinks.forEach(link => {
+      const url = new URL(link.href);
+      if (english) url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+      link.setAttribute('href', 'product.html' + url.search);
     });
+  }
+  function setMenu(open) {
+    navigation.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  root.classList.add('js');
+  language.hidden = false;
+  showLanguage(new URLSearchParams(location.search).get('lang') === 'en');
 
-    menu.addEventListener('click', () => {
-      const open = menu.getAttribute('aria-expanded') === 'false';
-      setMenu(open);
-      if (open) navigation.querySelector('a').focus();
+  function openLinkedCatalog() {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section?.matches('.catalog details')) section.open = true;
+  }
+  openLinkedCatalog();
+  window.addEventListener('hashchange', openLinkedCatalog);
+
+  language.addEventListener('click', () => {
+    const english = root.lang !== 'en';
+    const url = new URL(location.href);
+    if (english) url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+    if (location.protocol !== 'file:') history.replaceState(null, '', url);
+    showLanguage(english);
+  });
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') === 'false';
+    setMenu(open);
+    if (open) navigation.querySelector('a').focus();
+  });
+  navigation.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
+  });
+
+  /* ── 玻璃追光：把指针位置写进 CSS 变量，高光跟着走 ── */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = (el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      el.style.setProperty('--lit', '1');
     });
-    navigation.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setMenu(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menu.focus();
+    el.addEventListener('pointerleave', () => el.style.setProperty('--lit', '0'));
+  };
+  document.querySelectorAll('.glass, .button').forEach(track);
+
+  /* ── 玻璃光盘：3D 投影 + canvas 体素 + 激光刻写 ── */
+  const stage = document.querySelector('#stage');
+  const face = document.querySelector('#face');
+  const cv = document.querySelector('#voxels');
+  const ctx = cv.getContext('2d');
+  const TILT = 64 * Math.PI / 180, SPIN = -16 * Math.PI / 180, PERSP = 1500;
+  let D = 0, R = 0, pts = [];
+
+  const el = id => document.getElementById(id);
+  const beamShade = el('beamShade'), beamGlow = el('beamGlow'), beamCore = el('beamCore');
+  const spotGlow = el('spotGlow'), spotCore = el('spotCore');
+  const beamFade = el('beamFade'), shadeFade = el('shadeFade');
+
+  function build() {
+    D = cv.clientWidth || 1; R = D / 2;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = cv.height = Math.round(D * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = [];
+    for (let ring = 0; ring < 18; ring++) {
+      const rr = R * (0.17 + (ring / 17) * 0.77);
+      const n = Math.max(8, Math.round(2 * Math.PI * rr / 8.6));
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + ring * 0.137;
+        pts.push({ x: R + rr * Math.cos(a), y: R + rr * Math.sin(a), e: 0, w: 0 });
       }
-    });
-  </script>
+    }
+  }
+
+  // 盘面局部坐标 -> 相对盘心的屏幕坐标
+  function proj(u, v) {
+    const x1 = u * Math.cos(SPIN) - v * Math.sin(SPIN);
+    const y1 = u * Math.sin(SPIN) + v * Math.cos(SPIN);
+    const y2 = y1 * Math.cos(TILT);
+    const z2 = y1 * Math.sin(TILT);
+    const s = PERSP / (PERSP - z2);
+    return [x1 * s, y2 * s];
+  }
+  // 屏幕坐标 -> 盘面局部坐标
+  function unproj(sx, sy) {
+    let s = 1, x2 = sx, y1 = 0, z2 = 0;
+    for (let i = 0; i < 4; i++) {
+      x2 = sx / s;
+      y1 = (sy / s) / Math.cos(TILT);
+      z2 = y1 * Math.sin(TILT);
+      s = PERSP / (PERSP - z2);
+    }
+    return [x2 * Math.cos(SPIN) + y1 * Math.sin(SPIN), -x2 * Math.sin(SPIN) + y1 * Math.cos(SPIN)];
+  }
+
+  const target = { u: 0, v: 0 }, cur = { u: 0, v: 0 };
+  let pointerOn = false, t0 = performance.now();
+
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const discR = r.width * 0.39;
+    const [u, v] = unproj(e.clientX - cx, e.clientY - cy);
+    const d = Math.hypot(u, v);
+    const k = d > discR * 0.93 ? (discR * 0.93) / d : 1;
+    target.u = u * k; target.v = v * k;
+    pointerOn = true;
+  });
+  stage.addEventListener('pointerleave', () => { pointerOn = false; });
+
+  function frame(now) {
+    const t = (now - t0) / 1000;
+    if (!pointerOn) {
+      // 待机：激光沿一条缓慢的利萨如轨迹巡游
+      target.u = R * 0.62 * Math.sin(t * 0.42);
+      target.v = R * 0.56 * Math.sin(t * 0.27 + 1.1);
+    }
+    cur.u += (target.u - cur.u) * 0.16;
+    cur.v += (target.v - cur.v) * 0.16;
+
+    // 各向异性高光与色散跟着入射角转
+    const ang = Math.atan2(cur.v, cur.u) * 180 / Math.PI + 90;
+    face.style.setProperty('--ang', ang + 'deg');
+    face.style.setProperty('--ang2', (ang * 0.6 + t * 6) + 'deg');
+
+    // 体素：激光附近的点亮并被"刻写"，远离后余辉衰减
+    ctx.clearRect(0, 0, D, D);
+    const lx = R + cur.u, ly = R + cur.v;
+    for (const p of pts) {
+      const d = Math.hypot(p.x - lx, p.y - ly);
+      const hit = Math.max(0, 1 - d / (R * 0.2));
+      if (hit > 0) { p.e = Math.max(p.e, hit); p.w = Math.min(1, p.w + hit * 0.06); }
+      p.e *= 0.93;
+      const a = 0.16 + p.w * 0.34 + p.e * 0.5;
+      const s = 1.5 + p.e * 2.4 + p.w * 0.8;
+      if (p.e > 0.1) {
+        ctx.fillStyle = `rgba(255,255,255,${Math.min(1, 0.55 + p.e * 0.45)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, s / 2 + 0.4, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = `rgba(23,23,23,${Math.min(0.7, a)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, s / 2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 激光束：从左上入射到盘面落点
+    const [px, py] = proj(cur.u, cur.v);
+    const sr = stage.getBoundingClientRect();
+    const ox = sr.width * 0.02, oy = sr.height * 0.30;
+    const hx = sr.width / 2 + px, hy = sr.height / 2 + py;
+    for (const ln of [beamShade, beamGlow, beamCore]) {
+      ln.setAttribute('x1', ox); ln.setAttribute('y1', oy);
+      ln.setAttribute('x2', hx); ln.setAttribute('y2', hy);
+    }
+    for (const g of [beamFade, shadeFade]) {
+      g.setAttribute('x1', ox); g.setAttribute('y1', oy);
+      g.setAttribute('x2', hx); g.setAttribute('y2', hy);
+    }
+    spotGlow.setAttribute('cx', hx); spotGlow.setAttribute('cy', hy);
+    spotCore.setAttribute('cx', hx); spotCore.setAttribute('cy', hy);
+
+    requestAnimationFrame(frame);
+  }
+
+  build();
+  if (reduce) {
+    // 关闭动效时只渲染一帧静态画面
+    cur.u = R * 0.4; cur.v = -R * 0.2; target.u = cur.u; target.v = cur.v;
+    requestAnimationFrame((n) => { frame(n); });
+  } else {
+    requestAnimationFrame(frame);
+    window.addEventListener('resize', build);
+  }
+})();
+</script>
 </body>
 </html>
