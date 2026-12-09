@@ -94,11 +94,34 @@
     .section-intro { display: grid; grid-template-columns: 1fr .85fr; gap: 28px; align-items: end; margin-bottom: 42px; }
     .section-intro p { max-width: 35em; }
     .tech, .news { background: var(--soft); }
-    .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-    .flow li { min-height: 200px; padding: 30px 28px 30px 0; }
-    .flow li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-    .flow h3 { font-size: clamp(19px, 2.3vw, 25px); }
-    .flow p { margin-top: 13px; font-size: 15px; }
+    #technology-title [data-zh] { word-break: keep-all; }
+    .tech h3 { font-size: clamp(22px, 3vw, 36px); }
+    .tech-dimensions { padding: clamp(22px, 3.2vw, 42px); border: 1px solid var(--line-strong); background: var(--surface); }
+    .tech-dimensions .tech-explanation { max-width: 62ch; margin-top: 10px; }
+    .dimension-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; margin: 23px 0 0; }
+    .dimension-grid > div { min-width: 0; padding-block: 15px 0; border-top: 1px solid var(--line); }
+    .dimension-grid dt { margin-bottom: 7px; font-weight: 650; }
+    .dimension-grid dd { margin: 0; color: var(--muted); font-size: 15px; }
+    .dimension-grid dd + dd { margin-top: 5px; }
+    .dimension-grid dd strong { color: var(--ink); font-weight: 600; }
+    .tech-workflow-title { margin: clamp(30px, 4.2vw, 56px) 0 16px; }
+    .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line-strong); counter-reset: workflow; }
+    .flow li { min-width: 0; padding: 23px clamp(12px, 2vw, 28px); counter-increment: workflow; }
+    .flow li + li { border-left: 1px solid var(--line); }
+    .flow li::before { content: counter(workflow, decimal-leading-zero); display: block; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+    .flow h4 { margin: 0; font-size: clamp(17px, 1.75vw, 23px); font-weight: 650; line-height: 1.25; text-wrap: balance; }
+    .flow p { margin-top: 9px; font-size: 15px; }
+    .tech-archive { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; margin-top: clamp(26px, 4vw, 46px); }
+    .tech-archive h3 { font-size: clamp(20px, 2.5vw, 30px); }
+    .tech-archive p { max-width: 66ch; margin-top: 9px; }
+    .tech-links { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 18px; font-size: 13px; }
+    .tech-links a { text-decoration: underline; text-underline-offset: 4px; }
+
+    @media (min-width: 621px) and (max-width: 900px) {
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow li + li:nth-child(odd) { border-left: 0; }
+      .flow li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    }
 
     .use-cases { background: #f8f7f3; }
     .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
@@ -167,6 +190,9 @@
       .section-intro { margin-bottom: 25px; gap: 18px; }
       .flow li { min-height: 0; padding: 24px 0; }
       .flow li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .dimension-grid, .tech-archive { grid-template-columns: minmax(0, 1fr); }
+      .dimension-grid { row-gap: 14px; }
+      .tech-archive .button { justify-self: start; }
       .case-row { grid-template-columns: 1fr; gap: 3px; }
       .contact-inner { flex-wrap: wrap; }
       .foot-inner { align-items: flex-start; flex-direction: column; }
@@ -234,28 +260,66 @@
         <div class="section-intro">
           <div>
             <span class="eyebrow"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></span>
-            <h2 id="technology-title"><span data-zh>用飞秒激光，将数据写入石英玻璃</span><span data-en lang="en">Writing data into quartz glass with femtosecond lasers</span></h2>
+            <h2 id="technology-title"><span data-zh>用飞秒激光，<wbr>把数据写进<wbr>石英玻璃</span><span data-en lang="en">Writing data into fused silica with femtosecond lasers</span></h2>
           </div>
-          <p data-zh>从石英玻璃介质到光学读写系统，多维光存储技术面向需要长期留存、低频访问的数据。</p>
-          <p data-en lang="en">From quartz media to optical reading and writing, the technology targets data that needs to be retained for long periods and accessed infrequently.</p>
+          <p data-zh>飞秒激光在玻璃内部形成纳米级结构。每个记录点称为「体素」，其位置和光学特征共同承载数据。读取时，偏振显微成像系统采集这些特征，再由算法还原成数字文件。</p>
+          <p data-en lang="en">Femtosecond laser pulses create nanoscale structures inside the glass. Each recorded point, or voxel, encodes data through its position and optical properties. Polarization microscopy measures those properties so software can reconstruct the original file.</p>
         </div>
-        <ol class="flow">
+
+        <div class="tech-dimensions">
+          <h3><span data-zh>玻璃光存储的「五维」是什么？</span><span data-en lang="en">What are the five dimensions?</span></h3>
+          <p class="tech-explanation" data-zh>三个空间坐标确定体素写在哪里，两种可测量的光学属性决定该位置记录什么信息。</p>
+          <p class="tech-explanation" data-en lang="en">Three spatial coordinates locate a voxel. Two measurable optical properties encode the value stored at that location.</p>
+          <dl class="dimension-grid">
+            <div>
+              <dt><span data-zh>三个空间坐标</span><span data-en lang="en">Three spatial coordinates</span></dt>
+              <dd><strong>X / Y</strong> <span data-zh>确定体素在同一层内的位置。</span><span data-en lang="en">locate the voxel within a layer.</span></dd>
+              <dd><strong>Z</strong> <span data-zh>确定体素的深度，使数据可以分层写入玻璃内部。</span><span data-en lang="en">sets its depth so data can be written across multiple layers.</span></dd>
+            </div>
+            <div>
+              <dt><span data-zh>两种光学属性</span><span data-en lang="en">Two optical properties</span></dt>
+              <dd><strong><span data-zh>光学慢轴方向</span><span data-en lang="en">Slow-axis orientation</span></strong> <span data-zh>反映纳米结构的取向。</span><span data-en lang="en">reflects the orientation of the nanostructure.</span></dd>
+              <dd><strong><span data-zh>双折射相位延迟</span><span data-en lang="en">Birefringent retardance</span></strong> <span data-zh>表示光沿两种偏振方向通过体素后产生的相位差。</span><span data-en lang="en">is the phase difference introduced between the two polarization components.</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <h3 class="tech-workflow-title"><span data-zh>从数字文件到玻璃归档</span><span data-en lang="en">From digital file to glass archive</span></h3>
+        <ol class="flow" role="list">
           <li>
-            <h3><span data-zh>编码</span><span data-en lang="en">Encode</span></h3>
-            <p data-zh>将数字信息转换为可在玻璃内部记录的编码。</p>
-            <p data-en lang="en">Translate digital information into a code that can be recorded inside glass.</p>
+            <h4><span data-zh>编码</span><span data-en lang="en">Encode</span></h4>
+            <p data-zh>把文件转换为可写入的编码序列，将编码映射到体素的空间位置和光学状态。</p>
+            <p data-en lang="en">Convert the file into a sequence of symbols and map each symbol to a voxel location and optical state.</p>
           </li>
           <li>
-            <h3><span data-zh>刻写</span><span data-en lang="en">Write</span></h3>
-            <p data-zh>借助飞秒激光在石英玻璃内部形成可识别的微纳结构。</p>
-            <p data-en lang="en">Use femtosecond laser pulses to create identifiable micro- and nanoscale structures in quartz glass.</p>
+            <h4><span data-zh>飞秒激光刻写</span><span data-en lang="en">Write with a laser</span></h4>
+            <p data-zh>将超短激光脉冲聚焦到玻璃内部，在不同深度形成具有指定光学特征的纳米结构。</p>
+            <p data-en lang="en">Focus ultrashort laser pulses inside the glass to create nanostructures with selected optical properties at different depths.</p>
           </li>
           <li>
-            <h3><span data-zh>读取</span><span data-en lang="en">Read</span></h3>
-            <p data-zh>通过光学系统识别存储结构，将信号还原为数字信息。</p>
-            <p data-en lang="en">Use an optical system to detect those structures and recover the digital information.</p>
+            <h4><span data-zh>归档保存</span><span data-en lang="en">Archive</span></h4>
+            <p data-zh>刻写完成后回读校验，确认文件可还原。随后盘片可脱离设备离线保存，介质在静置期间无需持续供电。</p>
+            <p data-en lang="en">Read back the recorded data to verify recovery. The disc can then be stored offline without continuous power to the medium.</p>
+          </li>
+          <li>
+            <h4><span data-zh>读取与还原</span><span data-en lang="en">Read and recover</span></h4>
+            <p data-zh>调阅时按层采集体素的双折射信号，识别所存编码，再通过解码和纠错还原数据。</p>
+            <p data-en lang="en">Capture birefringence signals layer by layer, identify the recorded symbols, and recover the data through decoding and error correction.</p>
           </li>
         </ol>
+
+        <div class="tech-archive">
+          <div>
+            <h3><span data-zh>面向长期留存、低频调阅的数据</span><span data-en lang="en">For long-term, infrequently accessed data</span></h3>
+            <p data-zh>玻璃光盘适合一次写入、后续多次读取的归档用途，例如数字档案、科研原始记录和数据中心冷数据。</p>
+            <p data-en lang="en">Write-once glass discs suit archives that are retrieved occasionally, such as digital records, original research data and cold data in data centers.</p>
+          </div>
+          <a class="button" href="#solutions"><span data-zh>查看玻璃光存储产品</span><span data-en lang="en">View glass storage products</span><span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="tech-links">
+          <a href="yiotta-company-handbook.pdf#page=6"><span data-zh>企业手册 · 技术原理</span><span data-en lang="en">Company handbook · Technology</span></a>
+          <a href="https://eprints.soton.ac.uk/364916/1/5973.pdf#page=1"><span data-zh>五维存储研究论文（2013）</span><span data-en lang="en">5D storage research paper (2013)</span></a>
+        </div>
       </div>
     </section>
 
