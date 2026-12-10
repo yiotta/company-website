@@ -5,205 +5,2273 @@ const productLines = {
 };
 
 const products = {
-  'gdss-system': {
-    line: 'storage', page: 10,
-    name: ['GDSS-20M 玻璃光盘存储系统', 'GDSS-20M glass disc storage system'],
-    summary: ['将激光刻写、自动盘库与回读校验集成在一台机柜中，支持长期归档、按需调阅与数据校验。', 'A single cabinet integrates laser writing, an automated disc library and read-back verification for long-term archives and on-demand retrieval.'],
-    principles: [
-      ['写入单元按归档任务将数据编码后，通过飞秒激光写入石英玻璃内部。', 'The writing module encodes archive jobs and records the data inside fused silica using a femtosecond laser.'],
-      ['盘库根据索引自动取放盘片。读取单元回读并校验文件，确认数据可完整还原。', 'The library uses an index to load and return discs automatically. The reader verifies that the recorded files can be recovered.'],
+  "gdss-system": {
+    "line": "storage",
+    "page": 8,
+    "name": [
+      "GDSS-20M 玻璃光盘存储系统",
+      "GDSS-20M glass disc storage system"
     ],
-    specs: [
-      [['单库容量', 'Capacity per library'], ['200 PB，含自动换盘机构', '200 PB, with automated disc exchange']],
-      [['盘片容量', 'Capacity per disc'], ['TB 级，单盘理论最高 360 TB', 'TB class, with a theoretical maximum of 360 TB per disc']],
-      [['集成单元', 'Integrated modules'], ['写入、盘库、读取与校验', 'Writing, disc library, reading and verification']],
-      [['归档方式', 'Archival mode'], ['一次写入，盘片支持离线保存', 'Write once, with offline disc storage']],
+    "summary": [
+      "一台机柜集成刻写、自动换盘与回读单元，可接入备份与归档流程。",
+      "A single cabinet integrates writing, automated disc handling and read-back for backup and archiving workflows."
     ],
-    applications: [
-      [['数据中心冷数据', 'Data-center cold data'], ['为长期留存且访问频率较低的文件提供归档层。', 'An archival tier for long-retention files accessed infrequently.']],
-      [['档案馆与图书馆', 'Archives and libraries'], ['长期保存原始档案和数字馆藏。', 'Long-term retention of original records and digital collections.']],
-      [['大科学装置', 'Large research facilities'], ['归档需保留的实验原始记录和观测数据。', 'Archiving original experimental and observational data.']],
+    "principles": [
+      [
+        "写入单元将数据编码为玻璃内部的体素。盘库按索引取放盘片，读取单元回读并校验文件。",
+        "The writer encodes data into glass voxels. The library retrieves indexed discs and the reader verifies the recorded files."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "单库理论容量",
+          "Theoretical capacity per library"
+        ],
+        [
+          "200 PB",
+          "200 PB"
+        ]
+      ],
+      [
+        [
+          "单盘容量",
+          "Capacity per disc"
+        ],
+        [
+          "TB 级，理论最高 360 TB",
+          "TB class, theoretical maximum 360 TB"
+        ]
+      ],
+      [
+        [
+          "配套盘片（直径 × 厚度）",
+          "Disc diameter × thickness"
+        ],
+        [
+          "150 mm × 2 mm",
+          "150 mm × 2 mm"
+        ]
+      ],
+      [
+        [
+          "读写线速度",
+          "Read/write linear speed"
+        ],
+        [
+          "70 m/s",
+          "70 m/s"
+        ]
+      ],
+      [
+        [
+          "读出准确率",
+          "Readout accuracy"
+        ],
+        [
+          "99.96%",
+          "99.96%"
+        ]
+      ],
+      [
+        [
+          "常温数据寿命（手册标称值）",
+          "Data retention at room temperature (handbook rating)"
+        ],
+        [
+          "10 万年以上",
+          "100,000 years or more"
+        ]
+      ],
+      [
+        [
+          "内置刻录机 / 读取光驱",
+          "Integrated writer / reader"
+        ],
+        [
+          "GDSS-20M-W01 / GDSS-20M-R01",
+          "GDSS-20M-W01 / GDSS-20M-R01"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "数据中心冷数据",
+          "Cold data in data centers"
+        ],
+        [
+          "将低频访问的文件移入长期归档层。",
+          "Move infrequently accessed files into a long-term archive."
+        ]
+      ],
+      [
+        [
+          "档案馆与图书馆",
+          "Archives and libraries"
+        ],
+        [
+          "一次写入原始档案，供后续调阅。",
+          "Record original documents once for later retrieval."
+        ]
+      ],
+      [
+        [
+          "大科学装置",
+          "Large research facilities"
+        ],
+        [
+          "留存实验产生的原始观测数据。",
+          "Preserve original observations from research instruments."
+        ]
+      ]
+    ]
   },
-  'gdss-writer': {
-    line: 'storage', page: 11,
-    name: ['玻璃光盘刻录机', 'Glass disc writer'],
-    summary: ['GDSS-20M 系列桌面级写入设备，可就近部署在数据产生现场，用于单机刻写与小批量归档。', 'A desktop writer in the GDSS-20M series, designed for deployment near the data source and for small archival batches.'],
-    principles: [
-      ['将待归档文件转化为刻写序列，飞秒激光聚焦到玻璃内部，形成可识别的纳米级记录点。', 'The system encodes files and focuses femtosecond laser pulses inside the glass to create readable nanoscale recording points.'],
-      ['设备一次装载可完成整盘刻写。写好的玻璃光盘可转移至归档地点，由读取光驱调阅。', 'A full disc can be written in a single load and then transferred to an archive for retrieval with a reader.'],
+  "gdss-writer": {
+    "line": "storage",
+    "page": 10,
+    "name": [
+      "GDSS-20M-W01 玻璃光盘刻录机",
+      "GDSS-20M-W01 glass disc writer"
     ],
-    specs: [
-      [['设备形态', 'Form factor'], ['桌面级写入单机', 'Desktop writing unit']],
-      [['读写能力', 'Recording capability'], ['一次装载完成整盘刻写', 'Full-disc writing in one load']],
-      [['部署方式', 'Deployment'], ['靠近数据产生地点，可独立使用或并入存储系统', 'Near the data source, as a stand-alone unit or part of a storage system']],
+    "summary": [
+      "桌面级写入单机，一次装载可完成整盘刻写，适用于就地归档与离线交付。",
+      "A desktop unit writes a full disc in one load for on-site archiving and offline delivery."
     ],
-    applications: [
-      [['现场归档', 'On-site archiving'], ['在实验室、产线或机房就近制作归档盘。', 'Create archive discs near a lab, production line or equipment room.']],
-      [['小批量制作与离线交付', 'Small batches and offline delivery'], ['将写好的盘片交付给异地档案库或项目合作方。', 'Transfer recorded discs to an off-site archive or project partner.']],
+    "principles": [
+      [
+        "飞秒激光聚焦于石英玻璃内部。三个空间坐标确定写入位置，结构取向和双折射延迟共同编码体素。",
+        "Femtosecond pulses focus inside fused silica. Three spatial coordinates locate each voxel, while structure orientation and birefringent retardance encode its value."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "单盘容量",
+          "Capacity per disc"
+        ],
+        [
+          "TB 级，理论最高 360 TB",
+          "TB class, theoretical maximum 360 TB"
+        ]
+      ],
+      [
+        [
+          "配套盘片（直径 × 厚度）",
+          "Disc diameter × thickness"
+        ],
+        [
+          "150 mm × 2 mm",
+          "150 mm × 2 mm"
+        ]
+      ],
+      [
+        [
+          "读写线速度",
+          "Read/write linear speed"
+        ],
+        [
+          "70 m/s",
+          "70 m/s"
+        ]
+      ],
+      [
+        [
+          "常温数据寿命（手册标称值）",
+          "Data retention at room temperature (handbook rating)"
+        ],
+        [
+          "10 万年以上",
+          "100,000 years or more"
+        ]
+      ],
+      [
+        [
+          "装载方式",
+          "Loading"
+        ],
+        [
+          "一次装载完成整盘刻写",
+          "One load for full-disc writing"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "现场归档",
+          "On-site archiving"
+        ],
+        [
+          "在实验室、产线或机房就地制作归档盘。",
+          "Create archive discs in a lab, on the production floor or in an equipment room."
+        ]
+      ],
+      [
+        [
+          "介质制作与离线交付",
+          "Media preparation and offline delivery"
+        ],
+        [
+          "小批量制作光盘，将归档数据交付异地保存。",
+          "Prepare small batches of discs and deliver the archived data off-site."
+        ]
+      ]
+    ]
   },
-  'gdss-reader': {
-    line: 'storage', page: 11,
-    name: ['玻璃光盘读取光驱', 'Glass disc reader'],
-    summary: ['独立只读光驱，适用于现有归档流程中的光盘调阅、异地回读和定期校验。', 'An independent read-only drive for disc retrieval, off-site read-back and periodic verification.'],
-    principles: [
-      ['光学成像系统测量已写入体素的双折射信号，软件识别其光学状态并解码还原文件。', 'The optical imaging system measures the birefringence of written voxels. Software identifies the optical states and decodes the file.'],
-      ['读取端无需接入原写入设备，可在独立归档节点进行校验或调阅。', 'An archive can retrieve and verify discs without having the original writer on site.'],
+  "gdss-reader": {
+    "line": "storage",
+    "page": 12,
+    "name": [
+      "GDSS-20M-R01 玻璃光盘读取光驱",
+      "GDSS-20M-R01 glass disc reader"
     ],
-    specs: [
-      [['读写能力', 'Read and write capability'], ['只读，不执行写入', 'Read-only']],
-      [['部署位置', 'Deployment'], ['归档端或异地节点', 'Archive or remote site']],
-      [['系统集成', 'Integration'], ['可独立使用，可并入现有归档流程', 'Stand-alone operation or integration into an existing archive workflow']],
+    "summary": [
+      "独立读取单元，可在异地按索引取回文件，也可集成到存储系统。",
+      "A dedicated reader retrieves indexed files off-site or as part of a storage system."
     ],
-    applications: [
-      [['异地档案调阅', 'Off-site retrieval'], ['从异地保存的玻璃光盘还原所需文件。', 'Recover requested files from discs stored off-site.']],
-      [['归档数据校验', 'Archive verification'], ['定期回读归档盘，对文件进行核验。', 'Periodically read discs to verify archived files.']],
+    "principles": [
+      [
+        "共聚焦光路逐层扫描玻璃光盘，按索引定位体素。解码软件从光学信号还原数据，并对导出的文件进行校验。",
+        "Confocal optics scan the disc layer by layer and locate indexed voxels. The software decodes the optical signals and verifies the exported files."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "读出准确率",
+          "Readout accuracy"
+        ],
+        [
+          "99.96%",
+          "99.96%"
+        ]
+      ],
+      [
+        [
+          "读取线速度",
+          "Read linear speed"
+        ],
+        [
+          "70 m/s",
+          "70 m/s"
+        ]
+      ],
+      [
+        [
+          "配套盘片（直径 × 厚度）",
+          "Disc diameter × thickness"
+        ],
+        [
+          "150 mm × 2 mm",
+          "150 mm × 2 mm"
+        ]
+      ],
+      [
+        [
+          "单盘容量",
+          "Capacity per disc"
+        ],
+        [
+          "TB 级，理论最高 360 TB",
+          "TB class, theoretical maximum 360 TB"
+        ]
+      ],
+      [
+        [
+          "寻址精度",
+          "Addressing precision"
+        ],
+        [
+          "亚微米级",
+          "Submicron"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "归档调阅",
+          "Archive retrieval"
+        ],
+        [
+          "从冷数据盘中按索引恢复指定文件。",
+          "Recover selected files from a cold-data disc by index."
+        ]
+      ],
+      [
+        [
+          "迁移与校验",
+          "Migration and verification"
+        ],
+        [
+          "批量回读归档盘，核对写入数据的完整性。",
+          "Read archived discs in batches and verify the recorded data."
+        ]
+      ]
+    ]
   },
-  'glass-disc': {
-    line: 'storage', page: 12,
-    name: ['玻璃光盘（GOD）', 'Glass optical disc (GOD)'],
-    summary: ['以石英玻璃为介质，用于一次写入、后续可多次调阅的长期归档。', 'Fused-silica media for long-term archives written once and read multiple times.'],
-    principles: [
-      ['飞秒激光在玻璃内部逐点写入纳米级结构。体素的三个空间位置和两种光学属性共同用于编码。', 'A femtosecond laser creates nanoscale structures inside the glass. The encoding uses spatial coordinates and two optical properties per voxel.'],
-      ['读取时测量体素的光学响应并还原数据。玻璃盘片离线静置时无需持续供电。', 'A reader measures the optical response of the voxels and recovers the data. The stored disc requires no continuous power.'],
+  "glass-disc": {
+    "line": "storage",
+    "page": 9,
+    "name": [
+      "玻璃光盘（配套介质）",
+      "Glass optical disc (storage medium)"
     ],
-    specs: [
-      [['盘片规格', 'Disc dimensions'], ['直径 120 mm × 厚 2 mm', '120 mm diameter × 2 mm thickness']],
-      [['单盘容量', 'Capacity per disc'], ['理论最高 360 TB', 'Theoretical maximum of 360 TB']],
-      [['写入维度', 'Recording dimensions'], ['X / Y / Z、结构取向、双折射相位延迟', 'X / Y / Z, orientation and birefringent retardance']],
-      [['介质保存', 'Media storage'], ['可离线静置保存', 'Supports offline storage']],
+    "summary": [
+      "GDSS 系列使用的石英玻璃盘片，支持一次写入和离线保存。",
+      "The GDSS series uses write-once fused-silica discs for offline storage."
     ],
-    applications: [
-      [['数字档案与合规留存', 'Digital records and compliance retention'], ['留存适合一次写入的原始记录或凭证。', 'Retain original records or evidence suited to write-once media.']],
-      [['长期数据归档', 'Long-term archiving'], ['保存无需频繁调阅的科研和文博数据。', 'Store research and cultural heritage data accessed infrequently.']],
+    "principles": [
+      [
+        "飞秒激光聚焦于石英玻璃内部。三个空间坐标确定写入位置，结构取向和双折射延迟共同编码体素。",
+        "Femtosecond pulses focus inside fused silica. Three spatial coordinates locate each voxel, while structure orientation and birefringent retardance encode its value."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "配套盘片（直径 × 厚度）",
+          "Disc diameter × thickness"
+        ],
+        [
+          "150 mm × 2 mm",
+          "150 mm × 2 mm"
+        ]
+      ],
+      [
+        [
+          "单盘容量",
+          "Capacity per disc"
+        ],
+        [
+          "TB 级，理论最高 360 TB",
+          "TB class, theoretical maximum 360 TB"
+        ]
+      ],
+      [
+        [
+          "常温数据寿命（手册标称值）",
+          "Data retention at room temperature (handbook rating)"
+        ],
+        [
+          "10 万年以上",
+          "100,000 years or more"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "数据中心冷数据",
+          "Cold data in data centers"
+        ],
+        [
+          "将低频访问的文件移入长期归档层。",
+          "Move infrequently accessed files into a long-term archive."
+        ]
+      ],
+      [
+        [
+          "档案馆与图书馆",
+          "Archives and libraries"
+        ],
+        [
+          "一次写入原始档案，供后续调阅。",
+          "Record original documents once for later retrieval."
+        ]
+      ],
+      [
+        [
+          "大科学装置",
+          "Large research facilities"
+        ],
+        [
+          "留存实验产生的原始观测数据。",
+          "Preserve original observations from research instruments."
+        ]
+      ]
+    ]
   },
-  lc: {
-    line: 'inspection', page: 14,
-    name: ['液晶双折射显微镜', 'Liquid-crystal birefringence microscope'],
-    summary: ['通过偏振光观察样品中的光程差，用于量化玻璃内部应力分布。', 'Uses polarized light to measure optical retardation and quantify internal stress distribution in glass.'],
-    principles: [
-      ['偏振光穿过玻璃，液晶调制元件切换相位状态，由相机采集图像。', 'Polarized light passes through the glass. A liquid-crystal modulator varies the phase state while a camera records images.'],
-      ['软件解算双折射光程差，输出应力分布及剖面曲线。电动版本可按网格自动采样。', 'Software calculates birefringent retardation and produces stress maps and profiles. A motorized configuration supports automated grid sampling.'],
+  "lc-green-manual": {
+    "line": "inspection",
+    "page": 15,
+    "name": [
+      "液晶绿光双折射显微镜（手动）",
+      "Manual green-light birefringence microscope"
     ],
-    specs: [
-      [['液晶绿光（手动）', 'Green light · manual'], ['绿光光源与手动载物台', 'Green light source and manual stage']],
-      [['液晶红外（手动）', 'Infrared · manual'], ['长波光源，面向厚样或镀膜件', 'Long-wavelength source for thick or coated samples']],
-      [['液晶绿光（电动）', 'Green light · motorized'], ['电动载物台，支持网格采点和整片成图', 'Motorized stage for grid sampling and full-sheet mapping']],
+    "summary": [
+      "以绿光测量局部应力，适合来料抽检和样品验证。",
+      "Green illumination for spot checks of incoming glass and sample validation."
     ],
-    applications: [
-      [['TGV 与玻璃基板', 'TGV and glass substrates'], ['筛查通孔或盲孔周边的残余应力。', 'Screen for residual stress around through-holes and blind vias.']],
-      [['显示与封装', 'Displays and packaging'], ['检测面板、盖板玻璃的来料应力。', 'Inspect stress in incoming panel and cover glass.']],
-      [['特种玻璃研发', 'Specialty glass R&D'], ['对比配方或工艺变更前后的应力表现。', 'Compare stress before and after material or process changes.']],
+    "principles": [
+      [
+        "液晶元件调制偏振光。相机记录不同偏振态下的图像，软件解算双折射光程差并生成应力分布图。",
+        "A liquid-crystal element modulates polarization. Images captured at different polarization states yield retardation values and a map of the stress distribution."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "光程差分辨率",
+          "Retardation resolution"
+        ],
+        [
+          "0.1 nm",
+          "0.1 nm"
+        ]
+      ],
+      [
+        [
+          "光源波长",
+          "Illumination wavelength"
+        ],
+        [
+          "532 nm",
+          "532 nm"
+        ]
+      ],
+      [
+        [
+          "应力测量精度",
+          "Stress measurement accuracy"
+        ],
+        [
+          "±0.1 MPa",
+          "±0.1 MPa"
+        ]
+      ],
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "2 × 2 mm",
+          "2 × 2 mm"
+        ]
+      ],
+      [
+        [
+          "载物台",
+          "Sample stage"
+        ],
+        [
+          "手动 XY，行程 50 mm",
+          "Manual XY, 50 mm travel"
+        ]
+      ],
+      [
+        [
+          "调制速度",
+          "Modulation rate"
+        ],
+        [
+          "≥100 Hz",
+          "≥100 Hz"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "TGV 与玻璃基板",
+          "Glass vias and substrates"
+        ],
+        [
+          "筛查通孔与盲孔周边的残余应力。",
+          "Screen residual stress around through and blind vias."
+        ]
+      ],
+      [
+        [
+          "显示与封装",
+          "Displays and packaging"
+        ],
+        [
+          "检测面板与盖板玻璃的来料应力。",
+          "Inspect incoming panel and cover glass for stress."
+        ]
+      ],
+      [
+        [
+          "特种玻璃研发",
+          "Specialty glass R&D"
+        ],
+        [
+          "对比配方或工艺变更前后的应力分布。",
+          "Compare stress distributions following formulation or process changes."
+        ]
+      ]
+    ]
   },
-  tgv: {
-    line: 'inspection', page: 15,
-    name: ['TGV 玻璃检测系统', 'Through-glass via (TGV) inspection system'],
-    summary: ['测量玻璃通孔的几何特征并识别孔口缺陷，覆盖打样验证和产线全检。', 'Measures through-glass via geometry and detects edge defects, from prototype validation to in-line inspection.'],
-    principles: [
-      ['显微成像与电动载物台配合，对通孔阵列逐区扫描，再将局部图像拼接成整片图。', 'Microscopic imaging and a motorized stage capture the via array in sections and stitch the images together.'],
-      ['算法测量孔径、圆度、锥度和孔位偏差，识别孔口崩边、裂纹并标记异常孔。', 'Image analysis measures diameter, roundness, taper and position error and flags chipped or cracked vias.'],
+  "lc-ir-manual": {
+    "line": "inspection",
+    "page": 17,
+    "name": [
+      "液晶红外双折射显微镜（手动）",
+      "Manual infrared birefringence microscope"
     ],
-    specs: [
-      [['TGV 低配版', 'Standard TGV'], ['基础光学与手动上下料', 'Standard optics and manual loading']],
-      [['液晶 TGV 高配版', 'Advanced liquid-crystal TGV'], ['液晶光学配置，适合中小批量全检', 'Liquid-crystal optics for full inspection of small to mid-sized batches']],
-      [['液晶 TGV 高通量', 'High-throughput liquid-crystal TGV'], ['自动上下料与多工位并行', 'Automated loading and parallel stations']],
-      [['检测输出', 'Outputs'], ['单孔测量值、异常标记和整片缺陷分布', 'Per-via measurements, outlier flags and full-sheet defect maps']],
+    "summary": [
+      "使用近红外光检测厚玻璃或镀膜样品的内应力。",
+      "Near-infrared illumination for stress measurements on thick or coated glass."
     ],
-    applications: [
-      [['玻璃通孔阵列', 'Through-glass via arrays'], ['批量判定孔形、孔位和孔口缺陷。', 'Assess via shape, location and edge defects in batches.']],
-      [['玻璃基板与先进封装', 'Glass substrates and advanced packaging'], ['用于微孔阵列的整片测量及转接板出货检验。', 'Full-sheet measurement of microvia arrays and outgoing interposer inspection.']],
+    "principles": [
+      [
+        "液晶元件调制偏振光。相机记录不同偏振态下的图像，软件解算双折射光程差并生成应力分布图。",
+        "A liquid-crystal element modulates polarization. Images captured at different polarization states yield retardation values and a map of the stress distribution."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "光程差分辨率",
+          "Retardation resolution"
+        ],
+        [
+          "0.2 nm",
+          "0.2 nm"
+        ]
+      ],
+      [
+        [
+          "光源波长",
+          "Illumination wavelength"
+        ],
+        [
+          "1064 nm",
+          "1064 nm"
+        ]
+      ],
+      [
+        [
+          "应力测量精度",
+          "Stress measurement accuracy"
+        ],
+        [
+          "±0.2 MPa",
+          "±0.2 MPa"
+        ]
+      ],
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "3 × 3 mm",
+          "3 × 3 mm"
+        ]
+      ],
+      [
+        [
+          "载物台",
+          "Sample stage"
+        ],
+        [
+          "手动 XY，行程 50 mm",
+          "Manual XY, 50 mm travel"
+        ]
+      ],
+      [
+        [
+          "调制速度",
+          "Modulation rate"
+        ],
+        [
+          "≥100 Hz",
+          "≥100 Hz"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "TGV 与玻璃基板",
+          "Glass vias and substrates"
+        ],
+        [
+          "筛查通孔与盲孔周边的残余应力。",
+          "Screen residual stress around through and blind vias."
+        ]
+      ],
+      [
+        [
+          "显示与封装",
+          "Displays and packaging"
+        ],
+        [
+          "检测面板与盖板玻璃的来料应力。",
+          "Inspect incoming panel and cover glass for stress."
+        ]
+      ],
+      [
+        [
+          "特种玻璃研发",
+          "Specialty glass R&D"
+        ],
+        [
+          "对比配方或工艺变更前后的应力分布。",
+          "Compare stress distributions following formulation or process changes."
+        ]
+      ]
+    ]
   },
-  photoelastic: {
-    line: 'inspection', page: 16,
-    name: ['光弹式双折射测量', 'Photoelastic birefringence measurement'],
-    summary: ['测量玻璃与晶体的微弱双折射，覆盖关键区域精测和大面积应力扫描。', 'Measures weak birefringence in glass and crystals, from detailed region measurements to large-area stress scans.'],
-    principles: [
-      ['光弹调制器高速改变偏振态，锁相检测从信号中提取微弱双折射响应并抑制噪声。', 'A photoelastic modulator varies polarization rapidly. Lock-in detection extracts weak birefringence signals and suppresses noise.'],
-      ['检测结果可形成应力分布、光程差点阵及报告。', 'Outputs include stress maps, retardation grids and reports.'],
+  "lc-green-motor": {
+    "line": "inspection",
+    "page": 19,
+    "name": [
+      "液晶绿光双折射显微镜（电动）",
+      "Motorized green-light birefringence microscope"
     ],
-    specs: [
-      [['光弹显微镜（电动）', 'Motorized photoelastic microscope'], ['电动载物台，小视场高分辨率', 'Motorized stage with high resolution over a small field']],
-      [['光弹式测量系统', 'Photoelastic measurement system'], ['含分析软件和报告输出', 'Analysis software and report export']],
-      [['光弹式高通量', 'High-throughput photoelastic system'], ['自动上下料，支持连续批量检测', 'Automated loading for continuous batch inspection']],
+    "summary": [
+      "通过可编程网格采点，生成整片玻璃的应力分布图。",
+      "Programmable grid sampling maps stress across a glass sheet."
     ],
-    applications: [
-      [['光学玻璃与晶体', 'Optical glass and crystals'], ['评估残余应力与双折射均匀性。', 'Evaluate residual stress and birefringence uniformity.']],
-      [['半导体与封装', 'Semiconductors and packaging'], ['分析晶圆和键合界面的应力分布。', 'Map stress in wafers and bonded interfaces.']],
-      [['实验室计量', 'Laboratory metrology'], ['用于应力标准件的比对和量值传递。', 'Compare stress reference samples and transfer calibration values.']],
+    "principles": [
+      [
+        "液晶元件调制偏振光。相机记录不同偏振态下的图像，软件解算双折射光程差并生成应力分布图。",
+        "A liquid-crystal element modulates polarization. Images captured at different polarization states yield retardation values and a map of the stress distribution."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "光程差分辨率",
+          "Retardation resolution"
+        ],
+        [
+          "0.1 nm",
+          "0.1 nm"
+        ]
+      ],
+      [
+        [
+          "光源波长",
+          "Illumination wavelength"
+        ],
+        [
+          "532 nm",
+          "532 nm"
+        ]
+      ],
+      [
+        [
+          "应力测量精度",
+          "Stress measurement accuracy"
+        ],
+        [
+          "±0.1 MPa",
+          "±0.1 MPa"
+        ]
+      ],
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "2 × 2 mm",
+          "2 × 2 mm"
+        ]
+      ],
+      [
+        [
+          "载物台",
+          "Sample stage"
+        ],
+        [
+          "电动 XY，扫描 150 × 150 mm",
+          "Motorized XY, 150 × 150 mm scan"
+        ]
+      ],
+      [
+        [
+          "调制速度",
+          "Modulation rate"
+        ],
+        [
+          "≥100 Hz",
+          "≥100 Hz"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "TGV 与玻璃基板",
+          "Glass vias and substrates"
+        ],
+        [
+          "筛查通孔与盲孔周边的残余应力。",
+          "Screen residual stress around through and blind vias."
+        ]
+      ],
+      [
+        [
+          "显示与封装",
+          "Displays and packaging"
+        ],
+        [
+          "检测面板与盖板玻璃的来料应力。",
+          "Inspect incoming panel and cover glass for stress."
+        ]
+      ],
+      [
+        [
+          "特种玻璃研发",
+          "Specialty glass R&D"
+        ],
+        [
+          "对比配方或工艺变更前后的应力分布。",
+          "Compare stress distributions following formulation or process changes."
+        ]
+      ]
+    ]
   },
-  holography: {
-    line: 'inspection', page: 17,
-    name: ['全息成像测量', 'Holographic imaging and metrology'],
-    summary: ['利用数字全息进行非接触测量，获取样品的相位图、三维形貌或缺陷分布。', 'Digital holography enables non-contact measurement of phase, 3D profiles and defect distributions.'],
-    principles: [
-      ['记录物光与参考光的干涉图。单次曝光覆盖整个视场，再通过数值重建获得相位分布。', 'An interferogram records light from the sample and reference beam. A single exposure covers the field of view, and numerical reconstruction recovers phase.'],
-      ['对大幅面样品，可将多个视场拼接成整片测量结果。', 'Multiple fields of view can be stitched to measure a full sheet.'],
+  "tgv-standard": {
+    "line": "inspection",
+    "page": 21,
+    "name": [
+      "TGV 玻璃检测系统（低配版）",
+      "Standard TGV glass inspection system"
     ],
-    specs: [
-      [['全息显微系统', 'Holographic microscopy'], ['小视场、高横向分辨率', 'Small field of view and high lateral resolution']],
-      [['全息大幅面', 'Large-area holographic system'], ['大视场拼接，可覆盖整片样品', 'Stitched fields of view for full-sheet coverage']],
-      [['全息高通量系统', 'High-throughput holographic system'], ['自动上下料与批量结果输出', 'Automated loading and batch output']],
+    "summary": [
+      "手动上下料，测量玻璃通孔几何特征并标记异常孔。",
+      "Manual loading for measuring glass vias and flagging defects."
     ],
-    applications: [
-      [['玻璃基板形貌', 'Glass substrate profiling'], ['测量翘曲、厚度变化或表面缺陷。', 'Measure warpage, thickness variations or surface defects.']],
-      [['光学元件检测', 'Optical component inspection'], ['定量评价面形与折射率起伏。', 'Quantify surface form and refractive-index variation.']],
-      [['材料与器件研发', 'Materials and device R&D'], ['无损观察透明介质的内部结构。', 'Observe internal structures in transparent media without damaging the sample.']],
+    "principles": [
+      [
+        "显微成像记录孔阵列。软件提取孔口边界，测量孔径、锥度和孔位偏差，输出逐孔数据。",
+        "Microscopy records the via array. Software extracts the edges and reports diameter, taper and position error for individual vias."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "最小可测孔径",
+          "Minimum measurable diameter"
+        ],
+        [
+          "5 µm",
+          "5 µm"
+        ]
+      ],
+      [
+        [
+          "测量重复性",
+          "Measurement repeatability"
+        ],
+        [
+          "±0.5 µm",
+          "±0.5 µm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "0.5 µm",
+          "0.5 µm"
+        ]
+      ],
+      [
+        [
+          "检测速度",
+          "Inspection speed"
+        ],
+        [
+          "单孔 <0.5 s",
+          "<0.5 s per via"
+        ]
+      ],
+      [
+        [
+          "上下料",
+          "Loading"
+        ],
+        [
+          "手动上下料",
+          "Manual loading"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "玻璃通孔",
+          "Through-glass vias"
+        ],
+        [
+          "判定孔径、圆度、锥度与孔口崩边。",
+          "Measure diameter, roundness and taper and detect edge chipping."
+        ]
+      ],
+      [
+        [
+          "先进封装",
+          "Advanced packaging"
+        ],
+        [
+          "测量微孔阵列孔位偏差，支持玻璃转接板出货检验。",
+          "Check via-array position and inspect glass interposers before shipment."
+        ]
+      ]
+    ]
   },
-  ultralab: {
-    line: 'processing', page: 19,
-    name: ['ULTRALAB 桌面级飞秒微纳加工工作站', 'ULTRALAB desktop femtosecond fabrication workstation'],
-    summary: ['为高校、科研机构与企业研发部门设计的桌面级平台，用于打样及小批量微纳加工。', 'A desktop microfabrication platform for research labs and industrial R&D, designed for prototyping and small batches.'],
-    principles: [
-      ['系统集成全风冷飞秒激光器、运动控制及加工软件，通过物镜将脉冲聚焦到样品的指定位置。', 'The workstation combines an air-cooled femtosecond laser, motion control and software to focus pulses at programmed positions in a sample.'],
-      ['运动平台按加工路径改变焦点与样品的相对位置，实现材料内部刻写、微孔制备或微结构成形。', 'The motion stage moves the sample relative to the focus to write internal structures, form microvias or fabricate microstructures.'],
+  "tgv-advanced": {
+    "line": "inspection",
+    "page": 23,
+    "name": [
+      "液晶 TGV 玻璃检测系统（高配版）",
+      "Advanced liquid-crystal TGV inspection system"
     ],
-    specs: [
-      [['激光波长 / 功率', 'Laser wavelength / power'], ['1035 ± 5 nm / > 10 W', '1035 ± 5 nm / > 10 W']],
-      [['单脉冲能量 / 重复频率', 'Pulse energy / repetition rate'], ['> 10 μJ / 1 MHz', '> 10 μJ / 1 MHz']],
-      [['激光脉宽', 'Pulse duration'], ['< 290 fs，典型值 < 240 fs', '< 290 fs, typical < 240 fs']],
-      [['线性位移台行程', 'Linear stage travel'], ['X 100 mm / Y 100 mm / Z 30 mm', 'X 100 mm / Y 100 mm / Z 30 mm']],
-      [['定位 / 重复定位精度', 'Position accuracy / repeatability'], ['± 500 nm / ± 250 nm', '± 500 nm / ± 250 nm']],
-      [['线性位移台最大速度', 'Maximum linear stage speed'], ['10 mm/s', '10 mm/s']],
-      [['转轴重复定位 / 绝对对位精度', 'Rotary-axis repeatability / absolute accuracy'], ['± 3 arcsec / ± 6 arcsec', '± 3 arcsec / ± 6 arcsec']],
-      [['物镜数值孔径', 'Objective numerical aperture'], ['0.1–0.7', '0.1–0.7']],
+    "summary": [
+      "手动上下料，测量玻璃通孔几何特征并标记异常孔。",
+      "Manual loading for measuring glass vias and flagging defects."
     ],
-    applications: [
-      [['透明材料内部加工', 'Internal machining of transparent materials'], ['在玻璃或晶体中加工微结构和三维光波导。', 'Write microstructures and 3D waveguides inside glass or crystals.']],
-      [['玻璃通孔与微流控', 'Glass vias and microfluidics'], ['用于玻璃微孔、通孔打样及芯片沟道局部加工。', 'Prototype glass microvias and process selected areas of microfluidic channels.']],
-      [['双光子 3D 打印', 'Two-photon 3D printing'], ['在光刻胶内部形成微米级三维结构。', 'Form micrometer-scale 3D structures inside photoresist.']],
+    "principles": [
+      [
+        "显微成像记录孔阵列。软件提取孔口边界，测量孔径、锥度和孔位偏差，输出逐孔数据。",
+        "Microscopy records the via array. Software extracts the edges and reports diameter, taper and position error for individual vias."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "最小可测孔径",
+          "Minimum measurable diameter"
+        ],
+        [
+          "3 µm",
+          "3 µm"
+        ]
+      ],
+      [
+        [
+          "测量重复性",
+          "Measurement repeatability"
+        ],
+        [
+          "±0.2 µm",
+          "±0.2 µm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "0.3 µm",
+          "0.3 µm"
+        ]
+      ],
+      [
+        [
+          "检测速度",
+          "Inspection speed"
+        ],
+        [
+          "单孔 <0.4 s",
+          "<0.4 s per via"
+        ]
+      ],
+      [
+        [
+          "上下料",
+          "Loading"
+        ],
+        [
+          "手动上下料",
+          "Manual loading"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "玻璃通孔",
+          "Through-glass vias"
+        ],
+        [
+          "判定孔径、圆度、锥度与孔口崩边。",
+          "Measure diameter, roundness and taper and detect edge chipping."
+        ]
+      ],
+      [
+        [
+          "先进封装",
+          "Advanced packaging"
+        ],
+        [
+          "测量微孔阵列孔位偏差，支持玻璃转接板出货检验。",
+          "Check via-array position and inspect glass interposers before shipment."
+        ]
+      ]
+    ]
   },
-  'processing-line': {
-    line: 'processing', page: 20,
-    name: ['工业级加工、打孔与切割设备', 'Industrial processing, drilling and cutting equipment'],
-    summary: ['五款面向产线的设备，覆盖玻璃激光加工、通孔阵列制备与基板划片。', 'Five production-oriented systems for glass laser processing, via-array fabrication and substrate dicing.'],
-    principles: [
-      ['工业级系统采用封闭光路，按工件与加工任务执行激光成形。高通量机型通过多工位或自动上下料支持批量处理。', 'Industrial systems use an enclosed beam path for laser processing. High-throughput configurations support batch work with multiple stations or automated loading.'],
-      ['TGV 系统面向通孔阵列。振镜与贝塞尔光束组合用于厚板和异形孔，基板切割设备用于划片与外形切割。', 'TGV systems produce via arrays. Galvanometer scanning with a Bessel beam serves thicker glass and irregular holes, while substrate cutting systems handle dicing and contours.'],
+  "tgv-throughput": {
+    "line": "inspection",
+    "page": 25,
+    "name": [
+      "液晶 TGV 高通量玻璃检测系统",
+      "High-throughput liquid-crystal TGV inspection system"
     ],
-    specs: [
-      [['工业级玻璃激光加工系统', 'Industrial glass laser processing'], ['落地机柜、封闭光路', 'Floor-standing cabinet and enclosed beam path']],
-      [['高通量玻璃激光加工系统', 'High-throughput glass laser processing'], ['多工位或自动上下料', 'Multiple stations or automated loading']],
-      [['TGV 玻璃打孔系统', 'TGV drilling system'], ['支持玻璃通孔阵列批量打孔', 'Batch fabrication of through-glass via arrays']],
-      [['振镜 + 贝塞尔玻璃打孔系统', 'Galvanometer and Bessel-beam drilling'], ['振镜扫描与贝塞尔光束组合', 'Galvanometer scanning with a Bessel beam']],
-      [['玻璃基板切割系统', 'Glass substrate cutting'], ['基板划片与外形切割', 'Substrate dicing and contour cutting']],
+    "summary": [
+      "自动上下料，4 工位并行，测量玻璃通孔几何特征并标记异常孔。",
+      "Automatic loading, four parallel stations for measuring glass vias and flagging defects."
     ],
-    applications: [
-      [['玻璃基板与先进封装', 'Glass substrates and advanced packaging'], ['用于制备玻璃转接板的通孔阵列和基板外形。', 'Fabricate via arrays and substrate contours for glass interposers.']],
-      [['连续生产与批量加工', 'Continuous and batch production'], ['按工件规格、加工方式与产线节拍选型。', 'Select a configuration based on part dimensions, process and line cycle time.']],
+    "principles": [
+      [
+        "显微成像记录孔阵列。软件提取孔口边界，测量孔径、锥度和孔位偏差，输出逐孔数据。",
+        "Microscopy records the via array. Software extracts the edges and reports diameter, taper and position error for individual vias."
+      ]
     ],
+    "specs": [
+      [
+        [
+          "最小可测孔径",
+          "Minimum measurable diameter"
+        ],
+        [
+          "3 µm",
+          "3 µm"
+        ]
+      ],
+      [
+        [
+          "测量重复性",
+          "Measurement repeatability"
+        ],
+        [
+          "±0.2 µm",
+          "±0.2 µm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "0.3 µm",
+          "0.3 µm"
+        ]
+      ],
+      [
+        [
+          "检测速度",
+          "Inspection speed"
+        ],
+        [
+          "约 60 s / 150 mm 整片",
+          "Approx. 60 s per 150 mm substrate"
+        ]
+      ],
+      [
+        [
+          "上下料",
+          "Loading"
+        ],
+        [
+          "自动上下料，4 工位并行",
+          "Automatic loading, four parallel stations"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "玻璃通孔",
+          "Through-glass vias"
+        ],
+        [
+          "判定孔径、圆度、锥度与孔口崩边。",
+          "Measure diameter, roundness and taper and detect edge chipping."
+        ]
+      ],
+      [
+        [
+          "先进封装",
+          "Advanced packaging"
+        ],
+        [
+          "测量微孔阵列孔位偏差，支持玻璃转接板出货检验。",
+          "Check via-array position and inspect glass interposers before shipment."
+        ]
+      ]
+    ]
   },
+  "pe-microscope": {
+    "line": "inspection",
+    "page": 27,
+    "name": [
+      "光弹式双折射显微镜（电动）",
+      "Motorized photoelastic birefringence microscope"
+    ],
+    "summary": [
+      "电动 XY 扫描，样品直径最大 100 mm。",
+      "Motorized XY scanning for samples up to 100 mm in diameter."
+    ],
+    "principles": [
+      [
+        "光弹调制器高速改变偏振态，锁相检测提取微弱双折射信号，重建样品应力分布。",
+        "A photoelastic modulator varies polarization. Lock-in detection extracts weak birefringence signals to reconstruct the stress distribution."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "光程差分辨率",
+          "Retardation resolution"
+        ],
+        [
+          "0.01 nm",
+          "0.01 nm"
+        ]
+      ],
+      [
+        [
+          "应力测量精度",
+          "Stress measurement accuracy"
+        ],
+        [
+          "±0.05 MPa",
+          "±0.05 MPa"
+        ]
+      ],
+      [
+        [
+          "调制频率",
+          "Modulation frequency"
+        ],
+        [
+          "2 kHz",
+          "2 kHz"
+        ]
+      ],
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "1 × 1 mm",
+          "1 × 1 mm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "1 µm",
+          "1 µm"
+        ]
+      ],
+      [
+        [
+          "配置",
+          "Configuration"
+        ],
+        [
+          "电动 XY 扫描，样品直径最大 100 mm",
+          "Motorized XY scanning for samples up to 100 mm in diameter"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "光学玻璃与晶体",
+          "Optical glass and crystals"
+        ],
+        [
+          "评价残余应力与双折射均匀性。",
+          "Evaluate residual stress and birefringence uniformity."
+        ]
+      ],
+      [
+        [
+          "半导体与封装",
+          "Semiconductors and packaging"
+        ],
+        [
+          "测量晶圆及键合界面应力分布。",
+          "Map stress in wafers and bonded interfaces."
+        ]
+      ],
+      [
+        [
+          "计量与建标",
+          "Metrology"
+        ],
+        [
+          "比较应力标准件，支持量值传递。",
+          "Compare stress references for calibration transfer."
+        ]
+      ]
+    ]
+  },
+  "pe-system": {
+    "line": "inspection",
+    "page": 29,
+    "name": [
+      "光弹式双折射测量系统",
+      "Photoelastic birefringence measurement system"
+    ],
+    "summary": [
+      "电动载物台行程 300 mm。",
+      "Motorized stage with 300 mm travel."
+    ],
+    "principles": [
+      [
+        "光弹调制器高速改变偏振态，锁相检测提取微弱双折射信号，重建样品应力分布。",
+        "A photoelastic modulator varies polarization. Lock-in detection extracts weak birefringence signals to reconstruct the stress distribution."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "光程差分辨率",
+          "Retardation resolution"
+        ],
+        [
+          "0.01 nm",
+          "0.01 nm"
+        ]
+      ],
+      [
+        [
+          "应力测量精度",
+          "Stress measurement accuracy"
+        ],
+        [
+          "±0.05 MPa",
+          "±0.05 MPa"
+        ]
+      ],
+      [
+        [
+          "调制频率",
+          "Modulation frequency"
+        ],
+        [
+          "2 kHz",
+          "2 kHz"
+        ]
+      ],
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "5 × 5 mm",
+          "5 × 5 mm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "2 µm",
+          "2 µm"
+        ]
+      ],
+      [
+        [
+          "配置",
+          "Configuration"
+        ],
+        [
+          "电动载物台行程 300 mm",
+          "Motorized stage with 300 mm travel"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "光学玻璃与晶体",
+          "Optical glass and crystals"
+        ],
+        [
+          "评价残余应力与双折射均匀性。",
+          "Evaluate residual stress and birefringence uniformity."
+        ]
+      ],
+      [
+        [
+          "半导体与封装",
+          "Semiconductors and packaging"
+        ],
+        [
+          "测量晶圆及键合界面应力分布。",
+          "Map stress in wafers and bonded interfaces."
+        ]
+      ],
+      [
+        [
+          "计量与建标",
+          "Metrology"
+        ],
+        [
+          "比较应力标准件，支持量值传递。",
+          "Compare stress references for calibration transfer."
+        ]
+      ]
+    ]
+  },
+  "pe-throughput": {
+    "line": "inspection",
+    "page": 31,
+    "name": [
+      "光弹式高通量玻璃检测系统",
+      "High-throughput photoelastic glass inspection system"
+    ],
+    "summary": [
+      "自动上下料，300 mm 整片约 45 s。",
+      "Automatic loading, approximately 45 s per 300 mm substrate."
+    ],
+    "principles": [
+      [
+        "光弹调制器高速改变偏振态，锁相检测提取微弱双折射信号，重建样品应力分布。",
+        "A photoelastic modulator varies polarization. Lock-in detection extracts weak birefringence signals to reconstruct the stress distribution."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "光程差分辨率",
+          "Retardation resolution"
+        ],
+        [
+          "0.01 nm",
+          "0.01 nm"
+        ]
+      ],
+      [
+        [
+          "应力测量精度",
+          "Stress measurement accuracy"
+        ],
+        [
+          "±0.05 MPa",
+          "±0.05 MPa"
+        ]
+      ],
+      [
+        [
+          "调制频率",
+          "Modulation frequency"
+        ],
+        [
+          "2 kHz",
+          "2 kHz"
+        ]
+      ],
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "5 × 5 mm",
+          "5 × 5 mm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "2 µm",
+          "2 µm"
+        ]
+      ],
+      [
+        [
+          "配置",
+          "Configuration"
+        ],
+        [
+          "自动上下料，300 mm 整片约 45 s",
+          "Automatic loading, approximately 45 s per 300 mm substrate"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "光学玻璃与晶体",
+          "Optical glass and crystals"
+        ],
+        [
+          "评价残余应力与双折射均匀性。",
+          "Evaluate residual stress and birefringence uniformity."
+        ]
+      ],
+      [
+        [
+          "半导体与封装",
+          "Semiconductors and packaging"
+        ],
+        [
+          "测量晶圆及键合界面应力分布。",
+          "Map stress in wafers and bonded interfaces."
+        ]
+      ],
+      [
+        [
+          "计量与建标",
+          "Metrology"
+        ],
+        [
+          "比较应力标准件，支持量值传递。",
+          "Compare stress references for calibration transfer."
+        ]
+      ]
+    ]
+  },
+  "holo-microscope": {
+    "line": "inspection",
+    "page": 33,
+    "name": [
+      "全息成像显微系统",
+      "Holographic imaging microscope"
+    ],
+    "summary": [
+      "定量记录小视场内的相位与三维形貌。",
+      "Quantifies phase and 3D profiles in a microscopic field."
+    ],
+    "principles": [
+      [
+        "记录物光与参考光的干涉图，通过数值重建恢复相位并计算三维形貌。",
+        "A reference beam interferes with light from the sample. Numerical reconstruction recovers phase and yields a 3D surface profile."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "视场",
+          "Field of view"
+        ],
+        [
+          "2 × 2 mm",
+          "2 × 2 mm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "1 µm",
+          "1 µm"
+        ]
+      ],
+      [
+        [
+          "形貌测量重复性",
+          "Profile repeatability"
+        ],
+        [
+          "±2 nm",
+          "±2 nm"
+        ]
+      ],
+      [
+        [
+          "曝光时间",
+          "Exposure time"
+        ],
+        [
+          "<10 ms",
+          "<10 ms"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "玻璃基板形貌",
+          "Glass substrate profiling"
+        ],
+        [
+          "测量翘曲、厚度变化与表面缺陷。",
+          "Measure warpage, thickness variation and surface defects."
+        ]
+      ],
+      [
+        [
+          "光学元件",
+          "Optical components"
+        ],
+        [
+          "评价面形和折射率起伏。",
+          "Evaluate surface form and refractive-index variation."
+        ]
+      ],
+      [
+        [
+          "显示面板",
+          "Display panels"
+        ],
+        [
+          "比较贴合前后形变，检查异物。",
+          "Compare deformation before and after bonding and inspect for foreign material."
+        ]
+      ]
+    ]
+  },
+  "holo-wide": {
+    "line": "inspection",
+    "page": 35,
+    "name": [
+      "全息大幅面测量系统",
+      "Large-area holographic measurement system"
+    ],
+    "summary": [
+      "拼接多个视场，测量整片基板的翘曲和缺陷。",
+      "Stitches multiple fields to map substrate warpage and defects."
+    ],
+    "principles": [
+      [
+        "记录物光与参考光的干涉图，通过数值重建恢复相位并计算三维形貌。",
+        "A reference beam interferes with light from the sample. Numerical reconstruction recovers phase and yields a 3D surface profile."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "最大拼接视场",
+          "Maximum stitched field"
+        ],
+        [
+          "300 × 300 mm",
+          "300 × 300 mm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "5 µm",
+          "5 µm"
+        ]
+      ],
+      [
+        [
+          "形貌测量重复性",
+          "Profile repeatability"
+        ],
+        [
+          "±2 nm",
+          "±2 nm"
+        ]
+      ],
+      [
+        [
+          "相位噪声",
+          "Phase noise"
+        ],
+        [
+          "<2 nm RMS",
+          "<2 nm RMS"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "玻璃基板形貌",
+          "Glass substrate profiling"
+        ],
+        [
+          "测量翘曲、厚度变化与表面缺陷。",
+          "Measure warpage, thickness variation and surface defects."
+        ]
+      ],
+      [
+        [
+          "光学元件",
+          "Optical components"
+        ],
+        [
+          "评价面形和折射率起伏。",
+          "Evaluate surface form and refractive-index variation."
+        ]
+      ],
+      [
+        [
+          "显示面板",
+          "Display panels"
+        ],
+        [
+          "比较贴合前后形变，检查异物。",
+          "Compare deformation before and after bonding and inspect for foreign material."
+        ]
+      ]
+    ]
+  },
+  "holo-throughput": {
+    "line": "inspection",
+    "page": 37,
+    "name": [
+      "全息高通量测量系统",
+      "High-throughput holographic measurement system"
+    ],
+    "summary": [
+      "自动上下料，按批次记录整片形貌和异常。",
+      "Automates loading and reports full-substrate profiles and defects by batch."
+    ],
+    "principles": [
+      [
+        "记录物光与参考光的干涉图，通过数值重建恢复相位并计算三维形貌。",
+        "A reference beam interferes with light from the sample. Numerical reconstruction recovers phase and yields a 3D surface profile."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "最大拼接视场",
+          "Maximum stitched field"
+        ],
+        [
+          "300 × 300 mm",
+          "300 × 300 mm"
+        ]
+      ],
+      [
+        [
+          "横向分辨率",
+          "Lateral resolution"
+        ],
+        [
+          "5 µm",
+          "5 µm"
+        ]
+      ],
+      [
+        [
+          "形貌测量重复性",
+          "Profile repeatability"
+        ],
+        [
+          "±2 nm",
+          "±2 nm"
+        ]
+      ],
+      [
+        [
+          "300 mm 整片节拍",
+          "Cycle per 300 mm substrate"
+        ],
+        [
+          "≈30 s",
+          "≈30 s"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "玻璃基板形貌",
+          "Glass substrate profiling"
+        ],
+        [
+          "测量翘曲、厚度变化与表面缺陷。",
+          "Measure warpage, thickness variation and surface defects."
+        ]
+      ],
+      [
+        [
+          "光学元件",
+          "Optical components"
+        ],
+        [
+          "评价面形和折射率起伏。",
+          "Evaluate surface form and refractive-index variation."
+        ]
+      ],
+      [
+        [
+          "显示面板",
+          "Display panels"
+        ],
+        [
+          "比较贴合前后形变，检查异物。",
+          "Compare deformation before and after bonding and inspect for foreign material."
+        ]
+      ]
+    ]
+  },
+  "laser-desktop": {
+    "line": "processing",
+    "page": 40,
+    "name": [
+      "桌面级玻璃激光加工系统",
+      "Desktop glass laser processing system"
+    ],
+    "summary": [
+      "桌面平台用于玻璃微孔、刻线和内部结构打样。",
+      "Desktop platform for prototyping microholes, scribe lines and internal structures."
+    ],
+    "principles": [
+      [
+        "飞秒激光经整形后聚焦到玻璃内部，运动平台沿设定的三维路径移动焦点，逐点加工。",
+        "A shaped femtosecond beam focuses inside glass. A motion stage follows a programmed 3D path to machine the material point by point."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "平均功率",
+          "Average power"
+        ],
+        [
+          "20 W",
+          "20 W"
+        ]
+      ],
+      [
+        [
+          "中心波长",
+          "Center wavelength"
+        ],
+        [
+          "1030 nm",
+          "1030 nm"
+        ]
+      ],
+      [
+        [
+          "脉冲宽度",
+          "Pulse width"
+        ],
+        [
+          "<300 fs",
+          "<300 fs"
+        ]
+      ],
+      [
+        [
+          "重复频率",
+          "Repetition rate"
+        ],
+        [
+          "100 kHz–1 MHz",
+          "100 kHz–1 MHz"
+        ]
+      ],
+      [
+        [
+          "加工幅面",
+          "Working area"
+        ],
+        [
+          "100 × 100 mm",
+          "100 × 100 mm"
+        ]
+      ],
+      [
+        [
+          "定位精度",
+          "Positioning accuracy"
+        ],
+        [
+          "±1 µm",
+          "±1 µm"
+        ]
+      ],
+      [
+        [
+          "最小加工特征",
+          "Minimum feature size"
+        ],
+        [
+          "5 µm",
+          "5 µm"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "打样与研发",
+          "Prototyping and R&D"
+        ],
+        [
+          "验证新品工艺，比较加工参数。",
+          "Validate new processes and compare machining parameters."
+        ]
+      ],
+      [
+        [
+          "小批量生产",
+          "Small-batch production"
+        ],
+        [
+          "制作玻璃样品和小批量工件。",
+          "Produce prototype glass parts and short runs."
+        ]
+      ],
+      [
+        [
+          "产线配套",
+          "Production integration"
+        ],
+        [
+          "与检测设备配合，核对加工结果。",
+          "Pair with inspection systems to verify machining results."
+        ]
+      ]
+    ]
+  },
+  "laser-industrial": {
+    "line": "processing",
+    "page": 42,
+    "name": [
+      "工业级玻璃激光加工系统",
+      "Industrial glass laser processing system"
+    ],
+    "summary": [
+      "三轴联动加工玻璃微孔与内部结构，适配大幅面工件。",
+      "Three-axis motion processes microholes and internal structures over a larger work area."
+    ],
+    "principles": [
+      [
+        "飞秒激光经整形后聚焦到玻璃内部，运动平台沿设定的三维路径移动焦点，逐点加工。",
+        "A shaped femtosecond beam focuses inside glass. A motion stage follows a programmed 3D path to machine the material point by point."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "平均功率",
+          "Average power"
+        ],
+        [
+          "50 W",
+          "50 W"
+        ]
+      ],
+      [
+        [
+          "中心波长",
+          "Center wavelength"
+        ],
+        [
+          "1030 nm",
+          "1030 nm"
+        ]
+      ],
+      [
+        [
+          "脉冲宽度",
+          "Pulse width"
+        ],
+        [
+          "<300 fs",
+          "<300 fs"
+        ]
+      ],
+      [
+        [
+          "重复频率",
+          "Repetition rate"
+        ],
+        [
+          "100 kHz–2 MHz",
+          "100 kHz–2 MHz"
+        ]
+      ],
+      [
+        [
+          "加工幅面",
+          "Working area"
+        ],
+        [
+          "300 × 300 mm",
+          "300 × 300 mm"
+        ]
+      ],
+      [
+        [
+          "定位精度",
+          "Positioning accuracy"
+        ],
+        [
+          "±0.5 µm",
+          "±0.5 µm"
+        ]
+      ],
+      [
+        [
+          "最小加工特征",
+          "Minimum feature size"
+        ],
+        [
+          "3 µm",
+          "3 µm"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "打样与研发",
+          "Prototyping and R&D"
+        ],
+        [
+          "验证新品工艺，比较加工参数。",
+          "Validate new processes and compare machining parameters."
+        ]
+      ],
+      [
+        [
+          "小批量生产",
+          "Small-batch production"
+        ],
+        [
+          "制作玻璃样品和小批量工件。",
+          "Produce prototype glass parts and short runs."
+        ]
+      ],
+      [
+        [
+          "产线配套",
+          "Production integration"
+        ],
+        [
+          "与检测设备配合，核对加工结果。",
+          "Pair with inspection systems to verify machining results."
+        ]
+      ]
+    ]
+  },
+  "laser-throughput": {
+    "line": "processing",
+    "page": 44,
+    "name": [
+      "高通量玻璃激光加工系统",
+      "High-throughput glass laser processing system"
+    ],
+    "summary": [
+      "四工位并行，自动上下料，面向批量玻璃加工。",
+      "Four parallel stations and automatic loading support batch glass processing."
+    ],
+    "principles": [
+      [
+        "飞秒激光经整形后聚焦到玻璃内部，运动平台沿设定的三维路径移动焦点，逐点加工。",
+        "A shaped femtosecond beam focuses inside glass. A motion stage follows a programmed 3D path to machine the material point by point."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "平均功率",
+          "Average power"
+        ],
+        [
+          "100 W",
+          "100 W"
+        ]
+      ],
+      [
+        [
+          "中心波长",
+          "Center wavelength"
+        ],
+        [
+          "1030 nm",
+          "1030 nm"
+        ]
+      ],
+      [
+        [
+          "脉冲宽度",
+          "Pulse width"
+        ],
+        [
+          "<300 fs",
+          "<300 fs"
+        ]
+      ],
+      [
+        [
+          "重复频率",
+          "Repetition rate"
+        ],
+        [
+          "100 kHz–2 MHz",
+          "100 kHz–2 MHz"
+        ]
+      ],
+      [
+        [
+          "加工幅面",
+          "Working area"
+        ],
+        [
+          "300 × 300 mm",
+          "300 × 300 mm"
+        ]
+      ],
+      [
+        [
+          "定位精度",
+          "Positioning accuracy"
+        ],
+        [
+          "±0.5 µm",
+          "±0.5 µm"
+        ]
+      ],
+      [
+        [
+          "300 mm 整片节拍",
+          "Cycle per 300 mm substrate"
+        ],
+        [
+          "≈40 s",
+          "≈40 s"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "打样与研发",
+          "Prototyping and R&D"
+        ],
+        [
+          "验证新品工艺，比较加工参数。",
+          "Validate new processes and compare machining parameters."
+        ]
+      ],
+      [
+        [
+          "小批量生产",
+          "Small-batch production"
+        ],
+        [
+          "制作玻璃样品和小批量工件。",
+          "Produce prototype glass parts and short runs."
+        ]
+      ],
+      [
+        [
+          "产线配套",
+          "Production integration"
+        ],
+        [
+          "与检测设备配合，核对加工结果。",
+          "Pair with inspection systems to verify machining results."
+        ]
+      ]
+    ]
+  },
+  "tgv-drill": {
+    "line": "processing",
+    "page": 46,
+    "name": [
+      "TGV 玻璃打孔系统",
+      "TGV glass drilling system"
+    ],
+    "summary": [
+      "用于玻璃基板通孔、盲孔与微孔阵列加工，支持在线测量。",
+      "Produces through, blind and arrayed vias in glass substrates with in-line measurement."
+    ],
+    "principles": [
+      [
+        "激光按孔位路径加工玻璃，在线测量孔径和孔深，记录每批加工结果。",
+        "The laser machines programmed via positions. In-line measurements of diameter and depth are recorded for each batch."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "最小孔径",
+          "Minimum via diameter"
+        ],
+        [
+          "5 µm",
+          "5 µm"
+        ]
+      ],
+      [
+        [
+          "孔径一致性",
+          "Diameter uniformity"
+        ],
+        [
+          "±1 µm",
+          "±1 µm"
+        ]
+      ],
+      [
+        [
+          "加工幅面",
+          "Working area"
+        ],
+        [
+          "150 × 150 mm",
+          "150 × 150 mm"
+        ]
+      ],
+      [
+        [
+          "单孔加工时间",
+          "Time per via"
+        ],
+        [
+          "<0.3 s",
+          "<0.3 s"
+        ]
+      ],
+      [
+        [
+          "定位精度",
+          "Positioning accuracy"
+        ],
+        [
+          "±1 µm",
+          "±1 µm"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "TGV 通孔与盲孔",
+          "Through and blind glass vias"
+        ],
+        [
+          "批量加工玻璃基板孔阵列。",
+          "Produce via arrays in glass substrates."
+        ]
+      ],
+      [
+        [
+          "先进封装",
+          "Advanced packaging"
+        ],
+        [
+          "为玻璃转接板和中介层制作互连孔。",
+          "Fabricate interconnect vias for glass interposers."
+        ]
+      ]
+    ]
+  },
+  "bessel-drill": {
+    "line": "processing",
+    "page": 48,
+    "name": [
+      "振镜 + 贝塞尔玻璃打孔系统",
+      "Galvanometer and Bessel-beam glass drilling system"
+    ],
+    "summary": [
+      "面向厚玻璃的通孔与高深径比孔加工。",
+      "Drills through-holes and high-aspect-ratio vias in thick glass."
+    ],
+    "principles": [
+      [
+        "振镜引导贝塞尔光束到目标孔位，沿玻璃厚度方向加工深孔并在线测量尺寸。",
+        "A galvanometer directs the Bessel beam to each via position. The system machines through the glass thickness and measures via dimensions in line."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "最高深径比",
+          "Maximum aspect ratio"
+        ],
+        [
+          "10:1",
+          "10:1"
+        ]
+      ],
+      [
+        [
+          "最大玻璃厚度",
+          "Maximum glass thickness"
+        ],
+        [
+          "2 mm",
+          "2 mm"
+        ]
+      ],
+      [
+        [
+          "最小孔径",
+          "Minimum via diameter"
+        ],
+        [
+          "10 µm",
+          "10 µm"
+        ]
+      ],
+      [
+        [
+          "孔径一致性",
+          "Diameter uniformity"
+        ],
+        [
+          "±1.5 µm",
+          "±1.5 µm"
+        ]
+      ],
+      [
+        [
+          "单孔加工时间",
+          "Time per via"
+        ],
+        [
+          "<0.1 s",
+          "<0.1 s"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "TGV 通孔与盲孔",
+          "Through and blind glass vias"
+        ],
+        [
+          "批量加工玻璃基板孔阵列。",
+          "Produce via arrays in glass substrates."
+        ]
+      ],
+      [
+        [
+          "先进封装",
+          "Advanced packaging"
+        ],
+        [
+          "为玻璃转接板和中介层制作互连孔。",
+          "Fabricate interconnect vias for glass interposers."
+        ]
+      ]
+    ]
+  },
+  "substrate-cut": {
+    "line": "processing",
+    "page": 50,
+    "name": [
+      "玻璃基板切割系统",
+      "Glass substrate cutting system"
+    ],
+    "summary": [
+      "用于基板和盖板玻璃的精密分割，也可选配倒角和异形切割。",
+      "Precision singulation for glass substrates and covers, with optional chamfering and contour cutting."
+    ],
+    "principles": [
+      [
+        "激光沿预定路径在玻璃内部形成改质层，再通过机械裂片分离工件。",
+        "The laser forms a modified layer along the programmed path. Mechanical separation then divides the workpiece."
+      ]
+    ],
+    "specs": [
+      [
+        [
+          "切割精度",
+          "Cutting accuracy"
+        ],
+        [
+          "±5 µm",
+          "±5 µm"
+        ]
+      ],
+      [
+        [
+          "崩边",
+          "Edge chipping"
+        ],
+        [
+          "<10 µm",
+          "<10 µm"
+        ]
+      ],
+      [
+        [
+          "加工幅面",
+          "Working area"
+        ],
+        [
+          "300 × 300 mm",
+          "300 × 300 mm"
+        ]
+      ],
+      [
+        [
+          "最高切割速度",
+          "Maximum cutting speed"
+        ],
+        [
+          "500 mm/s",
+          "500 mm/s"
+        ]
+      ],
+      [
+        [
+          "最大玻璃厚度",
+          "Maximum glass thickness"
+        ],
+        [
+          "2 mm",
+          "2 mm"
+        ]
+      ]
+    ],
+    "applications": [
+      [
+        [
+          "面板与盖板",
+          "Panels and cover glass"
+        ],
+        [
+          "沿工件轮廓切割、裂片，并可选配倒角。",
+          "Cut and separate panels along their contours, with optional chamfering."
+        ]
+      ],
+      [
+        [
+          "先进封装",
+          "Advanced packaging"
+        ],
+        [
+          "按设计尺寸分割玻璃基板和转接板。",
+          "Singulate glass substrates and interposers to their designed dimensions."
+        ]
+      ]
+    ]
+  }
 };
 
 const pageUrl = new URL(location.href);
 const productKey = pageUrl.searchParams.get('item');
+// Previously shared family links now open the corresponding catalog section.
+const previousCatalogLinks = {
+  lc: 'inspection', tgv: 'inspection', photoelastic: 'inspection', holography: 'inspection',
+  ultralab: 'processing', 'processing-line': 'processing',
+};
+if (Object.hasOwn(previousCatalogLinks, productKey)) {
+  const lang = pageUrl.searchParams.get('lang') === 'en' ? '?lang=en' : '';
+  location.replace('index.html' + lang + '#catalog-' + previousCatalogLinks[productKey]);
+}
 const product = Object.hasOwn(products, productKey) ? products[productKey] : null;
 const detail = document.getElementById('product-detail');
 const missingProduct = document.getElementById('missing-product');
@@ -237,7 +2305,7 @@ function renderProduct(english) {
   document.querySelector('meta[name="description"]').content = text(product.summary);
   document.getElementById('product-line').textContent = text(productLines[product.line]);
   const heading = document.getElementById('product-title');
-  const model = english ? null : /^(GDSS-20M|ULTRALAB) (.+)$/.exec(title);
+  const model = english ? null : /^(GDSS-20M(?:-[WR]01)?) (.+)$/.exec(title);
   if (model) {
     const code = makeElement('span', model[1]);
     code.className = 'model-code';
@@ -269,7 +2337,14 @@ function renderProduct(english) {
   );
   document.getElementById('detail-navigation').setAttribute('aria-label', english ? 'Product detail navigation' : '产品详情导航');
   document.getElementById('product-contact').href = home + '#contact';
-  document.getElementById('product-handbook').href = 'yiotta-product-handbook.pdf#page=' + product.page;
+  const specPage = productKey === 'glass-disc' ? product.page : product.page + 1;
+  const handbook = 'yiotta-product-handbook.pdf?v=2027-v1#page=';
+  const overviewLink = document.getElementById('product-handbook');
+  overviewLink.href = handbook + product.page;
+  overviewLink.textContent = english ? '2027 handbook · p. ' + product.page : '2027 产品手册 · 第 ' + product.page + ' 页';
+  const specLink = document.getElementById('spec-handbook');
+  specLink.href = handbook + specPage;
+  specLink.textContent = english ? 'Full specification table · p. ' + specPage : '查看完整参数表 · 第 ' + specPage + ' 页';
   detail.hidden = false;
 }
 
