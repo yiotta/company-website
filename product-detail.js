@@ -7,7 +7,7 @@ const productLines = {
 const products = {
   "gdss-system": {
     "line": "storage",
-    "page": 8,
+    "page": 4,
     "name": [
       "GDSS-20M 玻璃光盘存储系统",
       "GDSS-20M glass disc storage system"
@@ -129,7 +129,7 @@ const products = {
   },
   "gdss-writer": {
     "line": "storage",
-    "page": 10,
+    "page": 6,
     "name": [
       "GDSS-20M-W01 玻璃光盘刻录机",
       "GDSS-20M-W01 glass disc writer"
@@ -221,7 +221,7 @@ const products = {
   },
   "gdss-reader": {
     "line": "storage",
-    "page": 12,
+    "page": 8,
     "name": [
       "GDSS-20M-R01 玻璃光盘读取光驱",
       "GDSS-20M-R01 glass disc reader"
@@ -313,7 +313,7 @@ const products = {
   },
   "glass-disc": {
     "line": "storage",
-    "page": 9,
+    "page": 5,
     "name": [
       "玻璃光盘（配套介质）",
       "Glass optical disc (storage medium)"
@@ -395,7 +395,7 @@ const products = {
   },
   "lc-green-manual": {
     "line": "inspection",
-    "page": 15,
+    "page": 10,
     "name": [
       "液晶绿光双折射显微镜（手动）",
       "Manual green-light birefringence microscope"
@@ -507,7 +507,7 @@ const products = {
   },
   "lc-ir-manual": {
     "line": "inspection",
-    "page": 17,
+    "page": 12,
     "name": [
       "液晶红外双折射显微镜（手动）",
       "Manual infrared birefringence microscope"
@@ -619,7 +619,7 @@ const products = {
   },
   "lc-green-motor": {
     "line": "inspection",
-    "page": 19,
+    "page": 14,
     "name": [
       "液晶绿光双折射显微镜（电动）",
       "Motorized green-light birefringence microscope"
@@ -681,8 +681,18 @@ const products = {
           "Sample stage"
         ],
         [
-          "电动 XY，扫描 150 × 150 mm",
-          "Motorized XY, 150 × 150 mm scan"
+          "电动 XY 平移，可编程网格采点",
+          "Motorized XY stage with programmable grid sampling"
+        ]
+      ],
+      [
+        [
+          "扫描行程与定位精度",
+          "Scan travel and positioning accuracy"
+        ],
+        [
+          "150 × 150 mm，±1 µm",
+          "150 × 150 mm, ±1 µm"
         ]
       ],
       [
@@ -731,7 +741,7 @@ const products = {
   },
   "tgv-standard": {
     "line": "inspection",
-    "page": 21,
+    "page": 16,
     "name": [
       "TGV 玻璃检测系统（低配版）",
       "Standard TGV glass inspection system"
@@ -823,7 +833,7 @@ const products = {
   },
   "tgv-advanced": {
     "line": "inspection",
-    "page": 23,
+    "page": 18,
     "name": [
       "液晶 TGV 玻璃检测系统（高配版）",
       "Advanced liquid-crystal TGV inspection system"
@@ -915,7 +925,7 @@ const products = {
   },
   "tgv-throughput": {
     "line": "inspection",
-    "page": 25,
+    "page": 20,
     "name": [
       "液晶 TGV 高通量玻璃检测系统",
       "High-throughput liquid-crystal TGV inspection system"
@@ -1007,7 +1017,7 @@ const products = {
   },
   "pe-microscope": {
     "line": "inspection",
-    "page": 27,
+    "page": 22,
     "name": [
       "光弹式双折射显微镜（电动）",
       "Motorized photoelastic birefringence microscope"
@@ -1119,7 +1129,7 @@ const products = {
   },
   "pe-system": {
     "line": "inspection",
-    "page": 29,
+    "page": 24,
     "name": [
       "光弹式双折射测量系统",
       "Photoelastic birefringence measurement system"
@@ -1231,7 +1241,7 @@ const products = {
   },
   "pe-throughput": {
     "line": "inspection",
-    "page": 31,
+    "page": 26,
     "name": [
       "光弹式高通量玻璃检测系统",
       "High-throughput photoelastic glass inspection system"
@@ -1343,7 +1353,7 @@ const products = {
   },
   "holo-microscope": {
     "line": "inspection",
-    "page": 33,
+    "page": 28,
     "name": [
       "全息成像显微系统",
       "Holographic imaging microscope"
@@ -1435,7 +1445,7 @@ const products = {
   },
   "holo-wide": {
     "line": "inspection",
-    "page": 35,
+    "page": 30,
     "name": [
       "全息大幅面测量系统",
       "Large-area holographic measurement system"
@@ -1527,7 +1537,7 @@ const products = {
   },
   "holo-throughput": {
     "line": "inspection",
-    "page": 37,
+    "page": 32,
     "name": [
       "全息高通量测量系统",
       "High-throughput holographic measurement system"
@@ -1619,7 +1629,7 @@ const products = {
   },
   "laser-desktop": {
     "line": "processing",
-    "page": 40,
+    "page": 34,
     "name": [
       "桌面级玻璃激光加工系统",
       "Desktop glass laser processing system"
@@ -1741,7 +1751,7 @@ const products = {
   },
   "laser-industrial": {
     "line": "processing",
-    "page": 42,
+    "page": 36,
     "name": [
       "工业级玻璃激光加工系统",
       "Industrial glass laser processing system"
@@ -1863,7 +1873,7 @@ const products = {
   },
   "laser-throughput": {
     "line": "processing",
-    "page": 44,
+    "page": 38,
     "name": [
       "高通量玻璃激光加工系统",
       "High-throughput glass laser processing system"
@@ -1985,7 +1995,7 @@ const products = {
   },
   "tgv-drill": {
     "line": "processing",
-    "page": 46,
+    "page": 40,
     "name": [
       "TGV 玻璃打孔系统",
       "TGV glass drilling system"
@@ -2077,7 +2087,7 @@ const products = {
   },
   "bessel-drill": {
     "line": "processing",
-    "page": 48,
+    "page": 42,
     "name": [
       "振镜 + 贝塞尔玻璃打孔系统",
       "Galvanometer and Bessel-beam glass drilling system"
@@ -2169,7 +2179,7 @@ const products = {
   },
   "substrate-cut": {
     "line": "processing",
-    "page": 50,
+    "page": 44,
     "name": [
       "玻璃基板切割系统",
       "Glass substrate cutting system"
@@ -2339,13 +2349,16 @@ function renderProduct(english) {
   document.getElementById('detail-navigation').setAttribute('aria-label', english ? 'Product detail navigation' : '产品详情导航');
   document.getElementById('product-contact').href = home + '#contact';
   const specPage = productKey === 'glass-disc' ? product.page : product.page + 1;
-  const handbook = 'yiotta-product-handbook.pdf?v=2027-v1#page=';
+  const handbook = 'yiotta-product-handbook.pdf?v=46p#page=';
   const overviewLink = document.getElementById('product-handbook');
   overviewLink.href = handbook + product.page;
-  overviewLink.textContent = english ? '2027 handbook · p. ' + product.page : '2027 产品手册 · 第 ' + product.page + ' 页';
+  overviewLink.textContent = english ? 'Product handbook · p. ' + product.page : '产品介绍手册 · 第 ' + product.page + ' 页';
+  overviewLink.hidden = productKey === 'glass-disc';
   const specLink = document.getElementById('spec-handbook');
   specLink.href = handbook + specPage;
-  specLink.textContent = english ? 'Full specification table · p. ' + specPage : '查看完整参数表 · 第 ' + specPage + ' 页';
+  specLink.textContent = productKey === 'glass-disc'
+    ? (english ? 'Disc specifications in the handbook · p. ' : '手册中的盘片参数 · 第 ') + specPage + (english ? '' : ' 页')
+    : (english ? 'Full specification table · p. ' : '查看完整参数表 · 第 ') + specPage + (english ? '' : ' 页');
   detail.hidden = false;
 }
 
