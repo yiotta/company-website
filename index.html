@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。" data-english="YIOTTA develops multidimensional optical storage in glass for long-term archives, research records and data centers.">
 <title>一尧科技 · 以光写入玻璃，让数据穿越时间</title>
-<link rel="stylesheet" href="site.css?v=2027-minimal">
+<link rel="stylesheet" href="site.css?v=2027-glass">
 <script src="site.js?v=2027-minimal" defer></script>
-<script src="optical-disc.js?v=2027-minimal" defer></script>
+<script src="optical-disc.js?v=2027-glass" defer></script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-zh>跳至正文</span><span data-en lang="en">Skip to content</span></a>
@@ -54,26 +54,40 @@
       </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="disc-ground" aria-hidden="true"></div>
+      <svg class="beam" id="beam" aria-hidden="true">
+        <defs>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="hot" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+        </defs>
+        <linearGradient id="beamFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".55" stop-color="#fff" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="shadeFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0" stop-color="#171717" stop-opacity="0"/>
+          <stop offset=".6" stop-color="#171717" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#171717" stop-opacity=".22"/>
+        </linearGradient>
+        <line id="beamShade" stroke="url(#shadeFade)" stroke-width="11" stroke-linecap="round" filter="url(#soft)"/>
+        <line id="beamGlow" stroke="url(#beamFade)" stroke-width="7" stroke-linecap="round" filter="url(#soft)"/>
+        <line id="beamCore" stroke="url(#beamFade)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle id="spotGlow" r="26" fill="rgba(255,255,255,.95)" filter="url(#hot)"/>
+        <circle id="spotCore" r="3.6" fill="#fff"/>
+      </svg>
       <div class="disc" aria-hidden="true">
         <div class="disc-layer disc-thick"></div>
-        <div class="disc-layer disc-face">
-          <canvas id="voxels"></canvas>
+        <div class="disc-layer disc-face" id="face">
+          <div class="disc-aniso"></div>
+          <div class="disc-disp"></div>
+          <canvas id="voxels" aria-hidden="true"></canvas>
           <div class="disc-rim"></div>
           <div class="disc-hole"></div>
         </div>
       </div>
-      <svg class="beam" aria-hidden="true">
-        <defs>
-          <linearGradient id="beamFade">
-            <stop offset="0" stop-color="#276e6d" stop-opacity=".15"/>
-            <stop offset="1" stop-color="#276e6d" stop-opacity=".85"/>
-          </linearGradient>
-        </defs>
-        <line id="beamCore" stroke="url(#beamFade)" stroke-width="1.2"/>
-        <circle id="spotCore" r="2.6" fill="#276e6d"/>
-      </svg>
-      <figcaption><span data-zh>玻璃光盘刻写示意</span><span data-en lang="en">Glass optical disc writing illustration</span></figcaption>
+      <div class="disc-ground" aria-hidden="true"></div>
+      <figcaption><span data-zh>玻璃光盘示意图</span><span data-en lang="en">Glass optical disc illustration</span></figcaption>
+      <span class="stage-hint"><span data-zh>移动指针，激光在盘内刻写</span><span data-en lang="en">Move the pointer to write into the glass</span></span>
     </figure>
   </div>
 </section>

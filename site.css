@@ -60,27 +60,67 @@ html[lang="en"] .hero h1 { font-size: clamp(36px, 4.8vw, 76px); letter-spacing: 
 .button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
 .button.primary:hover { background: #343936; }
 .stage { position: relative; width: min(100%, 650px); aspect-ratio: 1 / .77; margin-inline: auto; perspective: 1500px; }
-.stage svg.beam { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.disc { position: absolute; width: 87%; aspect-ratio: 1; left: 6.5%; top: 50%; transform-style: preserve-3d; transform: translateY(-50%) rotateX(64deg) rotateZ(-16deg); }
+.stage svg.beam { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.disc { position: absolute; top: 50%; left: 0; right: 0; width: min(88%, 493px); aspect-ratio: 1; margin-inline: auto; transform-style: preserve-3d; transform: translateY(-50%) rotateX(64deg) rotateZ(-16deg); }
 .disc-layer { position: absolute; inset: 0; border-radius: 50%; }
 .disc-thick {
-  transform: translateZ(-6px);
-  background: radial-gradient(circle, transparent 0 11.5%, #d5dfdc 12% 68%, #bccac6 70%);
-  box-shadow: 0 8px 14px -10px #303c3a45;
+  transform: translateZ(-5px);
+  background: linear-gradient(180deg, #d6d5d0, #efeeea);
+  box-shadow: 0 34px 46px -30px rgba(23, 23, 23, .34);
 }
 .disc-face {
-  transform: translateZ(0); border: 1px solid #9cadaa;
-  background: radial-gradient(circle at 40% 31%, #fff 3%, #edf2ef 45%, #d7e2de 87%, #fff 100%);
-  mask: radial-gradient(circle at 50% 50%, transparent 0 11.2%, #000 11.7%);
+  transform: translateZ(0); transform-style: flat;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 11.4%, rgba(255, 255, 255, .95) 11.7%, rgba(255, 255, 255, .5) 12.4%, transparent 12.9%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .10) 0 24%, rgba(206, 204, 198, .30) 58%, rgba(232, 230, 224, .58) 90%, rgba(255, 255, 255, .95) 100%);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 11.4%, #000 11.9%);
+  mask: radial-gradient(circle at 50% 50%, transparent 0 11.4%, #000 11.9%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), inset 0 0 34px rgba(255, 255, 255, .55);
+}
+/* 各向异性反光：像真实盘片那样随角度转动的扇形高光 */
+.disc-aniso {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from var(--ang, 0deg),
+    rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 1) 11deg, rgba(255, 255, 255, .42) 22deg, rgba(255, 255, 255, 0) 38deg,
+    rgba(255, 255, 255, 0) 176deg, rgba(255, 255, 255, .9) 187deg, rgba(255, 255, 255, .34) 198deg, rgba(255, 255, 255, 0) 214deg,
+    rgba(255, 255, 255, 0) 360deg);
+  mix-blend-mode: screen; opacity: 1;
+}
+/* 棱镜色散：只在盘面外圈、极低饱和度 */
+.disc-disp {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from var(--ang2, 0deg),
+    rgba(120, 180, 255, 0) 0deg, rgba(120, 180, 255, .5) 28deg, rgba(176, 150, 255, .42) 56deg,
+    rgba(255, 176, 150, .44) 84deg, rgba(150, 240, 200, .36) 112deg, rgba(120, 180, 255, 0) 150deg,
+    rgba(120, 180, 255, 0) 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 68%, #000 94%, transparent 100%);
+  mask: radial-gradient(circle, transparent 0 34%, #000 68%, #000 94%, transparent 100%);
+  mix-blend-mode: soft-light; opacity: 1;
 }
 .disc-face canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.disc-rim { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px #fff9; }
-.disc-hole { position: absolute; inset: 34%; border: 1px solid #aebeb9; border-radius: 50%; }
-.disc-ground {
-  position: absolute; z-index: -1; left: 8%; right: 8%; top: 70%; height: 16%;
-  background: radial-gradient(closest-side, #33444016, transparent 85%); filter: blur(4px);
+.disc-rim {
+  position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 1), inset 0 0 0 2.5px rgba(23, 23, 23, .10), inset 0 0 30px rgba(255, 255, 255, .42);
 }
-.stage figcaption { position: absolute; inset: auto 0 0; text-align: right; color: var(--muted); font-size: 13px; }
+.disc-hole {
+  position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9), inset 0 0 0 3px rgba(23, 23, 23, .06);
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 11.4%, transparent 12.4%);
+  mask: radial-gradient(circle at 50% 50%, #000 0 11.4%, transparent 12.4%);
+}
+.disc-ground {
+  position: absolute; left: 50%; top: 82%; width: min(92%, 515px); height: 26%; transform: translate(-50%, -50%);
+  background:
+    radial-gradient(closest-side, rgba(23, 23, 23, .22), transparent 76%),
+    radial-gradient(50% 34% at 62% 56%, rgba(255, 255, 255, 1), transparent 74%);
+  filter: blur(7px);
+}
+.stage figcaption { position: absolute; right: 0; bottom: 0; color: var(--muted); font-size: 12px; }
+.stage-hint { position: absolute; left: 0; bottom: 0; color: var(--muted); font-size: 12px; }
+
+@media (hover: none), (max-width: 510px), (prefers-reduced-motion: reduce) {
+  .stage-hint { display: none; }
+}
 
 .section { padding-block: clamp(62px, 7vw, 104px); border-bottom: 1px solid var(--line); }
 .section h2 { font-size: clamp(33px, 4.4vw, 60px); letter-spacing: -.045em; }
