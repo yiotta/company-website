@@ -2270,7 +2270,7 @@ const previousCatalogLinks = {
 };
 if (Object.hasOwn(previousCatalogLinks, productKey)) {
   const lang = pageUrl.searchParams.get('lang') === 'en' ? '?lang=en' : '';
-  location.replace('index.html' + lang + '#catalog-' + previousCatalogLinks[productKey]);
+  location.replace('products.html' + lang + '#catalog-' + previousCatalogLinks[productKey]);
 }
 const product = Object.hasOwn(products, productKey) ? products[productKey] : null;
 const detail = document.getElementById('product-detail');
@@ -2286,12 +2286,13 @@ function makeElement(tag, text) {
 function renderProduct(english) {
   const languageIndex = english ? 1 : 0;
   const text = pair => pair[languageIndex];
-  const home = english ? 'index.html?lang=en' : 'index.html';
-  const catalogHash = product ? '#catalog-' + product.line : '#solutions';
+  const lang = english ? '?lang=en' : '';
+  const home = 'index.html' + lang;
+  const catalog = 'products.html' + lang + (product ? '#catalog-' + product.line : '');
 
   document.documentElement.lang = english ? 'en' : 'zh-CN';
   document.querySelector('[data-home-link]').href = home;
-  document.querySelectorAll('[data-return-link]').forEach(link => { link.href = home + catalogHash; });
+  document.querySelectorAll('[data-return-link]').forEach(link => { link.href = catalog; });
   languageButton.setAttribute('aria-label', english ? '切换为中文' : 'Switch to English');
   languageButton.hidden = false;
   if (!product) {
