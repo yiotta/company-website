@@ -6,17 +6,14 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="一尧科技聚焦玻璃多维光存储，为档案、科研数据和数据中心探索长期归档方案。" data-english="YIOTTA develops multidimensional optical storage in glass for long-term archives, research records and data centers.">
 <title>一尧科技 · 以光写入玻璃，让数据穿越时间</title>
-<link rel="stylesheet" href="brand-colors.css?v=blue-green">
-<link rel="stylesheet" href="site.css?v=blue-green">
-<script src="site.js?v=2027-minimal" defer></script>
-<script src="optical-disc.js?v=2027-glass" defer></script>
+<link rel="stylesheet" href="optics-silver.css?v=silver-20261214">
 </head>
 <body>
 <a class="skip" href="#main"><span data-zh>跳至正文</span><span data-en lang="en">Skip to content</span></a>
 <header class="head">
   <div class="wrap head-inner">
     <a class="brand" href="#top">
-      <img class="brand-logo" src="yiotta-logo.png" alt="" width="52" height="52">
+      <span class="brand-symbol"><img class="brand-logo" src="yiotta-logo.png" alt="" width="52" height="52"></span>
       <span class="brand-name" data-zh>一尧科技</span><span class="brand-name" data-en lang="en">YIOTTA</span>
     </a>
     <nav class="nav" id="site-nav" aria-label="主导航">
@@ -25,13 +22,15 @@
       <a href="#applications"><span data-zh>应用场景</span><span data-en lang="en">Applications</span></a>
       <a href="#about"><span data-zh>关于我们</span><span data-en lang="en">About</span></a>
       <a href="#news"><span data-zh>新闻与活动</span><span data-en lang="en">News</span></a>
-      <a href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
+
+    <a class="mobile-contact" href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
     </nav>
     <div class="head-action">
       <a class="product-nav" href="#solutions"><span data-zh>产品</span><span data-en lang="en">Products</span></a>
-      <button type="button" class="language" id="language" hidden>
+      <button type="button" class="language" id="language" hidden><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.7"/><ellipse cx="10" cy="10" rx="4" ry="8.7"/><path d="M1 10h18"/></svg>
         <span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span>
       </button>
+      <a class="contact-link" href="#contact"><span data-zh>联系我们</span><span data-en lang="en">Contact</span></a>
       <button type="button" class="menu-button" id="menu" aria-expanded="false" aria-controls="site-nav">
         <span data-zh>菜单</span><span data-en lang="en">Menu</span>
       </button>
@@ -41,20 +40,58 @@
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow"><span data-zh>玻璃多维光存储</span><span data-en lang="en">Multidimensional optical storage in glass</span></p>
-      <h1 id="hero-title">
+   <div class="hero-art" aria-hidden="true"><img src="hero-silver-optical-disc.webp" alt="" width="1859" height="846" fetchpriority="high"></div>
+   <div class="wrap hero-inner">
+     <div class="headline">
+       <p class="eyebrow"><span data-zh>玻璃多维光存储</span><span data-en lang="en">Multidimensional optical storage</span></p>
+       <h1 id="hero-title">
         <span data-zh><span class="hero-title-line">以光写入玻璃</span><span class="hero-title-line">让数据穿越时间</span></span>
         <span data-en lang="en"><span class="hero-title-line">Write with light.</span><span class="hero-title-line">Across time.</span></span>
       </h1>
-      <p><span data-zh>用飞秒激光将数据写入石英玻璃，为档案馆、数据中心和科研机构保存长期记录。</span><span data-en lang="en">Femtosecond lasers record data inside fused silica for long-term archives, data centers and research facilities.</span></p>
-      <div class="hero-actions">
-        <a class="button primary" href="#solutions"><span data-zh>查看产品与解决方案</span><span data-en lang="en">Products and solutions</span></a>
-        <a class="button" href="#technology"><span data-zh>了解核心技术</span><span data-en lang="en">Explore the technology</span></a>
+     </div>
+     <div class="hero-bottom">
+       <p><span data-zh>用飞秒激光将数据写入石英玻璃，<br>长期保存档案、影像与科研数据。</span><span data-en lang="en">Femtosecond lasers write data into fused silica to preserve archives, research data and images for the long term.</span></p>
+       <div class="hero-actions">
+         <a class="button primary" href="#solutions"><span data-zh>产品与解决方案</span><span data-en lang="en">Explore products</span></a>
+         <a id="show-demo" class="button" href="#technology"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="9" r="8"/><path d="M7.3 5.6 12.5 9l-5.2 3.4Z" fill="currentColor" stroke="none"/></svg><span data-zh>观看刻写演示</span><span data-en lang="en">How it works</span></a>
+       </div>
+     </div>
+   </div>
+</section>
+
+<section class="storage-metrics" aria-labelledby="storage-metrics-title">
+  <div class="wrap">
+    <h2 class="sr" id="storage-metrics-title"><span data-zh>玻璃光存储关键指标</span><span data-en lang="en">Glass storage key figures</span></h2>
+    <dl class="metric-grid">
+      <div><dt><span data-zh>单盘理论最高容量</span><span data-en lang="en">Theoretical maximum capacity per disc</span></dt><dd>360 <small>TB</small></dd></div>
+      <div><dt><span data-zh>常温数据寿命（标称值）</span><span data-en lang="en">Rated data retention at room temperature</span></dt><dd><span data-zh>10 <small>万年以上</small></span><span data-en lang="en">100,000<small>+ years</small></span></dd></div>
+      <div><dt><span data-zh>玻璃光盘耐温</span><span data-en lang="en">Disc temperature resistance</span></dt><dd><span data-zh><small>近</small> 1000 <small>°C</small></span><span data-en lang="en"><small>≈</small>1000 <small>°C</small></span></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="section" id="technology" aria-labelledby="technology-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></p>
+        <h2 id="technology-title"><span data-zh>数据如何写进<em>玻璃</em>？</span><span data-en lang="en">How do we store data <em>in glass?</em></span></h2>
       </div>
+      <p><span data-zh>数据分层记录在直径 150 毫米、厚 2 毫米的石英玻璃光盘里。写入后可离线保存，调阅时再用光驱读取。</span><span data-en lang="en">Data is written in layers inside a fused silica disc 150 mm across and 2 mm thick. The disc stays offline until a reader retrieves the files.</span></p>
     </div>
-    <figure class="stage" id="stage">
+    <div class="technology-story" id="demonstration">
+      <div class="visuals">
+        <div data-view="encode" hidden><figure class="cutaway">
+        <div class="cutaway-art" aria-hidden="true">
+          <div class="glass-layer"></div>
+          <div class="glass-layer"></div>
+          <div class="glass-layer"></div>
+          <div class="cutaway-beam"></div>
+          <div class="cutaway-voxel"></div>
+          <div class="cutaway-depth"></div>
+        </div>
+        <figcaption><span data-zh>玻璃内部的记录层与激光焦点示意</span><span data-en lang="en">Schematic of recording layers and the laser focus inside glass</span></figcaption>
+      </figure></div>
+        <div data-view="write"><figure class="stage" id="stage">
       <svg class="beam" id="beam" aria-hidden="true">
         <defs>
           <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -62,13 +99,13 @@
         </defs>
         <linearGradient id="beamFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
           <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-          <stop offset=".55" stop-color="#88f3cf" stop-opacity=".78"/>
+          <stop offset=".55" stop-color="#72b4ff" stop-opacity=".78"/>
           <stop offset="1" stop-color="#fff" stop-opacity="1"/>
         </linearGradient>
         <linearGradient id="shadeFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
           <stop offset="0" stop-color="#171717" stop-opacity="0"/>
-          <stop offset=".6" stop-color="#087857" stop-opacity=".21"/>
-          <stop offset="1" stop-color="#087857" stop-opacity=".35"/>
+          <stop offset=".6" stop-color="#1550b5" stop-opacity=".21"/>
+          <stop offset="1" stop-color="#1550b5" stop-opacity=".35"/>
         </linearGradient>
         <line id="beamShade" stroke="url(#shadeFade)" stroke-width="11" stroke-linecap="round" filter="url(#soft)"/>
         <line id="beamGlow" stroke="url(#beamFade)" stroke-width="7" stroke-linecap="round" filter="url(#soft)"/>
@@ -88,82 +125,42 @@
       </div>
       <div class="disc-ground" aria-hidden="true"></div>
       <figcaption><span data-zh>玻璃光盘示意图</span><span data-en lang="en">Glass optical disc illustration</span></figcaption>
-      <span class="stage-hint"><span data-zh>移动指针，激光在盘内刻写</span><span data-en lang="en">Move the pointer to write into the glass</span></span>
-    </figure>
-  </div>
-</section>
-
-<section class="storage-metrics" aria-labelledby="storage-metrics-title">
-  <div class="wrap">
-    <h2 id="storage-metrics-title"><span data-zh>玻璃光存储关键指标</span><span data-en lang="en">Glass storage key figures</span></h2>
-    <dl class="metric-grid">
-      <div>
-        <dt><span data-zh>单盘理论最高容量</span><span data-en lang="en">Theoretical maximum per disc</span></dt>
-        <dd>360 TB</dd>
-      </div>
-      <div>
-        <dt><span data-zh>常温数据寿命（手册标称）</span><span data-en lang="en">Room-temperature data retention (rated)</span></dt>
-        <dd><span data-zh>10 万年以上</span><span data-en lang="en">100,000+ years</span></dd>
-      </div>
-      <div>
-        <dt><span data-zh>盘片耐温</span><span data-en lang="en">Disc temperature resistance</span></dt>
-        <dd><span data-zh>近 1000 °C</span><span data-en lang="en">≈1000 °C</span></dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<section class="section" id="technology" aria-labelledby="technology-title">
-  <div class="wrap">
-    <div class="section-intro">
-      <div>
-        <span class="eyebrow"><span data-zh>核心技术</span><span data-en lang="en">Technology</span></span>
-        <h2 id="technology-title"><span data-zh>把数据写进石英玻璃</span><span data-en lang="en">Writing data inside fused silica</span></h2>
-      </div>
-      <p><span data-zh>飞秒激光在玻璃内部逐层写入微小记录点。读取时，光学系统逐层扫描，软件将信号还原为文件。</span><span data-en lang="en">Femtosecond laser pulses write microscopic data points in layers inside the glass. A reader scans the layers and software reconstructs the files.</span></p>
-    </div>
-    <div class="tech-main">
-      <figure class="cutaway">
-        <div class="cutaway-art" aria-hidden="true">
-          <div class="glass-layer"></div>
-          <div class="glass-layer"></div>
-          <div class="glass-layer"></div>
-          <div class="cutaway-beam"></div>
-          <div class="cutaway-voxel"></div>
-          <div class="cutaway-depth"></div>
+      <span class="stage-hint"><span data-zh>移动指针，激光在盘内刻写</span><span data-en lang="en">Move the pointer to write into the glass</span></span></figure>
+          <button type="button" id="pause" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span><span class="sr"><span data-zh>暂停刻写演示</span><span data-en lang="en">Pause writing demonstration</span></span></button>
         </div>
-        <figcaption><span data-zh>玻璃内部的记录层与激光焦点示意</span><span data-en lang="en">Schematic of recording layers and the laser focus inside glass</span></figcaption>
-      </figure>
-      <div class="tech-summary">
-        <h3><span data-zh>一个体素，五个维度</span><span data-en lang="en">One voxel, five dimensions</span></h3>
-        <p><span data-zh>记录点称为「体素」。X、Y、Z 确定它的位置，结构取向和双折射相位延迟用来区分记录的值。</span><span data-en lang="en">A recording point is called a voxel. X, Y and Z locate it, while structural orientation and birefringent retardance distinguish the encoded values.</span></p>
-        <details class="tech-notes">
-          <summary><span data-zh>了解五维编码</span><span data-en lang="en">Explore the five dimensions</span></summary>
-      <dl class="dimension-grid">
-        <div>
-          <dt><span data-zh>三个空间坐标</span><span data-en lang="en">Three spatial coordinates</span></dt>
-          <dd><strong>X / Y</strong> <span data-zh>确定体素在同一层内的位置。</span><span data-en lang="en">locate the voxel within a layer.</span></dd>
-          <dd><strong>Z</strong> <span data-zh>确定体素的深度，使数据可以分层写入玻璃内部。</span><span data-en lang="en">sets its depth so data can be written across multiple layers.</span></dd>
-        </div>
-        <div>
-          <dt><span data-zh>两种光学属性</span><span data-en lang="en">Two optical properties</span></dt>
-          <dd><strong><span data-zh>光学慢轴方向</span><span data-en lang="en">Slow-axis orientation</span></strong> <span data-zh>反映纳米结构的取向。</span><span data-en lang="en">reflects the orientation of the nanostructure.</span></dd>
-          <dd><strong><span data-zh>双折射相位延迟</span><span data-en lang="en">Birefringent retardance</span></strong> <span data-zh>表示光沿两种偏振方向通过体素后产生的相位差。</span><span data-en lang="en">is the phase difference introduced between the two polarization components.</span></dd>
-        </div>
-      </dl>
-        </details>
+        <figure data-view="archive" hidden><img src="product-gdss-system.webp" alt="" loading="lazy"><figcaption><span data-zh>GDSS-20M 玻璃光盘存储系统</span><span data-en lang="en">GDSS-20M glass disc storage system</span></figcaption></figure>
+        <figure data-view="read" hidden><img src="product-gdss-reader.webp" alt="" loading="lazy"><figcaption><span data-zh>GDSS-20M-R01 玻璃光盘读取光驱</span><span data-en lang="en">GDSS-20M-R01 glass disc reader</span></figcaption></figure>
       </div>
-    </div>
-    <h3 class="tech-workflow-title"><span data-zh>从文件到玻璃归档</span><span data-en lang="en">From digital file to glass archive</span></h3>
-    <ol class="flow">
-      <li><h4><span data-zh>编码</span><span data-en lang="en">Encode</span></h4><p><span data-zh>将文件转为可刻写的序列。</span><span data-en lang="en">Convert files to writable symbols.</span></p></li>
-      <li><h4><span data-zh>刻写</span><span data-en lang="en">Write</span></h4><p><span data-zh>用飞秒激光逐层写入体素。</span><span data-en lang="en">Use laser pulses to write voxels layer by layer.</span></p></li>
-      <li><h4><span data-zh>归档</span><span data-en lang="en">Archive</span></h4><p><span data-zh>回读校验后，将盘片离线保存。</span><span data-en lang="en">Verify the written data, then store the disc offline.</span></p></li>
-      <li><h4><span data-zh>读取</span><span data-en lang="en">Read</span></h4><p><span data-zh>采集光学信号，解码还原文件。</span><span data-en lang="en">Capture optical signals and decode the original files.</span></p></li>
-    </ol>
-    <div class="tech-links">
-      <a data-localized-link href="products.html#catalog-storage"><span data-zh>浏览玻璃光存储设备</span><span data-en lang="en">Browse glass storage equipment</span></a>
-      <a href="https://eprints.soton.ac.uk/364916/1/5973.pdf#page=1"><span data-zh>五维存储研究论文（2013）</span><span data-en lang="en">5D storage research paper (2013)</span></a>
+      <div class="steps">
+       
+      <div class="step">
+        <h3><button aria-controls="text-encode" aria-expanded="false" id="step-encode" type="button" data-step="encode"><span data-zh>五维编码</span><span data-en lang="en">Five-dimensional encoding</span><i aria-hidden="true"></i></button></h3>
+        <div class="step-text" id="text-encode" hidden><p><span data-zh>文件先转换成可写入的编码。每个记录点称为体素，X、Y、Z 三个坐标确定它在玻璃中的位置，光学慢轴方向和双折射相位延迟则用来区分它记录的值。</span><span data-en lang="en">First, the file is encoded. Three coordinates locate each data point, or voxel, in glass. Two optical properties, slow-axis orientation and birefringent retardance, distinguish its value.</span></p>
+          <a class="text-link" href="https://eprints.soton.ac.uk/364916/1/5973.pdf#page=1"><span data-zh>阅读五维存储研究论文</span><span data-en lang="en">Read the 5D storage paper</span></a>
+        </div>
+      </div>
+       
+      <div class="step">
+        <h3><button aria-controls="text-write" aria-expanded="true" id="step-write" type="button" data-step="write"><span data-zh>飞秒激光刻写</span><span data-en lang="en">Femtosecond laser writing</span><i aria-hidden="true"></i></button></h3>
+        <div class="step-text" id="text-write"><p><span data-zh>飞秒激光聚焦在石英玻璃内部，形成微小的记录点。改变焦点的深度，就能在同一片玻璃中逐层写入数据。</span><span data-en lang="en">Femtosecond laser pulses create microscopic recording points inside fused silica. By shifting the depth of focus, the writer records data one layer at a time.</span></p>
+          <a class="text-link" data-localized-link href="product.html?item=gdss-writer"><span data-zh>查看玻璃光盘刻录机</span><span data-en lang="en">Explore the glass disc writer</span></a>
+        </div>
+      </div>
+       
+      <div class="step">
+        <h3><button aria-controls="text-archive" aria-expanded="false" id="step-archive" type="button" data-step="archive"><span data-zh>离线归档</span><span data-en lang="en">Offline archiving</span><i aria-hidden="true"></i></button></h3>
+        <div class="step-text" id="text-archive" hidden><p><span data-zh>系统回读并校验写入的数据，再将盘片存入盘库。盘片保存期间无需持续供电，调阅时，自动换盘机构按索引取出对应的光盘。</span><span data-en lang="en">The system reads the data back for verification. Discs need no power in storage. When a file is requested, the library retrieves the indexed disc automatically.</span></p>
+          <a class="text-link" data-localized-link href="product.html?item=gdss-system"><span data-zh>查看自动换盘存储系统</span><span data-en lang="en">Explore the storage system</span></a>
+        </div>
+      </div>
+       
+      <div class="step">
+        <h3><button aria-controls="text-read" aria-expanded="false" id="step-read" type="button" data-step="read"><span data-zh>光学读取</span><span data-en lang="en">Optical readout</span><i aria-hidden="true"></i></button></h3>
+        <div class="step-text" id="text-read" hidden><p><span data-zh>光驱通过共聚焦光路逐层扫描，定位体素并采集光学信号。软件解码后，还原并校验原始文件。</span><span data-en lang="en">Confocal optics scan each layer, locate the voxels and capture their optical signals. Software decodes the signals to reconstruct and verify the file.</span></p>
+          <a class="text-link" data-localized-link href="product.html?item=gdss-reader"><span data-zh>查看玻璃光盘读取光驱</span><span data-en lang="en">Explore the glass disc reader</span></a>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -172,7 +169,7 @@
   <div class="wrap">
     <div class="section-intro">
       <h2 id="solutions-title"><span data-zh>产品与解决方案</span><span data-en lang="en">Products and solutions</span></h2>
-      <p><span data-zh>三条产品线，共 21 款设备，覆盖长期数据归档、玻璃检测与激光加工。</span><span data-en lang="en">Twenty-one systems across three product lines for long-term archiving, glass inspection and laser processing.</span></p>
+      <p><span data-zh>从数据归档到玻璃检测与加工，三条产品线共 21 款设备。</span><span data-en lang="en">Twenty-one systems across three product lines for long-term archiving, glass inspection and laser processing.</span></p>
     </div>
     <div class="line-grid">
       <article class="line-card" id="catalog-storage">
@@ -200,7 +197,7 @@
           <div class="product-image"><img src="product-laser-desktop.webp" alt="" loading="lazy" decoding="async" width="480" height="500"></div>
           <div class="product-copy">
             <h3><span data-zh>玻璃加工</span><span data-en lang="en">Glass processing</span></h3>
-            <p><span data-zh>为玻璃基板提供微纳加工、通孔制备与精密切割设备。</span><span data-en lang="en">Fabricate microstructures, drill vias and cut glass substrates.</span></p>
+            <p><span data-zh>覆盖玻璃微纳加工、打孔与精密切割。</span><span data-en lang="en">Fabricate microstructures, drill vias and cut glass substrates.</span></p>
             <span class="text-link"><span data-zh>查看 6 款设备</span><span data-en lang="en">Browse 6 systems</span></span>
           </div>
         </a>
@@ -270,7 +267,7 @@
   <div class="wrap">
     <div class="section-intro news-heading">
       <h2 id="news-title"><span data-zh>新闻与活动</span><span data-en lang="en">News and events</span></h2>
-      <a class="archive-link" href="news.html"><span data-zh>查看公众号内容归档</span><span data-en lang="en">View the news archive</span></a>
+      <a class="archive-link" href="news.html"><span data-zh>查看全部新闻</span><span data-en lang="en">News archive</span></a>
     </div>
     <div class="news-layout">
       <article class="news-lead">
@@ -322,5 +319,6 @@
   </div>
 </footer>
 
+<script src="optics-silver.js?v=silver-20261214" defer></script>
 </body>
 </html>
